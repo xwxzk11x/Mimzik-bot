@@ -7,17 +7,16 @@
     <script src="https://telegram.org"></script>
     <style>
         :root {
-            --bg-obsidian: #08090d;
-            --crystal: rgba(255, 255, 255, 0.055);
-            --crystal-strong: rgba(22, 25, 35, 0.72);
-            --crystal-border: rgba(255, 255, 255, 0.13);
-            --crystal-highlight: rgba(255, 255, 255, 0.25);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --gold-gradient: linear-gradient(135deg, #f6d365 0%, #d4af37 50%, #aa7c11 100%);
-            --gold-glow: rgba(212, 175, 55, 0.28);
-            --gold-text: #facc15;
-            --cyan-glow: rgba(56, 189, 248, 0.22);
+            --crystal-card: rgba(255, 255, 255, 0.46);
+            --crystal-strong: rgba(255, 255, 255, 0.68);
+            --crystal-edge: rgba(255, 255, 255, 0.92);
+            --crystal-shadow: 0 12px 34px rgba(100, 85, 60, 0.09);
+            --text-dark: #191816;
+            --text-muted: #645f57;
+            --gold-grad: linear-gradient(135deg, #e5be53 0%, #c49228 50%, #9e7014 100%);
+            --gold-soft: rgba(212, 175, 55, 0.16);
+            --gold-deep: #855c0e;
+            --obsidian: #1f1e1b;
         }
 
         * {
@@ -29,479 +28,532 @@
         }
 
         body {
-            background-color: var(--bg-obsidian);
-            background-image:
-                radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 88% 22%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 50% 60%, rgba(212, 175, 55, 0.10) 0%, transparent 50%),
-                radial-gradient(circle at 18% 92%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
-            background-attachment: fixed;
-            color: var(--text-primary);
-            padding: 16px 16px 108px;
+            color: var(--text-dark);
+            padding: 16px 16px 110px;
             min-height: 100vh;
             overflow-x: hidden;
+            transition: background 0.5s ease;
         }
 
-        /* Верхняя панель */
-        .top-bar {
+        /* Уникальные светлые кристальные темы для каждой вкладки */
+        body.theme-home {
+            background-color: #f4efe6;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(242, 198, 109, 0.55) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(255, 224, 158, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 20% 72%, rgba(219, 191, 142, 0.42) 0%, transparent 50%),
+                radial-gradient(circle at 85% 88%, rgba(245, 208, 130, 0.5) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        body.theme-catalog {
+            background-color: #eaf2f8;
+            background-image:
+                radial-gradient(circle at 14% 10%, rgba(135, 206, 250, 0.52) 0%, transparent 46%),
+                radial-gradient(circle at 86% 24%, rgba(186, 230, 253, 0.6) 0%, transparent 48%),
+                radial-gradient(circle at 22% 76%, rgba(196, 181, 253, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 84% 86%, rgba(125, 211, 252, 0.45) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        body.theme-tariffs {
+            background-color: #f5f0ea;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(245, 203, 120, 0.52) 0%, transparent 46%),
+                radial-gradient(circle at 85% 18%, rgba(236, 201, 226, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 50% 62%, rgba(250, 214, 138, 0.42) 0%, transparent 52%),
+                radial-gradient(circle at 18% 90%, rgba(216, 180, 110, 0.45) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        body.theme-profile {
+            background-color: #f1ede8;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(235, 195, 118, 0.5) 0%, transparent 46%),
+                radial-gradient(circle at 84% 30%, rgba(190, 215, 240, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 25% 85%, rgba(232, 198, 135, 0.45) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+
+        /* Анимация сияния кнопок */
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            60%, 100% { transform: translateX(240%) skewX(-20deg); }
+        }
+
+        .shiny-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .shiny-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSweep 3.2s infinite;
+            pointer-events: none;
+        }
+        .shiny-btn:active { transform: scale(0.96); }
+
+        /* Шапка */
+        .top-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .brand-name {
-            font-size: 22px;
+        .brand-word {
+            font-size: 23px;
             font-weight: 800;
             letter-spacing: -0.4px;
-            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-dark);
+            padding-left: 4px;
         }
-        .profile-pill {
+        .profile-chip {
             display: flex;
             align-items: center;
             gap: 7px;
             background: var(--crystal-strong);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--crystal-border);
-            box-shadow: inset 0 1px 0 var(--crystal-highlight), 0 8px 20px rgba(0,0,0,0.4);
+            border: 1.5px solid var(--crystal-edge);
+            box-shadow: var(--crystal-shadow), inset 0 1px 0 #fff;
             padding: 8px 14px;
             border-radius: 22px;
-            color: var(--text-primary);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--text-dark);
             cursor: pointer;
             transition: transform 0.15s;
         }
-        .profile-pill:active { transform: scale(0.95); }
-        .profile-pill svg { width: 15px; height: 15px; stroke: #facc15; }
+        .profile-chip:active { transform: scale(0.95); }
+        .profile-chip.active {
+            background: var(--obsidian);
+            color: #fff;
+            border-color: var(--obsidian);
+        }
+        .profile-chip.active svg { stroke: #facc15; }
+        .profile-chip svg { width: 15px; height: 15px; stroke: var(--text-dark); }
 
-        /* Главная кристальная карточка */
-        .hero-crystal {
-            background: linear-gradient(160deg, rgba(30, 34, 48, 0.78) 0%, rgba(15, 17, 26, 0.88) 100%);
-            backdrop-filter: blur(32px);
-            -webkit-backdrop-filter: blur(32px);
-            border: 1px solid var(--crystal-border);
-            box-shadow: inset 0 1px 1px var(--crystal-highlight), 0 20px 40px rgba(0, 0, 0, 0.55);
+        /* Кристальные контейнеры */
+        .crystal-panel {
+            background: var(--crystal-strong);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1.5px solid var(--crystal-edge);
+            box-shadow: var(--crystal-shadow), inset 0 1px 1px #ffffff;
             border-radius: 30px;
-            padding: 22px 20px;
-            margin-bottom: 24px;
-            position: relative;
-            overflow: hidden;
+            padding: 20px;
+            margin-bottom: 22px;
         }
-        .hero-crystal::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle at 75% 20%, rgba(212, 175, 55, 0.12), transparent 40%);
-            pointer-events: none;
-        }
-        .hero-header {
+
+        .hero-flex {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-            position: relative;
-            z-index: 2;
+            gap: 12px;
+            margin-bottom: 12px;
         }
-        .greet-text {
+        .greet-h1 {
             font-size: 26px;
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -0.5px;
-            color: #ffffff;
+            color: var(--text-dark);
         }
-        /* Фирменный кристальный аватар Мимзика */
-        .mimzik-orb {
+        .mimzik-circle {
             width: 82px;
             height: 82px;
             flex-shrink: 0;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 25%, #2a3042 0%, #0d0f17 85%);
-            border: 1.5px solid rgba(250, 204, 21, 0.45);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), inset 0 2px 8px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(240, 226, 198, 0.65));
+            border: 2px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(180, 140, 50, 0.2), inset 0 2px 8px #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: orbFloat 4s ease-in-out infinite;
             overflow: hidden;
+            animation: softFloat 3.8s ease-in-out infinite;
         }
-        .mimzik-orb img { width: 100%; height: 100%; object-fit: cover; }
+        .mimzik-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-        @keyframes orbFloat {
+        @keyframes softFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-5px); }
         }
 
-        .hero-subtitle {
+        .hero-copy {
             font-size: 13.5px;
-            color: var(--text-secondary);
-            line-height: 1.48;
-            margin-bottom: 18px;
-            position: relative;
-            z-index: 2;
+            color: var(--text-muted);
+            line-height: 1.46;
+            margin-bottom: 16px;
         }
 
-        /* Блок кредитов */
-        .credits-panel {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+        /* Блок энергии и кристаллов */
+        .energy-box {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             border-radius: 20px;
-            padding: 14px 16px;
-            margin-bottom: 16px;
-            position: relative;
-            z-index: 2;
+            padding: 13px 15px;
+            margin-bottom: 15px;
         }
-        .credits-top {
+        .energy-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
         }
-        .credits-title { font-size: 13px; font-weight: 700; color: #e2e8f0; }
-        .trial-pill {
-            background: rgba(250, 204, 21, 0.14);
-            border: 1px solid rgba(250, 204, 21, 0.3);
-            color: var(--gold-text);
+        .energy-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+        .intro-badge {
+            background: var(--gold-soft);
+            color: var(--gold-deep);
             font-size: 11px;
             font-weight: 700;
             padding: 3px 10px;
             border-radius: 10px;
         }
-        .credits-numbers {
+        .energy-sub {
             display: flex;
             justify-content: space-between;
             font-size: 12px;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
-        .bar-outer {
+        .crystal-track {
             width: 100%;
             height: 7px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.06);
             border-radius: 8px;
             overflow: hidden;
         }
-        .bar-inner {
-            width: 100%;
+        .crystal-fill {
+            width: 8%;
+            min-width: 14px;
             height: 100%;
-            background: var(--gold-gradient);
+            background: var(--gold-grad);
             border-radius: 8px;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
         }
 
-        .gold-main-btn {
+        /* Тёмная сияющая кнопка на Главной */
+        .dark-shimmer-btn {
             width: 100%;
             padding: 15px;
-            border: none;
+            border: 1px solid rgba(250, 204, 21, 0.45);
             border-radius: 18px;
-            background: var(--gold-gradient);
-            color: #0b0c10;
+            background: linear-gradient(135deg, #272522 0%, #141311 100%);
+            color: #fde047;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.2px;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.32);
+            box-shadow: 0 10px 24px rgba(25, 23, 20, 0.22);
             cursor: pointer;
-            position: relative;
-            z-index: 2;
-            transition: transform 0.15s;
         }
-        .gold-main-btn:active { transform: scale(0.97); }
 
-        /* Сияющий заголовок секции */
-        .section-glow-title {
-            font-size: 20px;
+        /* Золотая сияющая кнопка */
+        .gold-shimmer-btn {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+            background: var(--gold-grad);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            box-shadow: 0 10px 25px rgba(185, 138, 35, 0.35);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        /* Сияющий заголовок */
+        .glow-title {
+            font-size: 21px;
             font-weight: 800;
             letter-spacing: -0.3px;
-            margin: 6px 0 14px;
-            color: #ffffff;
-            text-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+            margin: 4px 0 14px;
+            color: var(--text-dark);
+            text-shadow: 0 0 20px rgba(229, 190, 83, 0.65), 0 1px 1px #ffffff;
         }
 
-        /* Сетка квадратных кристальных карточек */
-        .crystal-grid {
+        /* Квадратные кристальные карточки */
+        .cards-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
-        .crystal-card {
-            aspect-ratio: 1 / 1.05;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
-            backdrop-filter: blur(26px);
-            -webkit-backdrop-filter: blur(26px);
-            border: 1px solid var(--crystal-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px rgba(0, 0, 0, 0.35);
+        .glass-tile {
+            aspect-ratio: 1 / 1.06;
+            background: var(--crystal-card);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1.5px solid var(--crystal-edge);
+            box-shadow: var(--crystal-shadow), inset 0 1px 0 #ffffff;
             border-radius: 26px;
-            padding: 16px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.15s, border-color 0.2s;
+            transition: transform 0.15s, background 0.2s;
         }
-        .crystal-card:active {
-            transform: scale(0.96);
-            border-color: rgba(250, 204, 21, 0.45);
+        .glass-tile:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.75);
         }
-        .c-title {
+        .tile-title {
             font-size: 16px;
             font-weight: 800;
             line-height: 1.2;
-            color: #ffffff;
+            color: var(--text-dark);
             margin-bottom: 5px;
         }
-        .c-desc {
+        .tile-desc {
             font-size: 11.5px;
-            color: var(--text-secondary);
-            line-height: 1.35;
+            color: var(--text-muted);
+            line-height: 1.34;
         }
-        .badge-tag {
+        .prem-badge {
             display: inline-block;
+            background: var(--gold-grad);
+            color: #fff;
             font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             padding: 3px 8px;
             border-radius: 8px;
-            margin-bottom: 6px;
-        }
-        .badge-tag.prem {
-            background: var(--gold-gradient);
-            color: #0b0c10;
-        }
-        .badge-tag.pro {
-            background: rgba(56, 189, 248, 0.18);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: #7dd3fc;
+            margin-bottom: 5px;
         }
 
-        /* Кристальная капсула иконки в правом нижнем углу карточки */
-        .crystal-icon-box {
+        /* Прозрачный слот под образ пушистика Мимзика */
+        .mimzik-slot {
             align-self: flex-end;
-            width: 44px;
-            height: 44px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            margin-top: 6px;
         }
-        .crystal-icon-box svg {
-            width: 21px;
-            height: 21px;
-            stroke: #facc15;
-        }
+        .mimzik-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Переключение страниц */
-        .page-view { display: none; }
-        .page-view.active { display: block; }
+        /* Вкладки */
+        .tab-screen { display: none; }
+        .tab-screen.active { display: block; }
 
-        /* Страница Каталог */
-        .catalog-header-box {
-            background: var(--crystal-strong);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid var(--crystal-border);
-            box-shadow: inset 0 1px 0 var(--crystal-highlight), 0 14px 30px rgba(0, 0, 0, 0.45);
-            border-radius: 26px;
-            padding: 18px;
-            margin-bottom: 14px;
-        }
-        .search-input {
+        /* Поиск в Каталоге */
+        .search-field {
             width: 100%;
             margin-top: 12px;
-            padding: 12px 15px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(0, 0, 0, 0.35);
-            font-size: 14px;
-            color: #ffffff;
-            outline: none;
-        }
-        .search-input::placeholder { color: #64748b; }
-
-        /* Аккуратный фильтр в 2 ряда (чтобы ничего не обрезалось) */
-        .filter-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-        .filter-btn {
-            padding: 10px 8px;
-            border-radius: 14px;
-            border: 1px solid var(--crystal-border);
-            background: var(--crystal);
-            backdrop-filter: blur(20px);
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.15s;
-        }
-        .filter-btn.active {
-            background: rgba(250, 204, 21, 0.16);
-            border-color: rgba(250, 204, 21, 0.55);
-            color: #facc15;
-        }
-
-        /* Страница Тарифы */
-        .promo-crystal {
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.12));
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            backdrop-filter: blur(20px);
-            border-radius: 18px;
             padding: 13px 16px;
-            text-align: center;
-            margin-bottom: 16px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #fde047;
+            border-radius: 18px;
+            border: 1.5px solid #ffffff;
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 14px;
+            color: var(--text-dark);
+            outline: none;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
         }
-        .tariff-card {
+
+        /* Вкладка Тарифы */
+        .tariff-box {
             background: var(--crystal-strong);
             backdrop-filter: blur(30px);
             -webkit-backdrop-filter: blur(30px);
-            border: 1px solid var(--crystal-border);
-            box-shadow: inset 0 1px 0 var(--crystal-highlight), 0 18px 36px rgba(0, 0, 0, 0.5);
-            border-radius: 28px;
+            border: 1.5px solid var(--crystal-edge);
+            box-shadow: var(--crystal-shadow), inset 0 1px 1px #ffffff;
+            border-radius: 30px;
             padding: 22px 20px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             position: relative;
         }
-        .tariff-card.vip {
-            border: 1.5px solid rgba(250, 204, 21, 0.6);
-            background: linear-gradient(155deg, rgba(38, 34, 24, 0.82) 0%, rgba(16, 18, 27, 0.92) 100%);
+        .tariff-box.vip-box {
+            border: 1.5px solid rgba(212, 175, 55, 0.75);
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 234, 200, 0.62) 100%);
         }
-        .tariff-label {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #7dd3fc;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 11px;
-            border-radius: 11px;
+        .popular-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 13px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(229, 190, 83, 0.25), rgba(255, 255, 255, 0.7));
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-deep);
+            font-size: 11.5px;
+            font-weight: 800;
             margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
         }
-        .tariff-card.vip .tariff-label {
-            background: var(--gold-gradient);
-            border: none;
-            color: #0b0c10;
+        .tariff-title {
+            font-size: 24px;
             font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 2px;
         }
-        .tariff-name {
-            font-size: 23px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 8px;
+        .tariff-sub {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold-deep);
+            margin-bottom: 12px;
         }
-        .price-block {
+        .price-row {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 16px;
             flex-wrap: wrap;
         }
-        .old-val {
+        .old-price {
             text-decoration: line-through;
-            color: #64748b;
-            font-size: 16px;
+            color: #969087;
+            font-size: 17px;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 4px;
         }
-        .new-val {
-            font-size: 28px;
+        .new-price {
+            font-size: 30px;
             font-weight: 800;
-            color: #ffffff;
+            color: var(--text-dark);
             display: inline-flex;
             align-items: center;
             gap: 5px;
         }
-        .term-val {
-            font-size: 13px;
-            color: var(--text-secondary);
+        .month-label {
+            font-size: 14px;
+            color: var(--text-muted);
             font-weight: 600;
         }
-        .star-icon { width: 20px; height: 20px; flex-shrink: 0; }
-        .star-icon.mini { width: 14px; height: 14px; opacity: 0.65; }
 
-        .benefits-ul { list-style: none; margin-bottom: 20px; }
-        .benefits-ul li {
+        /* Крупная фирменная звезда Telegram Stars с вырезом */
+        .tg-star-lg { width: 24px; height: 24px; flex-shrink: 0; }
+        .tg-star-sm { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.65; }
+        .tg-star-btn { width: 21px; height: 21px; flex-shrink: 0; }
+
+        .features-list { list-style: none; margin-bottom: 14px; }
+        .features-list li {
             font-size: 13.5px;
-            color: #e2e8f0;
-            margin-bottom: 10px;
+            color: #262420;
+            margin-bottom: 9px;
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 9px;
             line-height: 1.38;
         }
-        .gold-bullet {
+        .gold-dot {
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #facc15;
+            background: #c49228;
             margin-top: 6px;
             flex-shrink: 0;
-            box-shadow: 0 0 8px #facc15;
-        }
-        .pay-cta {
-            width: 100%;
-            padding: 15px 12px;
-            border: none;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-            font-size: 14.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-        .tariff-card.vip .pay-cta {
-            background: var(--gold-gradient);
-            border: none;
-            color: #0b0c10;
-            font-weight: 800;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
         }
 
-        /* Нижняя хрустальная панель навигации */
-        .crystal-dock {
+        /* Плашка "Все функции тарифа PRO" */
+        .all-pro-accordion {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        .accordion-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .accordion-body {
+            display: none;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .all-pro-accordion.open .accordion-body { display: block; }
+
+        /* Обзорная вкладка Профиль */
+        .profile-card {
+            background: var(--crystal-strong);
+            backdrop-filter: blur(30px);
+            border: 1.5px solid var(--crystal-edge);
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: var(--crystal-shadow);
+            margin-bottom: 16px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid #ffffff;
+            border-radius: 18px;
+            padding: 12px;
+        }
+        .stat-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+        .stat-val { font-size: 15px; font-weight: 800; color: var(--text-dark); }
+
+        .style-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .s-chip {
+            padding: 8px 13px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .s-chip.active {
+            background: var(--obsidian);
+            color: #fde047;
+            border-color: var(--obsidian);
+        }
+
+        /* Нижняя кристальная панель навигации */
+        .crystal-nav {
             position: fixed;
             bottom: 16px;
             left: 20px;
             right: 20px;
-            background: rgba(18, 21, 30, 0.82);
+            background: rgba(255, 255, 255, 0.62);
             backdrop-filter: blur(30px);
             -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 32px rgba(90, 75, 50, 0.12);
             border-radius: 26px;
             padding: 6px;
             display: flex;
             gap: 6px;
             z-index: 100;
         }
-        .dock-item {
+        .nav-tab {
             flex: 1;
             padding: 11px 6px;
             border: none;
@@ -509,48 +561,38 @@
             border-radius: 20px;
             font-size: 13px;
             font-weight: 700;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             cursor: pointer;
             transition: all 0.2s;
         }
-        .dock-item.active {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        /* Модальное окно профиля */
-        .overlay-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(12px);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .overlay-bg.open { display: flex; }
-        .profile-modal {
-            width: 100%;
-            max-width: 360px;
-            background: linear-gradient(160deg, #1b1f2c 0%, #0f1119 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
-            border-radius: 28px;
-            padding: 24px 20px;
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
         }
     </style>
 </head>
-<body>
+<body class="theme-home">
 
-    <!-- Шапка -->
-    <div class="top-bar">
-        <div class="brand-logo">
-            <div class="brand-name">Мимзик</div>
-        </div>
-        <button class="profile-pill" onclick="openProfile(true)">
+    <!-- Скрытый шаблон фирменной звезды Telegram Stars с вырезом -->
+    <svg style="display:none;">
+        <defs>
+            <linearGradient id="tgStarGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe169"/>
+                <stop offset="50%" stop-color="#f5b82e"/>
+                <stop offset="100%" stop-color="#d48806"/>
+            </linearGradient>
+            <symbol id="tg-star-symbol" viewBox="0 0 24 24">
+                <path fill="url(#tgStarGold)" d="M12 1.6c.45 0 .86.26 1.05.67l2.58 5.46 5.95.82c.45.06.82.38.96.81.14.43.02.9-.31 1.21l-4.35 4.16 1.07 5.93c.08.45-.1.9-.47 1.17-.37.27-.85.3-1.26.08L12 19.06l-5.22 2.85c-.41.22-.89.19-1.26-.08-.37-.27-.55-.72-.47-1.17l1.07-5.93-4.35-4.16c-.33-.31-.45-.78-.31-1.21.14-.43.51-.75.96-.81l5.95-.82 2.58-5.46c.19-.41.6-.67 1.05-.67z"/>
+                <path fill="#ffffff" fill-opacity="0.7" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Верхняя панель -->
+    <div class="top-header">
+        <div class="brand-word">Мимзик</div>
+        <button class="profile-chip" id="top-profile-btn" onclick="openScreen('profile')">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -559,335 +601,353 @@
         </button>
     </div>
 
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
-    <div id="page-home" class="page-view active">
-        <div class="hero-crystal">
-            <div class="hero-header">
-                <div class="greet-text" id="hello-user">Привет, Друг!</div>
-                <div class="mimzik-orb" id="avatar-box">
-                    <img src="mimzik.png" alt="Мимзик" onerror="this.style.display='none'; document.getElementById('svg-mimzik').style.display='block';">
-                    <svg id="svg-mimzik" style="display:none; width: 64px; height: 64px;" viewBox="0 0 100 100">
-                        <defs>
-                            <radialGradient id="furGrad" cx="35%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#3b4259"/>
-                                <stop offset="100%" stop-color="#0f121c"/>
-                            </radialGradient>
-                            <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#38bdf8"/>
-                                <stop offset="50%" stop-color="#facc15"/>
-                                <stop offset="100%" stop-color="#38bdf8"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="28" cy="26" r="13" fill="#181c2b" stroke="#38bdf8" stroke-width="1.5"/>
-                        <circle cx="72" cy="26" r="13" fill="#181c2b" stroke="#38bdf8" stroke-width="1.5"/>
-                        <circle cx="50" cy="54" r="34" fill="url(#furGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-                        <rect x="30" y="46" width="40" height="12" rx="6" fill="#07090e" stroke="url(#visorGrad)" stroke-width="1.5"/>
-                        <circle cx="41" cy="52" r="3.5" fill="#38bdf8"/>
-                        <circle cx="59" cy="52" r="3.5" fill="#38bdf8"/>
-                    </svg>
+    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <div id="screen-home" class="tab-screen active">
+        <div class="crystal-panel">
+            <div class="hero-flex">
+                <div class="greet-h1" id="greet-heading">Привет!</div>
+                <div class="mimzik-circle">
+                    <img src="mimzik.png" alt="Мимзик" onerror="this.style.display='none';">
                 </div>
             </div>
-            <div class="hero-subtitle">Я на связи 24/7 и готов помочь: решу задачу по фото, переведу любой язык, сгенерирую картинку, видео, напомню о важном и помогу в сотнях других задач.</div>
+            <div class="hero-copy">Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.</div>
 
-            <div class="credits-panel">
-                <div class="credits-top">
-                    <span class="credits-title">Энергия и кредиты</span>
-                    <span class="trial-pill">Пробный • 7 дней</span>
+            <div class="energy-box">
+                <div class="energy-top">
+                    <span class="energy-name">Энергия и кристаллы</span>
+                    <span class="intro-badge">Знакомство • 7 дней</span>
                 </div>
-                <div class="credits-numbers">
-                    <span>Доступный баланс</span>
-                    <span style="color: #facc15;">199 / 199 кредитов</span>
+                <div class="energy-sub">
+                    <span>Использовано за период</span>
+                    <span>0 из 199 кристаллов</span>
                 </div>
-                <div class="bar-outer"><div class="bar-inner"></div></div>
+                <div class="crystal-track"><div class="crystal-fill"></div></div>
             </div>
 
-            <button class="gold-main-btn" onclick="goPage('tariffs')">Открыть полный доступ 24/7</button>
+            <button class="dark-shimmer-btn shiny-btn" onclick="openScreen('tariffs')">Управлять подпиской</button>
         </div>
 
-        <div class="section-glow-title">Мои супер возможности</div>
-        <div class="crystal-grid">
-            <div class="crystal-card" onclick="launchTool('study', 'Учёба')">
+        <div class="glow-title">Мои супер возможности</div>
+        <div class="cards-grid">
+            <div class="glass-tile" onclick="triggerTool('study', 'Учёба')">
                 <div>
-                    <div class="c-title">Учёба</div>
-                    <div class="c-desc">Решу по фото или объясню любую тему</div>
+                    <div class="tile-title">Учёба</div>
+                    <div class="tile-desc">Решу по фото или объясню любую тему</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_study.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card" onclick="launchTool('translator', 'Переводчик')">
+            <div class="glass-tile" onclick="triggerTool('translator', 'Переводчик')">
                 <div>
-                    <div class="c-title">Переводчик</div>
-                    <div class="c-desc">Понимаю все языки мира</div>
+                    <div class="tile-title">Переводчик</div>
+                    <div class="tile-desc">Понимаю все языки мира</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_lang.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card" onclick="launchTool('image', 'Генерация фото')">
+            <div class="glass-tile" onclick="triggerTool('image', 'Генерация фото')">
                 <div>
-                    <div class="c-title">Генерация фото</div>
-                    <div class="c-desc">Сгенерирую для тебя любое фото по тексту</div>
+                    <div class="tile-title">Генерация фото</div>
+                    <div class="tile-desc">Сгенерирую для тебя любое фото по тексту</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_photo.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card" onclick="launchTool('chat', 'Свободный диалог')">
+            <div class="glass-tile" onclick="triggerTool('chat', 'Свободный диалог')">
                 <div>
-                    <div class="c-title">Свободный диалог</div>
-                    <div class="c-desc">Отвечу на любой вопрос, помогу с текстом и идеями</div>
+                    <div class="tile-title">Свободный диалог</div>
+                    <div class="tile-desc">Отвечу на любой вопрос, помогу с текстом и идеями</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_chat.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card" onclick="launchTool('reminder', 'Напоминания')">
+            <div class="glass-tile" onclick="triggerTool('reminder', 'Напоминания')">
                 <div>
-                    <div class="c-title">Напоминания</div>
-                    <div class="c-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div>
+                    <div class="tile-title">Напоминания</div>
+                    <div class="tile-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_time.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card" onclick="goPage('tariffs')">
+            <div class="glass-tile" onclick="openScreen('tariffs')">
                 <div>
-                    <span class="badge-tag prem">PREMIUM</span>
-                    <div class="c-title">Генерация видео</div>
-                    <div class="c-desc">Создам ролик или оживлю твоё фото</div>
+                    <span class="prem-badge">PREMIUM</span>
+                    <div class="tile-title">Генерация видео</div>
+                    <div class="tile-desc">Создам ролик или оживлю твоё фото</div>
                 </div>
-                <div class="crystal-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                </div>
+                <div class="mimzik-slot"><img src="m_video.png" alt="" onerror="this.style.display='none'"></div>
             </div>
         </div>
     </div>
 
-    <!-- ВКЛАДКА 2: КАТАЛОГ -->
-    <div id="page-catalog" class="page-view">
-        <div class="catalog-header-box">
-            <div style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px;">Арсенал Мимзика</div>
-            <div style="font-size: 13px; color: var(--text-secondary);">500+ сценариев для учёбы, жизни, бизнеса и творчества</div>
-            <input type="text" class="search-input" id="search-field" placeholder="Найти инструмент..." oninput="applyFilters()">
+    <!-- ЭКРАН 2: КАТАЛОГ -->
+    <div id="screen-catalog" class="tab-screen">
+        <div class="crystal-panel">
+            <div style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">Каталог возможностей</div>
+            <div style="font-size: 13px; color: var(--text-muted);">Выбери направление — Мимзик сразу включит нужный режим</div>
+            <input type="text" class="search-field" id="catalog-search" placeholder="Найти инструмент..." oninput="searchCatalog()">
         </div>
 
-        <div class="filter-grid">
-            <button class="filter-btn active" onclick="chooseTier('all', this)">Все инструменты</button>
-            <button class="filter-btn" onclick="chooseTier('free', this)">Доступно сейчас</button>
-            <button class="filter-btn" onclick="chooseTier('pro', this)">Тариф PRO</button>
-            <button class="filter-btn" onclick="chooseTier('premium', this)">Тариф PREMIUM</button>
-        </div>
-
-        <div class="section-glow-title">Все инструменты</div>
-        <div class="crystal-grid">
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('study', 'Учёба')">
-                <div><div class="c-title">Учёба</div><div class="c-desc">Решу задачу по фото, напишу сочинение и объясню любую тему</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="glow-title">Все инструменты</div>
+        <div class="cards-grid">
+            <div class="glass-tile cat-card" onclick="triggerTool('study', 'Учёба')">
+                <div><div class="tile-title">Учёба</div><div class="tile-desc">Решу задачу по фото, напишу сочинение и объясню любую тему</div></div>
+                <div class="mimzik-slot"><img src="m_study.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('translator', 'Переводчик')">
-                <div><div class="c-title">Переводчик</div><div class="c-desc">Понимаю все языки мира и переведу любой текст</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('translator', 'Переводчик')">
+                <div><div class="tile-title">Переводчик</div><div class="tile-desc">Понимаю все языки мира и переведу любой текст</div></div>
+                <div class="mimzik-slot"><img src="m_lang.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('image', 'Генерация фото')">
-                <div><div class="c-title">Генерация фото</div><div class="c-desc">Сгенерирую для тебя любую картинку по тексту</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('image', 'Генерация фото')">
+                <div><div class="tile-title">Генерация фото</div><div class="tile-desc">Сгенерирую для тебя любую картинку по тексту</div></div>
+                <div class="mimzik-slot"><img src="m_photo.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('chat', 'Свободный диалог')">
-                <div><div class="c-title">Свободный диалог</div><div class="c-desc">Любые вопросы, идеи для постов, советы и общение</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('chat', 'Свободный диалог')">
+                <div><div class="tile-title">Свободный диалог</div><div class="tile-desc">Любые вопросы, живое общение и помощь в любых делах</div></div>
+                <div class="mimzik-slot"><img src="m_chat.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('reminder', 'Напоминания')">
-                <div><div class="c-title">Напоминания</div><div class="c-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('reminder', 'Напоминания')">
+                <div><div class="tile-title">Напоминания</div><div class="tile-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div></div>
+                <div class="mimzik-slot"><img src="m_time.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('mail', 'Мастер писем')">
-                <div><div class="c-title">Мастер писем</div><div class="c-desc">Составлю красивое деловое или личное письмо</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('apps', 'Сайты и приложения')">
+                <div><div class="tile-title">Сайты и приложения</div><div class="tile-desc">Напишу код, соберу сайт или помогу с программой</div></div>
+                <div class="mimzik-slot"><img src="m_code.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('editor', 'Редактор текста')">
-                <div><div class="c-title">Редактор текста</div><div class="c-desc">Исправлю все ошибки и сделаю текст идеальным</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('mail', 'Мастер писем')">
+                <div><div class="tile-title">Мастер писем</div><div class="tile-desc">Составлю красивое деловое или личное письмо</div></div>
+                <div class="mimzik-slot"><img src="m_mail.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="free" onclick="launchTool('apps', 'Сайты и приложения')">
-                <div><div class="c-title">Сайты и приложения</div><div class="c-desc">Напишу код, соберу сайт или помогу с программой</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('editor', 'Редактор текста')">
+                <div><div class="tile-title">Редактор текста</div><div class="tile-desc">Исправлю все ошибки и сделаю текст идеальным</div></div>
+                <div class="mimzik-slot"><img src="m_edit.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="pro" onclick="goPage('tariffs')">
-                <div><span class="badge-tag pro">PRO</span><div class="c-title">Режим 24/7</div><div class="c-desc">Работаю для тебя круглосуточно без очередей</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('social', 'Посты и сценарии')">
+                <div><div class="tile-title">Посты и сценарии</div><div class="tile-desc">Придумаю крутой пост для Telegram или сценарий для видео</div></div>
+                <div class="mimzik-slot"><img src="m_social.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="pro" onclick="goPage('tariffs')">
-                <div><span class="badge-tag pro">PRO</span><div class="c-title">Репетитор по иностранному</div><div class="c-desc">Помогу выучить язык и разберу грамматику</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('ideas', 'Идеи и подарки')">
+                <div><div class="tile-title">Идеи и подарки</div><div class="tile-desc">Подберу оригинальный подарок, тему для проекта или праздника</div></div>
+                <div class="mimzik-slot"><img src="m_idea.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="pro" onclick="goPage('tariffs')">
-                <div><span class="badge-tag pro">PRO</span><div class="c-title">Бизнес и маркетплейсы</div><div class="c-desc">Помогу с расчётами, рекламой и продажами</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('support', 'Психолог и поддержка')">
+                <div><div class="tile-title">Психолог и поддержка</div><div class="tile-desc">Выслушаю, помогу разобраться в мыслях и подниму настроение</div></div>
+                <div class="mimzik-slot"><img src="m_heart.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="pro" onclick="goPage('tariffs')">
-                <div><span class="badge-tag pro">PRO</span><div class="c-title">ИИ-студия Мимзик</div><div class="c-desc">Продвинутая работа с фото, файлами и графикой</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('style', 'Стиль и гардероб')">
+                <div><div class="tile-title">Стиль и гардероб</div><div class="tile-desc">Подберу образ на каждый день или подскажу, что с чем сочетать</div></div>
+                <div class="mimzik-slot"><img src="m_style.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="premium" onclick="goPage('tariffs')">
-                <div><span class="badge-tag prem">PREMIUM</span><div class="c-title">Генерация видео</div><div class="c-desc">Создам короткое видео по текстовому описанию</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('plan', 'План на день')">
+                <div><div class="tile-title">План на день</div><div class="tile-desc">Помогу составить чёткий план на день, неделю или цель</div></div>
+                <div class="mimzik-slot"><img src="m_plan.png" alt="" onerror="this.style.display='none'"></div>
             </div>
 
-            <div class="crystal-card catalog-item" data-tier="premium" onclick="goPage('tariffs')">
-                <div><span class="badge-tag prem">PREMIUM</span><div class="c-title">Фото и Видео Студия</div><div class="c-desc">Оживление фото, улучшение качества и удаление фона</div></div>
-                <div class="crystal-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('food', 'Питание и рецепты')">
+                <div><div class="tile-title">Питание и рецепты</div><div class="tile-desc">Подберу вкусный рецепт из того, что есть в холодильнике</div></div>
+                <div class="mimzik-slot"><img src="m_food.png" alt="" onerror="this.style.display='none'"></div>
             </div>
         </div>
     </div>
 
-    <!-- ВКЛАДКА 3: ТАРИФЫ -->
-    <div id="page-tariffs" class="page-view">
-        <div class="promo-crystal">Спеццена для первых пользователей Мимзика</div>
-
-        <!-- PRO -->
-        <div class="tariff-card">
-            <div class="tariff-label">Популярный выбор</div>
-            <div class="tariff-name">Тариф PRO</div>
-            <div class="price-block">
-                <span class="old-val">1 200
-                    <svg class="star-icon mini" viewBox="0 0 24 24" fill="#facc15"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    <!-- ЭКРАН 3: ТАРИФЫ -->
+    <div id="screen-tariffs" class="tab-screen">
+        <!-- Тариф PRO -->
+        <div class="tariff-box">
+            <div class="popular-pill">Популярный выбор</div>
+            <div class="tariff-title">Тариф PRO</div>
+            <div class="tariff-sub">Полный доступ</div>
+            <div class="price-row">
+                <span class="old-price">1 399
+                    <svg class="tg-star-sm"><use href="#tg-star-symbol"/></svg>
                 </span>
-                <span class="new-val">499
-                    <svg class="star-icon" viewBox="0 0 24 24" fill="#facc15"><path d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.8z"/></svg>
+                <span class="new-price">599
+                    <svg class="tg-star-lg"><use href="#tg-star-symbol"/></svg>
                 </span>
-                <span class="term-val">/ 30 дней</span>
+                <span class="month-label">на месяц</span>
             </div>
-            <ul class="benefits-ul">
-                <li><span class="gold-bullet"></span><span>Работаю для тебя <b>24/7</b> без очереди</span></li>
-                <li><span class="gold-bullet"></span><span><b>500+ задач</b> и диалогов каждую неделю</span></li>
-                <li><span class="gold-bullet"></span><span><b>25 картинок</b> в высоком качестве в неделю</span></li>
-                <li><span class="gold-bullet"></span><span>Доступ к <b>ИИ-студии Мимзик</b> и репетитору</span></li>
-                <li><span class="gold-bullet"></span><span>Бизнес, маркетплейсы и умные напоминания</span></li>
+            <ul class="features-list">
+                <li><span class="gold-dot"></span><span>Работаю для тебя <b>24/7</b></span></li>
+                <li><span class="gold-dot"></span><span><b>500+ задач</b> и диалогов каждую неделю</span></li>
+                <li><span class="gold-dot"></span><span><b>25 картинок</b> в высоком качествe в неделю</span></li>
+                <li><span class="gold-dot"></span><span>Доступ к <b>ИИ-студии Мимзика</b> и репетитору по иностранному</span></li>
+                <li><span class="gold-dot"></span><span>Бизнес, маркетплейсы и умные напоминания</span></li>
             </ul>
-            <button class="pay-cta" onclick="selectTariff('pro', 499)">
-                Подключить PRO за 499
-                <svg class="star-icon" viewBox="0 0 24 24" fill="#facc15"><path d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.8z"/></svg>
+
+            <div class="all-pro-accordion" onclick="this.classList.toggle('open')">
+                <div class="accordion-head">
+                    <span>Все функции тарифа PRO</span>
+                    <span>▾</span>
+                </div>
+                <div class="accordion-body">
+                    • Все 14 режимов каталога без ограничений<br>
+                    • Генерация фото, сайтов, кода и презентаций<br>
+                    • Расшифровка и озвучка голосовых сообщений<br>
+                    • Персональный репетитор и проверка заданий
+                </div>
+            </div>
+
+            <button class="dark-shimmer-btn shiny-btn" style="display:flex;align-items:center;justify-content:center;gap:7px;" onclick="buyPlan('pro', 599)">
+                Подключить PRO за 599
+                <svg class="tg-star-btn"><use href="#tg-star-symbol"/></svg>
             </button>
         </div>
 
-        <!-- PREMIUM -->
-        <div class="tariff-card vip">
-            <div class="tariff-label">Значок VIP-подписчика</div>
-            <div class="tariff-name">Тариф PREMIUM</div>
-            <div class="price-block">
-                <span class="old-val">3 999
-                    <svg class="star-icon mini" viewBox="0 0 24 24" fill="#facc15"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        <!-- Тариф PREMIUM -->
+        <div class="tariff-box vip-box">
+            <div class="tariff-title">Тариф PREMIUM</div>
+            <div class="tariff-sub">Максимальные возможности</div>
+            <div class="price-row">
+                <span class="old-price">3 999
+                    <svg class="tg-star-sm"><use href="#tg-star-symbol"/></svg>
                 </span>
-                <span class="new-val">1 799
-                    <svg class="star-icon" viewBox="0 0 24 24" fill="#facc15"><path d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.8z"/></svg>
+                <span class="new-price">1 799
+                    <svg class="tg-star-lg"><use href="#tg-star-symbol"/></svg>
                 </span>
-                <span class="term-val">/ 30 дней</span>
+                <span class="month-label">на месяц</span>
             </div>
-            <ul class="benefits-ul">
-                <li><span class="gold-bullet"></span><span>Статус и <b>значок VIP-подписчика</b> в профиле</span></li>
-                <li><span class="gold-bullet"></span><span><b>1 000+ задач</b> и диалогов каждую неделю</span></li>
-                <li><span class="gold-bullet"></span><span><b>75 картинок</b> в неделю (300 в месяц)</span></li>
-                <li><span class="gold-bullet"></span><span><b>3 генерации видео</b> в неделю + оживление фото</span></li>
-                <li><span class="gold-bullet"></span><span>Полная Фото и Видео Студия (апскейл, удаление фона)</span></li>
-                <li><span style="font-size:15px;line-height:1;">🚀</span><span>Максимальный VIP-приоритет сервера 24/7</span></li>
+            <ul class="features-list">
+                <li><span class="gold-dot"></span><span>Статус и <b>значок VIP-подписчика</b> в профиле</span></li>
+                <li><span class="gold-dot"></span><span><b>1 000+ задач</b> и диалогов каждую неделю</span></li>
+                <li><span class="gold-dot"></span><span><b>75 картинок</b> в высоком качестве в неделю</span></li>
+                <li><span class="gold-dot"></span><span><b>3 генерации видео</b> в неделю + оживление фото</span></li>
+                <li><span class="gold-dot"></span><span>Полный доступ к <b>ИИ-студии</b> в Premium-качестве</span></li>
+                <li><span class="gold-dot"></span><span>Максимальный VIP-приоритет сервера 24/7</span></li>
             </ul>
-            <button class="pay-cta" onclick="selectTariff('premium', 1799)">
+
+            <button class="gold-shimmer-btn shiny-btn" onclick="buyPlan('premium', 1799)">
                 Подключить PREMIUM за 1 799
-                <svg class="star-icon" viewBox="0 0 24 24" fill="#0b0c10"><path d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.8z"/></svg>
+                <svg class="tg-star-btn"><use href="#tg-star-symbol"/></svg>
             </button>
         </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
-    <div class="crystal-dock">
-        <button class="dock-item active" id="nav-home" onclick="goPage('home')">Главная</button>
-        <button class="dock-item" id="nav-catalog" onclick="goPage('catalog')">Каталог</button>
-        <button class="dock-item" id="nav-tariffs" onclick="goPage('tariffs')">Тарифы</button>
+    <!-- ЭКРАН 4: ОБЗОРНЫЙ ПРОФИЛЬ -->
+    <div id="screen-profile" class="tab-screen">
+        <div class="profile-card">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                <div class="mimzik-circle" style="width:64px;height:64px;animation:none;">
+                    <img src="mimzik.png" alt="" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <div style="font-size:21px;font-weight:800;" id="prof-user-name">Пользователь</div>
+                    <div style="font-size:12.5px;color:var(--gold-deep);font-weight:700;" id="prof-user-id">Личный кабинет Мимзика</div>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-pill">
+                    <div class="stat-lbl">Тариф</div>
+                    <div class="stat-val">Знакомство • 7 дней</div>
+                    <div style="font-size:11px;color:var(--gold-deep);font-weight:600;margin-top:2px;" id="trial-end-date">До 6 января</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-lbl">Баланс</div>
+                    <div class="stat-val" style="color:var(--gold-deep);">199 Кристаллов</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Активен</div>
+                </div>
+            </div>
+
+            <button class="gold-shimmer-btn shiny-btn" onclick="openScreen('tariffs')">Управлять подпиской</button>
+        </div>
+
+        <div class="profile-card">
+            <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Как Мимзику к тебе обращаться?</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">Выбери стиль общения — Мимзик запомнит его в чате</div>
+            <div class="style-chips" id="address-chips">
+                <div class="s-chip active" onclick="setAddressStyle(this, 'По имени')">По имени</div>
+                <div class="s-chip" onclick="setAddressStyle(this, 'На «ты» по-дружески')">На «ты»</div>
+                <div class="s-chip" onclick="setAddressStyle(this, 'На «Вы» уважительно')">На «Вы»</div>
+                <div class="s-chip" onclick="setAddressStyle(this, 'Босс')">Босс</div>
+            </div>
+        </div>
     </div>
 
-    <!-- Окно Профиля -->
-    <div class="overlay-bg" id="profile-overlay" onclick="if(event.target===this) openProfile(false)">
-        <div class="profile-modal">
-            <div style="font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 4px;" id="modal-name">Профиль</div>
-            <div style="font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 16px;">Тариф: Бесплатный (7 дней)</div>
-            <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 14px; font-size: 13px; color: #e2e8f0; margin-bottom: 16px; line-height: 1.6;">
-                Баланс: <b style="color: #facc15;">199 кредитов</b><br>
-                <span style="font-size: 11.5px; color: #94a3b8;">Текстовый запрос — 5 кредитов<br>Учёба и решение по фото — 10 кредитов<br>Генерация картинки — 40 кредитов</span>
-            </div>
-            <button class="gold-main-btn" onclick="openProfile(false); goPage('tariffs');">Подключить PRO или PREMIUM</button>
-        </div>
+    <!-- Нижняя кристальная панель -->
+    <div class="crystal-nav">
+        <button class="nav-tab active" id="tab-home" onclick="openScreen('home')">Главная</button>
+        <button class="nav-tab" id="tab-catalog" onclick="openScreen('catalog')">Каталог</button>
+        <button class="nav-tab" id="tab-tariffs" onclick="openScreen('tariffs')">Тарифы</button>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor('#08090d');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#08090d');
 
-        const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
-        if (tgUser && tgUser.first_name) {
-            document.getElementById('hello-user').innerText = 'Привет, ' + tgUser.first_name + '!';
-            document.getElementById('modal-name').innerText = tgUser.first_name;
+        // Получаем имя пользователя из Telegram
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user) {
+            const firstName = user.first_name || '';
+            if (firstName) {
+                document.getElementById('greet-heading').innerText = 'Привет, ' + firstName + '!';
+                document.getElementById('prof-user-name').innerText = firstName + (user.last_name ? ' ' + user.last_name : '');
+            }
+            if (user.username) {
+                document.getElementById('prof-user-id').innerText = '@' + user.username;
+            }
         }
 
-        function goPage(page) {
-            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.dock-item').forEach(n => n.classList.remove('active'));
-            document.getElementById('page-' + page).classList.add('active');
-            document.getElementById('nav-' + page).classList.add('active');
+        // Автоматический расчёт даты окончания 7 дней знакомства
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 7);
+        const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+        document.getElementById('trial-end-date').innerText = 'До ' + endDate.getDate() + ' ' + months[endDate.getMonth()];
+
+        function openScreen(name) {
+            document.querySelectorAll('.tab-screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('screen-' + name).classList.add('active');
+
+            const profBtn = document.getElementById('top-profile-btn');
+            if (name === 'profile') {
+                profBtn.classList.add('active');
+            } else {
+                profBtn.classList.remove('active');
+                const navEl = document.getElementById('tab-' + name);
+                if (navEl) navEl.classList.add('active');
+            }
+
+            // Меняем цветовую атмосферу фона под выбранную вкладку
+            document.body.className = 'theme-' + name;
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
-        function openProfile(show) {
-            document.getElementById('profile-overlay').classList.toggle('open', show);
-        }
-
-        let activeTier = 'all';
-        function chooseTier(tier, el) {
-            activeTier = tier;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        function setAddressStyle(el, styleName) {
+            document.querySelectorAll('.s-chip').forEach(c => c.classList.remove('active'));
             el.classList.add('active');
-            applyFilters();
+            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
-        function applyFilters() {
-            const query = document.getElementById('search-field').value.toLowerCase();
-            document.querySelectorAll('.catalog-item').forEach(item => {
-                const okTier = (activeTier === 'all') || (item.dataset.tier === activeTier);
-                const okText = item.innerText.toLowerCase().includes(query);
-                item.style.display = (okTier && okText) ? 'flex' : 'none';
+        function searchCatalog() {
+            const q = document.getElementById('catalog-search').value.toLowerCase();
+            document.querySelectorAll('.cat-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
             });
         }
 
-        function launchTool(toolId, toolTitle) {
+        function triggerTool(toolId, toolName) {
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-            tg.sendData(JSON.stringify({ action: 'select_tool', tool: toolId, name: toolTitle }));
+            tg.sendData(JSON.stringify({ action: 'select_tool', tool: toolId, name: toolName }));
             tg.close();
         }
 
-        function selectTariff(planId, starsCount) {
+        function buyPlan(planId, stars) {
             if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            tg.sendData(JSON.stringify({ action: 'buy_plan', plan: planId, stars: starsCount }));
+            tg.sendData(JSON.stringify({ action: 'buy_plan', plan: planId, stars: stars }));
             tg.close();
         }
     </script>
