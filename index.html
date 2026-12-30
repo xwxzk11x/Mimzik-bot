@@ -4,117 +4,300 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Мимзик</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <script src="https://telegram.org"></script>
+    <script>
+        (function(){
+            var f = document.createElement('link');
+            f.rel = 'stylesheet';
+            f.href = 'https://' + 'googleapis.com';
+            document.head.appendChild(f);
+
+            var s = document.createElement('script');
+            s.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+            s.onload = function(){ if (window.initMimzikApp) window.initMimzikApp(); };
+            document.head.appendChild(s);
+        })();
+    </script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { padding: 16px 16px 112px; min-height: 100vh; overflow-x: hidden; transition: background 0.45s ease, color 0.3s ease; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        body.theme-home { color: #191816; background-color: #f3eee5; background-image: radial-gradient(circle at 12% 8%, rgba(242,198,109,0.55) 0%, transparent 45%), radial-gradient(circle at 88% 22%, rgba(186,220,255,0.5) 0%, transparent 48%), radial-gradient(circle at 20% 72%, rgba(232,195,255,0.4) 0%, transparent 50%), radial-gradient(circle at 85% 88%, rgba(245,208,130,0.5) 0%, transparent 45%); background-attachment: fixed; }
-        body.theme-catalog { color: #f8fafc; background-color: #141226; background-image: radial-gradient(circle at 15% 10%, rgba(99,102,241,0.48) 0%, transparent 46%), radial-gradient(circle at 88% 24%, rgba(168,85,247,0.45) 0%, transparent 48%), radial-gradient(circle at 20% 78%, rgba(59,130,246,0.42) 0%, transparent 50%), radial-gradient(circle at 85% 88%, rgba(139,92,246,0.45) 0%, transparent 45%); background-attachment: fixed; }
-        body.theme-tariffs { color: #ffffff; background-color: #110d20; background-image: radial-gradient(circle at 12% 12%, rgba(168,85,247,0.52) 0%, transparent 48%), radial-gradient(circle at 88% 22%, rgba(236,72,153,0.42) 0%, transparent 48%), radial-gradient(circle at 50% 60%, rgba(59,130,246,0.38) 0%, transparent 52%), radial-gradient(circle at 20% 90%, rgba(192,132,252,0.42) 0%, transparent 48%); background-attachment: fixed; }
-        body.theme-profile { color: #191816; background-color: #efeaf4; background-image: radial-gradient(circle at 16% 12%, rgba(192,132,252,0.35) 0%, transparent 46%), radial-gradient(circle at 85% 28%, rgba(147,197,253,0.42) 0%, transparent 48%), radial-gradient(circle at 22% 85%, rgba(244,114,182,0.25) 0%, transparent 48%); background-attachment: fixed; }
+        body {
+            padding: 16px 16px 112px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.45s ease, color 0.3s ease;
+        }
 
+        /* ========================================================
+           1. ГЛАВНАЯ: Сбалансированный фиолетово-розово-синий хрусталь (средний тон, без золота)
+           ======================================================== */
+        body.theme-home {
+            color: #ffffff;
+            background-color: #261f47;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.72) 0%, transparent 48%),
+                radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 22% 72%, rgba(59, 130, 246, 0.62) 0%, transparent 52%),
+                radial-gradient(circle at 85% 88%, rgba(168, 85, 247, 0.58) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+
+        /* ========================================================
+           2. КАТАЛОГ: Более светлый небесно-лавандовый хрусталь
+           ======================================================== */
+        body.theme-catalog {
+            color: #1e1b4b;
+            background-color: #d9d6f5;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(165, 180, 252, 0.85) 0%, transparent 50%),
+                radial-gradient(circle at 88% 24%, rgba(216, 180, 254, 0.85) 0%, transparent 50%),
+                radial-gradient(circle at 20% 78%, rgba(147, 197, 253, 0.8) 0%, transparent 52%),
+                radial-gradient(circle at 85% 88%, rgba(245, 208, 254, 0.75) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+
+        /* ========================================================
+           3. ТАРИФЫ: Светлый сиренево-розовый перламутр
+           ======================================================== */
+        body.theme-tariffs {
+            color: #1e1b4b;
+            background-color: #e2daf7;
+            background-image:
+                radial-gradient(circle at 14% 12%, rgba(196, 181, 253, 0.85) 0%, transparent 50%),
+                radial-gradient(circle at 86% 20%, rgba(249, 168, 212, 0.72) 0%, transparent 50%),
+                radial-gradient(circle at 50% 60%, rgba(165, 180, 252, 0.78) 0%, transparent 55%),
+                radial-gradient(circle at 20% 90%, rgba(216, 180, 254, 0.8) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+
+        /* ========================================================
+           4. ПРОФИЛЬ: Светлый жемчужно-лавандовый хрусталь
+           ======================================================== */
+        body.theme-profile {
+            color: #1e1b4b;
+            background-color: #dfd9f6;
+            background-image:
+                radial-gradient(circle at 16% 12%, rgba(196, 181, 253, 0.85) 0%, transparent 48%),
+                radial-gradient(circle at 85% 28%, rgba(147, 197, 253, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 22% 85%, rgba(244, 114, 182, 0.45) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+
+        /* Анимация сияния кнопок */
         @keyframes shimmerSweep { 0% { transform: translateX(-150%) skewX(-22deg); } 55%, 100% { transform: translateX(260%) skewX(-22deg); } }
         .shiny-btn { position: relative; overflow: hidden; transition: transform 0.15s; }
-        .shiny-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent); animation: shimmerSweep 3s infinite; pointer-events: none; }
+        .shiny-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent); animation: shimmerSweep 3s infinite; pointer-events: none; }
         .shiny-btn:active { transform: scale(0.96); }
 
+        /* Шапка */
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-        .brand-word { font-size: 23px; font-weight: 800; letter-spacing: -0.4px; padding-left: 4px; }
-        .profile-chip { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 8px 20px rgba(0,0,0,0.08); padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; color: #191816; cursor: pointer; }
-        body.theme-catalog .profile-chip, body.theme-tariffs .profile-chip { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); color: #ffffff; }
-        body.theme-catalog .profile-chip svg, body.theme-tariffs .profile-chip svg { stroke: #ffffff; }
-        .profile-chip svg { width: 15px; height: 15px; stroke: #191816; }
+        .brand-word { font-size: 24px; font-weight: 900; letter-spacing: -0.3px; padding-left: 4px; }
+        .profile-chip {
+            display: flex; align-items: center; gap: 7px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 20px rgba(30, 27, 75, 0.12);
+            padding: 8px 14px; border-radius: 22px;
+            font-size: 13px; font-weight: 800; color: inherit; cursor: pointer;
+        }
+        body.theme-catalog .profile-chip, body.theme-tariffs .profile-chip, body.theme-profile .profile-chip {
+            background: rgba(255, 255, 255, 0.58);
+            border-color: rgba(255, 255, 255, 0.9);
+            color: #1e1b4b;
+        }
+        .profile-chip.active { background: #6d28d9 !important; color: #ffffff !important; border-color: #6d28d9 !important; }
+        .profile-chip svg { width: 15px; height: 15px; stroke: currentColor; }
 
-        .crystal-panel { background: rgba(255,255,255,0.62); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1.5px solid rgba(255,255,255,0.92); box-shadow: 0 14px 34px rgba(100,85,60,0.08), inset 0 1px 0 #ffffff; border-radius: 30px; padding: 20px; margin-bottom: 22px; }
-        body.theme-catalog .crystal-panel { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.22); box-shadow: 0 16px 36px rgba(0,0,0,0.35); }
+        /* Кристальные панели */
+        .crystal-panel {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 16px 36px rgba(20, 15, 50, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            border-radius: 30px; padding: 20px; margin-bottom: 22px;
+        }
+        body.theme-catalog .crystal-panel, body.theme-tariffs .crystal-panel, body.theme-profile .crystal-panel {
+            background: rgba(255, 255, 255, 0.58);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 14px 32px rgba(79, 70, 229, 0.1), inset 0 1px 0 #ffffff;
+        }
 
         .hero-flex { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-        .greet-h1 { font-size: 25px; font-weight: 800; line-height: 1.18; letter-spacing: -0.4px; }
-        .mimzik-circle { width: 82px; height: 82px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(235,222,198,0.7)); border: 2px solid #ffffff; box-shadow: 0 10px 25px rgba(180,140,50,0.22); display: flex; align-items: center; justify-content: center; overflow: hidden; animation: softFloat 3.8s ease-in-out infinite; }
+        .greet-h1 { font-size: 26px; font-weight: 900; line-height: 1.18; letter-spacing: -0.3px; }
+        .mimzik-circle {
+            width: 82px; height: 82px; flex-shrink: 0; border-radius: 50%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.35), rgba(168, 85, 247, 0.25));
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 10px 25px rgba(88, 28, 135, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; animation: softFloat 3.8s ease-in-out infinite;
+        }
         .mimzik-circle img { width: 100%; height: 100%; object-fit: cover; }
         @keyframes softFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
 
-        .hero-copy { font-size: 13.5px; color: #5e5951; line-height: 1.46; margin-bottom: 16px; }
-        .energy-box { background: rgba(255,255,255,0.48); border: 1.5px solid rgba(255,255,255,0.9); border-radius: 20px; padding: 13px 15px; margin-bottom: 15px; }
+        .hero-copy { font-size: 14px; color: rgba(255, 255, 255, 0.85); line-height: 1.46; margin-bottom: 16px; }
+        .energy-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px; padding: 13px 15px; margin-bottom: 15px;
+        }
         .energy-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .energy-name { font-size: 13px; font-weight: 700; }
-        .intro-badge { background: rgba(139,92,246,0.14); color: #6d28d9; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
-        .energy-sub { display: flex; justify-content: space-between; font-size: 12px; color: #645f57; font-weight: 600; margin-bottom: 7px; }
-        .crystal-track { width: 100%; height: 7px; background: rgba(0,0,0,0.06); border-radius: 8px; overflow: hidden; }
-        .crystal-fill { width: 8%; min-width: 14px; height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); border-radius: 8px; }
+        .energy-name { font-size: 13.5px; font-weight: 800; }
+        .intro-badge { background: rgba(236, 72, 153, 0.28); border: 1px solid rgba(244, 114, 182, 0.5); color: #fbcfe8; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 10px; }
+        .energy-sub { display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255, 255, 255, 0.8); font-weight: 700; margin-bottom: 7px; }
+        .crystal-track { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.15); border-radius: 8px; overflow: hidden; }
+        .crystal-fill { width: 8%; min-width: 14px; height: 100%; background: linear-gradient(90deg, #60a5fa, #e879f9); border-radius: 8px; }
 
-        .manage-sub-btn { width: 100%; padding: 15px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 18px; background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%); color: #ffffff; font-size: 15px; font-weight: 700; box-shadow: 0 10px 24px rgba(124,58,237,0.32); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .section-heading-home { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; margin: 4px 0 14px; color: #191816; text-shadow: 0 0 20px rgba(229,190,83,0.65), 0 1px 1px #ffffff; }
-        .section-heading-catalog { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; margin: 4px 0 14px; color: #ffffff; text-shadow: 0 2px 14px rgba(99,102,241,0.5); }
+        .manage-sub-btn {
+            width: 100%; padding: 15px; border: 1.5px solid rgba(255, 255, 255, 0.4); border-radius: 18px;
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+            color: #ffffff; font-size: 15px; font-weight: 800;
+            box-shadow: 0 10px 24px rgba(147, 51, 234, 0.35);
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
 
+        .section-heading { font-size: 21px; font-weight: 900; letter-spacing: -0.2px; margin: 4px 0 14px; }
+
+        /* Идеально ровная сетка квадратных карточек */
         .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
-        .glass-tile { min-height: 158px; border-radius: 26px; padding: 15px; border: 1.5px solid rgba(255,255,255,0.9); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); box-shadow: 0 10px 26px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.85); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.15s; }
+        .glass-tile {
+            min-height: 158px; border-radius: 26px; padding: 15px;
+            backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; overflow: hidden; cursor: pointer; transition: transform 0.15s;
+        }
         .glass-tile:active { transform: scale(0.96); }
 
-        .tint-1 { background: linear-gradient(145deg, rgba(219,234,254,0.72), rgba(255,255,255,0.54)); }
-        .tint-2 { background: linear-gradient(145deg, rgba(243,232,255,0.72), rgba(255,255,255,0.54)); }
-        .tint-3 { background: linear-gradient(145deg, rgba(252,231,243,0.72), rgba(255,255,255,0.54)); }
-        .tint-4 { background: linear-gradient(145deg, rgba(209,250,229,0.72), rgba(255,255,255,0.54)); }
-        .tint-5 { background: linear-gradient(145deg, rgba(254,243,199,0.72), rgba(255,255,255,0.54)); }
-        .tint-6 { background: linear-gradient(145deg, rgba(224,231,255,0.75), rgba(255,255,255,0.56)); }
+        /* Карточки на Главной (средний хрустальный тон) */
+        body.theme-home .glass-tile {
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 26px rgba(15, 10, 40, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        .tint-1 { background: linear-gradient(145deg, rgba(99, 102, 241, 0.28), rgba(255, 255, 255, 0.1)); }
+        .tint-2 { background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(255, 255, 255, 0.1)); }
+        .tint-3 { background: linear-gradient(145deg, rgba(236, 72, 153, 0.28), rgba(255, 255, 255, 0.1)); }
+        .tint-4 { background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(255, 255, 255, 0.1)); }
+        .tint-5 { background: linear-gradient(145deg, rgba(139, 92, 246, 0.28), rgba(255, 255, 255, 0.1)); }
+        .tint-6 { background: linear-gradient(145deg, rgba(217, 70, 239, 0.3), rgba(255, 255, 255, 0.12)); }
 
-        body.theme-catalog .glass-tile { background: linear-gradient(150deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 100%); border: 1.5px solid rgba(255,255,255,0.24); box-shadow: 0 12px 28px rgba(0,0,0,0.32); }
-        body.theme-catalog .tile-title { color: #ffffff; }
-        body.theme-catalog .tile-desc { color: #cbd5e1; }
+        body.theme-home .tile-title { color: #ffffff; }
+        body.theme-home .tile-desc { color: rgba(255, 255, 255, 0.78); }
 
-        .tile-title { font-size: 16px; font-weight: 800; line-height: 1.2; color: #191816; margin-bottom: 5px; }
-        .tile-desc { font-size: 11.5px; color: #5c574f; line-height: 1.34; }
+        /* Светлые хрустальные карточки в Каталоге */
+        body.theme-catalog .glass-tile {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08), inset 0 1px 0 #ffffff;
+        }
+        body.theme-catalog .tile-title { color: #1e1b4b; }
+        body.theme-catalog .tile-desc { color: #4c4675; }
+
+        .tile-title { font-size: 16px; font-weight: 800; line-height: 1.2; margin-bottom: 5px; }
+        .tile-desc { font-size: 11.5px; line-height: 1.34; font-weight: 600; }
         .prem-badge { display: inline-block; background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #ffffff; font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 8px; margin-bottom: 5px; }
 
-        .mimzik-slot { align-self: flex-end; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden; margin-top: 6px; display: flex; }
+        .mimzik-slot { align-self: flex-end; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.8); box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden; margin-top: 6px; display: flex; }
         .mimzik-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-        .search-field { width: 100%; margin-top: 12px; padding: 13px 16px; border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.28); background: rgba(15,14,32,0.45); font-size: 14px; color: #ffffff; outline: none; }
-        .search-field::placeholder { color: #94a3b8; }
+        .search-field { width: 100%; margin-top: 12px; padding: 13px 16px; border-radius: 18px; border: 1.5px solid #ffffff; background: rgba(255, 255, 255, 0.72); font-size: 14px; font-weight: 700; color: #1e1b4b; outline: none; }
+        .search-field::placeholder { color: #6b6696; }
 
-        .tariff-box { background: linear-gradient(155deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1.5px solid rgba(255,255,255,0.24); box-shadow: 0 20px 44px rgba(0,0,0,0.45); border-radius: 30px; padding: 22px 20px; margin-bottom: 18px; }
-        .tariff-box.vip-box { border: 1.5px solid rgba(216,180,254,0.55); background: linear-gradient(155deg, rgba(168,85,247,0.22) 0%, rgba(236,72,153,0.14) 50%, rgba(30,27,75,0.65) 100%); }
-        .popular-pill { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(139,92,246,0.35), rgba(59,130,246,0.35)); border: 1px solid rgba(196,181,253,0.5); color: #e9d5ff; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; box-shadow: 0 0 16px rgba(139,92,246,0.35); }
-        .tariff-title { font-size: 25px; font-weight: 800; color: #ffffff; margin-bottom: 3px; text-shadow: 0 0 20px rgba(192,132,252,0.45); }
-        .tariff-sub-pro { font-size: 13.5px; font-weight: 700; color: #93c5fd; margin-bottom: 14px; }
-        .tariff-sub-vip { font-size: 14px; font-weight: 800; color: #f0abfc; text-shadow: 0 0 16px rgba(232,121,249,0.75); margin-bottom: 14px; }
+        /* Светлые кристальные карточки Тарифов */
+        .tariff-box {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 40px rgba(99, 102, 241, 0.12), inset 0 1px 0 #ffffff;
+            border-radius: 30px; padding: 22px 20px; margin-bottom: 18px;
+        }
+        .tariff-box.vip-box {
+            border: 1.5px solid rgba(192, 132, 252, 0.85);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.75) 0%, rgba(243, 232, 255, 0.68) 50%, rgba(252, 231, 243, 0.65) 100%);
+        }
+        .popular-pill {
+            display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(59, 130, 246, 0.18));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #6d28d9; font-size: 11.5px; font-weight: 800; margin-bottom: 10px;
+        }
+        .tariff-title { font-size: 25px; font-weight: 900; color: #1e1b4b; margin-bottom: 3px; }
+        .tariff-sub-pro { font-size: 13.5px; font-weight: 800; color: #4f46e5; margin-bottom: 14px; }
+        .tariff-sub-vip { font-size: 14px; font-weight: 900; color: #9333ea; text-shadow: 0 0 14px rgba(192, 132, 252, 0.55); margin-bottom: 14px; }
 
         .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-        .old-price { text-decoration: line-through; color: #94a3b8; font-size: 18px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
-        .new-price { font-size: 32px; font-weight: 800; color: #ffffff; display: inline-flex; align-items: center; gap: 6px; letter-spacing: -0.5px; }
-        .month-label { font-size: 15px; color: #cbd5e1; font-weight: 700; }
+        .old-price { text-decoration: line-through; color: #7e78a3; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+        .new-price { font-size: 33px; font-weight: 900; color: #1e1b4b; display: inline-flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
+        .term-pill {
+            background: rgba(109, 40, 217, 0.1);
+            border: 1px solid rgba(109, 40, 217, 0.22);
+            color: #5b21b6;
+            font-size: 12px; font-weight: 800;
+            padding: 4px 10px; border-radius: 11px;
+        }
 
         .features-list { list-style: none; margin-bottom: 16px; }
-        .features-list li { font-size: 13.5px; color: #f1f5f9; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
-        .check-ray { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; stroke: #c084fc; }
+        .features-list li { font-size: 13.5px; color: #2e2a5c; font-weight: 600; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+        .check-ray { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; stroke: #7c3aed; }
 
-        .all-funcs-accordion { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 12px 15px; margin-bottom: 16px; cursor: pointer; }
-        .accordion-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #ffffff; }
-        .accordion-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; color: #e2e8f0; line-height: 1.6; }
+        .all-funcs-accordion { background: rgba(255, 255, 255, 0.58); border: 1.5px solid #ffffff; border-radius: 18px; padding: 12px 15px; margin-bottom: 16px; cursor: pointer; }
+        .accordion-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: #1e1b4b; }
+        .accordion-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(109, 40, 217, 0.12); font-size: 12.5px; color: #433d70; font-weight: 600; line-height: 1.6; }
         .all-funcs-accordion.open .accordion-body { display: block; }
 
-        .pro-glass-btn { width: 100%; padding: 15px 10px; border: 1.5px solid rgba(192,132,252,0.65); border-radius: 18px; background: linear-gradient(135deg, rgba(139,92,246,0.38) 0%, rgba(99,102,241,0.35) 100%); backdrop-filter: blur(20px); color: #f3e8ff; font-size: 14px; font-weight: 800; box-shadow: 0 10px 26px rgba(139,92,246,0.35); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
-        .vip-glow-btn { width: 100%; padding: 15px 10px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 18px; background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); color: #ffffff; font-size: 14px; font-weight: 800; box-shadow: 0 12px 28px rgba(236,72,153,0.42); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+        .pro-glass-btn {
+            width: 100%; padding: 15px 10px; border: 1.5px solid rgba(124, 58, 237, 0.45); border-radius: 18px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(79, 70, 229, 0.18) 100%);
+            backdrop-filter: blur(20px); color: #4c1d95; font-size: 14px; font-weight: 900;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.18);
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
+        .vip-glow-btn {
+            width: 100%; padding: 15px 10px; border: 1.5px solid rgba(255, 255, 255, 0.6); border-radius: 18px;
+            background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+            color: #ffffff; font-size: 14px; font-weight: 900;
+            box-shadow: 0 12px 26px rgba(219, 39, 119, 0.32);
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
 
+        /* Профиль */
         .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
-        .stat-pill { background: rgba(255,255,255,0.55); border: 1.5px solid #ffffff; border-radius: 18px; padding: 12px; }
-        .stat-lbl { font-size: 11px; color: #645f57; font-weight: 600; margin-bottom: 4px; }
-        .stat-val { font-size: 15px; font-weight: 800; color: #191816; }
+        .stat-pill { background: rgba(255, 255, 255, 0.72); border: 1.5px solid #ffffff; border-radius: 18px; padding: 12px; }
+        .stat-lbl { font-size: 11px; color: #645f8c; font-weight: 700; margin-bottom: 4px; }
+        .stat-val { font-size: 15px; font-weight: 900; color: #1e1b4b; }
 
         .style-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .s-chip { padding: 8px 13px; border-radius: 14px; background: rgba(255,255,255,0.6); border: 1.5px solid #ffffff; font-size: 12.5px; font-weight: 700; color: #5c574f; cursor: pointer; }
-        .s-chip.active { background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
+        .s-chip { padding: 8px 13px; border-radius: 14px; background: rgba(255, 255, 255, 0.7); border: 1.5px solid #ffffff; font-size: 12.5px; font-weight: 800; color: #4c4675; cursor: pointer; }
+        .s-chip.active { background: #6d28d9; color: #ffffff; border-color: #6d28d9; }
 
-        .crystal-nav { position: fixed; bottom: 16px; left: 18px; right: 18px; background: rgba(255,255,255,0.68); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1.5px solid rgba(255,255,255,0.95); box-shadow: 0 12px 32px rgba(0,0,0,0.14); border-radius: 26px; padding: 6px; display: flex; gap: 6px; z-index: 100; }
-        body.theme-catalog .crystal-nav, body.theme-tariffs .crystal-nav { background: rgba(20,18,42,0.78); border-color: rgba(255,255,255,0.22); }
-        .nav-tab { flex: 1; padding: 9px 4px; border: none; background: transparent; border-radius: 20px; font-size: 12px; font-weight: 700; color: #645f57; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all 0.2s; }
-        body.theme-catalog .nav-tab, body.theme-tariffs .nav-tab { color: #94a3b8; }
+        /* Нижняя панель навигации */
+        .crystal-nav {
+            position: fixed; bottom: 16px; left: 18px; right: 18px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 12px 32px rgba(20, 15, 50, 0.25);
+            border-radius: 26px; padding: 6px; display: flex; gap: 6px; z-index: 100;
+        }
+        body.theme-catalog .crystal-nav, body.theme-tariffs .crystal-nav, body.theme-profile .crystal-nav {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: #ffffff;
+            box-shadow: 0 12px 30px rgba(79, 70, 229, 0.14);
+        }
+        .nav-tab {
+            flex: 1; padding: 9px 4px; border: none; background: transparent;
+            border-radius: 20px; font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.75);
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all 0.2s;
+        }
+        body.theme-catalog .nav-tab, body.theme-tariffs .nav-tab, body.theme-profile .nav-tab { color: #645f8c; }
         .nav-tab svg { width: 18px; height: 18px; stroke: currentColor; }
-        .nav-tab.active { background: #ffffff; color: #6d28d9; box-shadow: 0 4px 14px rgba(109,40,217,0.16); }
-        body.theme-catalog .nav-tab.active, body.theme-tariffs .nav-tab.active { background: rgba(139,92,246,0.28); color: #e9d5ff; box-shadow: 0 0 18px rgba(139,92,246,0.45); }
-        .nav-tab.active svg { filter: drop-shadow(0 0 6px rgba(168,85,247,0.8)); }
+        .nav-tab.active { background: #ffffff; color: #6d28d9; box-shadow: 0 4px 14px rgba(109, 40, 217, 0.22); }
+        .nav-tab.active svg { filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.7)); }
 
         .tab-screen { display: none; }
         .tab-screen.active { display: block; }
@@ -135,7 +318,7 @@
         <div class="crystal-panel">
             <div class="hero-flex">
                 <div class="greet-h1" id="greet-heading">Привет!</div>
-                <div class="mimzik-circle"><img class="m-avatar" alt="Мимзик"></div>
+                <div class="mimzik-circle"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt="Мимзик"></div>
             </div>
             <div class="hero-copy">Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.</div>
             <div class="energy-box">
@@ -149,19 +332,60 @@
             </button>
         </div>
 
-        <div class="section-heading-home">Мои супер возможности</div>
-        <div class="cards-grid" id="home-cards"></div>
+        <div class="section-heading">Мои супер возможности</div>
+        <div class="cards-grid">
+            <div class="glass-tile tint-1" onclick="triggerTool('study', 'Учёба')">
+                <div><div class="tile-title">Учёба</div><div class="tile-desc">Решу по фото или объясню любую тему</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+            <div class="glass-tile tint-2" onclick="triggerTool('translator', 'Переводчик')">
+                <div><div class="tile-title">Переводчик</div><div class="tile-desc">Понимаю все языки мира</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+            <div class="glass-tile tint-3" onclick="triggerTool('image', 'Генерация фото')">
+                <div><div class="tile-title">Генерация фото</div><div class="tile-desc">Сгенерирую для тебя любое фото по тексту</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+            <div class="glass-tile tint-4" onclick="triggerTool('chat', 'Свободный диалог')">
+                <div><div class="tile-title">Свободный диалог</div><div class="tile-desc">Отвечу на любой вопрос, помогу с текстом и идеями</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+            <div class="glass-tile tint-5" onclick="triggerTool('reminder', 'Напоминания')">
+                <div><div class="tile-title">Напоминания</div><div class="tile-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+            <div class="glass-tile tint-6" onclick="openScreen('tariffs')">
+                <div><span class="prem-badge">PREMIUM</span><div class="tile-title">Генерация видео</div><div class="tile-desc">Создам ролик или оживлю твоё фото</div></div>
+                <div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
+            </div>
+        </div>
     </div>
 
     <!-- КАТАЛОГ -->
     <div id="screen-catalog" class="tab-screen">
         <div class="crystal-panel">
-            <div style="font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 4px;">Каталог возможностей</div>
-            <div style="font-size: 13px; color: #cbd5e1;">Выбери направление — Мимзик сразу включит нужный режим</div>
+            <div style="font-size: 20px; font-weight: 900; margin-bottom: 4px;">Каталог возможностей</div>
+            <div style="font-size: 13px; color: #4c4675; font-weight: 600;">Выбери направление — Мимзик сразу включит нужный режим</div>
             <input type="text" class="search-field" id="catalog-search" placeholder="Найти инструмент..." oninput="searchCatalog()">
         </div>
-        <div class="section-heading-catalog">Все инструменты</div>
-        <div class="cards-grid" id="catalog-cards"></div>
+
+        <div class="section-heading">Все инструменты</div>
+        <div class="cards-grid">
+            <div class="glass-tile cat-card" onclick="triggerTool('study', 'Учёба')"><div><div class="tile-title">Учёба</div><div class="tile-desc">Решу задачу по фото, напишу сочинение и объясню любую тему</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('translator', 'Переводчик')"><div><div class="tile-title">Переводчик</div><div class="tile-desc">Понимаю все языки мира и переведу любой текст</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('image', 'Генерация фото')"><div><div class="tile-title">Генерация фото</div><div class="tile-desc">Сгенерирую для тебя любую картинку по тексту</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('chat', 'Свободный диалог')"><div><div class="tile-title">Свободный диалог</div><div class="tile-desc">Любые вопросы, живое общение и помощь в любых делах</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('reminder', 'Напоминания')"><div><div class="tile-title">Напоминания</div><div class="tile-desc">Напиши, о чём и когда нужно напомнить — я не забуду</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('apps', 'Сайты и приложения')"><div><div class="tile-title">Сайты и приложения</div><div class="tile-desc">Напишу код, соберу сайт или помогу с программой</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('mail', 'Мастер писем')"><div><div class="tile-title">Мастер писем</div><div class="tile-desc">Составлю красивое деловое или личное письмо</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('editor', 'Редактор текста')"><div><div class="tile-title">Редактор текста</div><div class="tile-desc">Исправлю все ошибки и сделаю текст идеальным</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('social', 'Посты и сценарии')"><div><div class="tile-title">Посты и сценарии</div><div class="tile-desc">Придумаю крутой пост для Telegram или сценарий для видео</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('ideas', 'Идеи и подарки')"><div><div class="tile-title">Идеи и подарки</div><div class="tile-desc">Подберу оригинальный подарок, тему для проекта или праздника</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('support', 'Психолог и поддержка')"><div><div class="tile-title">Психолог и поддержка</div><div class="tile-desc">Выслушаю, помогу разобраться в мыслях и подниму настроение</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('style', 'Стиль и гардероб')"><div><div class="tile-title">Стиль и гардероб</div><div class="tile-desc">Подберу образ на каждый день или подскажу, что с чем сочетать</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('plan', 'План на день')"><div><div class="tile-title">План на день</div><div class="tile-desc">Помогу составить чёткий план на день, неделю или цель</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+            <div class="glass-tile cat-card" onclick="triggerTool('food', 'Питание и рецепты')"><div><div class="tile-title">Питание и рецепты</div><div class="tile-desc">Подберу вкусный рецепт из того, что есть в холодильнике</div></div><div class="mimzik-slot"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div></div>
+        </div>
     </div>
 
     <!-- ТАРИФЫ -->
@@ -171,45 +395,59 @@
             <div class="tariff-title">Тариф PRO</div>
             <div class="tariff-sub-pro">Полный доступ</div>
             <div class="price-row">
-                <span class="old-price">1 399 <span class="star-sm"></span></span>
-                <span class="new-price">599 <span class="star-lg"></span></span>
-                <span class="month-label">Месяц</span>
+                <span class="old-price">1 399
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.7" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+                </span>
+                <span class="new-price">599
+                    <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+                </span>
+                <span class="term-pill">подписка на 30 дней</span>
             </div>
             <ul class="features-list">
-                <li><span class="ray-box"></span><span>Работаю для тебя <b>24/7</b></span></li>
-                <li><span class="ray-box"></span><span><b>500+ задач</b> и диалогов каждую неделю</span></li>
-                <li><span class="ray-box"></span><span><b>25 картинок</b> в высоком качестве в неделю</span></li>
-                <li><span class="ray-box"></span><span>Доступ к <b>ИИ-студии Мимзика</b> и репетитору по иностранному</span></li>
-                <li><span class="ray-box"></span><span>Бизнес, маркетплейсы и умные напоминания</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Работаю для тебя <b>24/7</b></span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>500+ задач</b> и диалогов каждую неделю</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>25 картинок</b> в высоком качестве в неделю</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Доступ к <b>ИИ-студии Мимзика</b> и репетитору по иностранному</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Бизнес, маркетплейсы и умные напоминания</span></li>
             </ul>
             <div class="all-funcs-accordion" onclick="this.classList.toggle('open')">
                 <div class="accordion-head"><span>Все функции тарифа PRO</span><span>▾</span></div>
                 <div class="accordion-body">• Все 14 режимов каталога без ограничений<br>• Улучшение качества фото и смена фона<br>• Создание готовых сайтов, программ и таблиц<br>• Расшифровка голосовых и озвучка текстов<br>• Персональный репетитор и проверка заданий</div>
             </div>
-            <button class="pro-glass-btn shiny-btn" onclick="buyPlan('pro', 599)">Подключить PRO за 599 <span class="star-btn"></span></button>
+            <button class="pro-glass-btn shiny-btn" onclick="buyPlan('pro', 599)">
+                Подключить PRO за 599
+                <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+            </button>
         </div>
 
         <div class="tariff-box vip-box">
             <div class="tariff-title">Тариф PREMIUM</div>
             <div class="tariff-sub-vip">Максимальные возможности</div>
             <div class="price-row">
-                <span class="old-price">3 999 <span class="star-sm"></span></span>
-                <span class="new-price">1 799 <span class="star-lg"></span></span>
-                <span class="month-label">Месяц</span>
+                <span class="old-price">3 999
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.7" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+                </span>
+                <span class="new-price">1 799
+                    <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+                </span>
+                <span class="term-pill">подписка на 30 дней</span>
             </div>
             <ul class="features-list">
-                <li><span class="ray-box"></span><span>Статус и <b>значок VIP-подписчика</b> в профиле</span></li>
-                <li><span class="ray-box"></span><span><b>1 000+ задач</b> и диалогов каждую неделю</span></li>
-                <li><span class="ray-box"></span><span><b>75 картинок</b> в высоком качестве в неделю</span></li>
-                <li><span class="ray-box"></span><span><b>3 генерации видео</b> в неделю + оживление фото</span></li>
-                <li><span class="ray-box"></span><span>Полный доступ к <b>ИИ-студии</b> в Premium-качестве</span></li>
-                <li><span class="ray-box"></span><span>Максимальный VIP-приоритет сервера 24/7</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Статус и <b>значок VIP-подписчика</b> в профиле</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>1 000+ задач</b> и диалогов каждую неделю</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>75 картинок</b> в высоком качестве в неделю</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>3 генерации видео</b> в неделю + оживление фото</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Полный доступ к <b>ИИ-студии</b> в Premium-качестве</span></li>
+                <li><svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><span>Максимальный VIP-приоритет сервера 24/7</span></li>
             </ul>
             <div class="all-funcs-accordion" onclick="this.classList.toggle('open')">
                 <div class="accordion-head"><span>Все функции тарифа PREMIUM</span><span>▾</span></div>
                 <div class="accordion-body">• Всё из тарифа PRO в увеличенном в 3 раза объёме<br>• Генерация видеороликов по тексту и по картинке<br>• Оживление портретов и старых фотографий<br>• Студийный ретушёр и повышение чёткости до 4K<br>• Закрытые новинки и экспериментальные функции первым</div>
             </div>
-            <button class="vip-glow-btn shiny-btn" onclick="buyPlan('premium', 1799)">Подключить PREMIUM за 1 799 <span class="star-btn"></span></button>
+            <button class="vip-glow-btn shiny-btn" onclick="buyPlan('premium', 1799)">
+                Подключить PREMIUM за 1 799
+                <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>
+            </button>
         </div>
     </div>
 
@@ -217,15 +455,15 @@
     <div id="screen-profile" class="tab-screen">
         <div class="crystal-panel">
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                <div class="mimzik-circle" style="width:64px;height:64px;animation:none;"><img class="m-avatar" alt=""></div>
+                <div class="mimzik-circle" style="width:64px;height:64px;animation:none;"><img src="file_00000000394920aac9d3cc6f7a3cff7.png" alt=""></div>
                 <div>
-                    <div style="font-size:21px;font-weight:800;" id="prof-user-name">Пользователь</div>
-                    <div style="font-size:12.5px;color:#6d28d9;font-weight:700;" id="prof-user-id">Личный кабинет Мимзика</div>
+                    <div style="font-size:21px;font-weight:900;color:#1e1b4b;" id="prof-user-name"></div>
+                    <div style="font-size:13px;color:#6d28d9;font-weight:800;" id="prof-user-id"></div>
                 </div>
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-lbl">Тариф</div><div class="stat-val">Знакомство • 7 дней</div><div style="font-size:11px;color:#6d28d9;font-weight:600;margin-top:2px;" id="trial-end-date">До 6 января</div></div>
-                <div class="stat-pill"><div class="stat-lbl">Баланс</div><div class="stat-val" style="color:#6d28d9;">199 Кристаллов</div><div style="font-size:11px;color:#645f57;margin-top:2px;">Активен</div></div>
+                <div class="stat-pill"><div class="stat-lbl">Тариф</div><div class="stat-val">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#6d28d9;font-weight:800;margin-top:2px;" id="trial-end-date">До 6 января</div></div>
+                <div class="stat-pill"><div class="stat-lbl">Баланс</div><div class="stat-val" style="color:#6d28d9;">199 Кристаллов</div><div style="font-size:11.5px;color:#645f8c;font-weight:700;margin-top:2px;">Активен</div></div>
             </div>
             <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs')">
                 Управлять подпиской
@@ -234,8 +472,8 @@
         </div>
 
         <div class="crystal-panel">
-            <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Как Мимзику к тебе обращаться?</div>
-            <div style="font-size:12.5px;color:#645f57;">Выбери стиль общения — Мимзик запомнит его в чате</div>
+            <div style="font-size:16px;font-weight:900;margin-bottom:4px;">Как Мимзику к тебе обращаться?</div>
+            <div style="font-size:12.5px;color:#4c4675;font-weight:600;">Выбери стиль общения — Мимзик запомнит его в чате</div>
             <div class="style-chips">
                 <div class="s-chip active" onclick="setAddressStyle(this)">По имени</div>
                 <div class="s-chip" onclick="setAddressStyle(this)">На «ты»</div>
@@ -262,65 +500,26 @@
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-
-        const AVATAR_FILE = 'file_00000000394920aac9d3cc6f7a3cff7.png';
-        document.querySelectorAll('.m-avatar').forEach(img => img.src = AVATAR_FILE);
-
-        const starSVG = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>`;
-        document.querySelectorAll('.star-sm').forEach(el => el.innerHTML = starSVG(16));
-        document.querySelectorAll('.star-lg').forEach(el => el.innerHTML = starSVG(25));
-        document.querySelectorAll('.star-btn').forEach(el => el.innerHTML = starSVG(21));
-        document.querySelectorAll('.ray-box').forEach(el => el.innerHTML = '<svg class="check-ray" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>');
-
-        const homeItems = [
-            { id: 'study', title: 'Учёба', desc: 'Решу по фото или объясню любую тему', tint: 'tint-1' },
-            { id: 'translator', title: 'Переводчик', desc: 'Понимаю все языки мира', tint: 'tint-2' },
-            { id: 'image', title: 'Генерация фото', desc: 'Сгенерирую для тебя любое фото по тексту', tint: 'tint-3' },
-            { id: 'chat', title: 'Свободный диалог', desc: 'Отвечу на любой вопрос, помогу с текстом и идеями', tint: 'tint-4' },
-            { id: 'reminder', title: 'Напоминания', desc: 'Напиши, о чём и когда нужно напомнить — я не забуду', tint: 'tint-5' },
-            { id: 'video', title: 'Генерация видео', desc: 'Создам ролик или оживлю твоё фото', tint: 'tint-6', prem: true }
-        ];
-
-        const catalogItems = [
-            { id: 'study', title: 'Учёба', desc: 'Решу задачу по фото, напишу сочинение и объясню любую тему' },
-            { id: 'translator', title: 'Переводчик', desc: 'Понимаю все языки мира и переведу любой текст' },
-            { id: 'image', title: 'Генерация фото', desc: 'Сгенерирую для тебя любую картинку по тексту' },
-            { id: 'chat', title: 'Свободный диалог', desc: 'Любые вопросы, живое общение и помощь в любых делах' },
-            { id: 'reminder', title: 'Напоминания', desc: 'Напиши, о чём и когда нужно напомнить — я не забуду' },
-            { id: 'apps', title: 'Сайты и приложения', desc: 'Напишу код, соберу сайт или помогу с программой' },
-            { id: 'mail', title: 'Мастер писем', desc: 'Составлю красивое деловое или личное письмо' },
-            { id: 'editor', title: 'Редактор текста', desc: 'Исправлю все ошибки и сделаю текст идеальным' },
-            { id: 'social', title: 'Посты и сценарии', desc: 'Придумаю крутой пост для Telegram или сценарий для видео' },
-            { id: 'ideas', title: 'Идеи и подарки', desc: 'Подберу оригинальный подарок, тему для проекта или праздника' },
-            { id: 'support', title: 'Психолог и поддержка', desc: 'Выслушаю, помогу разобраться в мыслях и подниму настроение' },
-            { id: 'style', title: 'Стиль и гардероб', desc: 'Подберу образ на каждый день или подскажу, что с чем сочетать' },
-            { id: 'plan', title: 'План на день', desc: 'Помогу составить чёткий план на день, неделю или цель' },
-            { id: 'food', title: 'Питание и рецепты', desc: 'Подберу вкусный рецепт из того, что есть в холодильнике' }
-        ];
-
-        document.getElementById('home-cards').innerHTML = homeItems.map(i => `
-            <div class="glass-tile ${i.tint}" onclick="${i.prem ? "openScreen('tariffs')" : `triggerTool('${i.id}', '${i.title}')`}">
-                <div>${i.prem ? '<span class="prem-badge">PREMIUM</span>' : ''}<div class="tile-title">${i.title}</div><div class="tile-desc">${i.desc}</div></div>
-                <div class="mimzik-slot"><img src="${AVATAR_FILE}" alt=""></div>
-            </div>`).join('');
-
-        document.getElementById('catalog-cards').innerHTML = catalogItems.map(i => `
-            <div class="glass-tile cat-card" onclick="triggerTool('${i.id}', '${i.title}')">
-                <div><div class="tile-title">${i.title}</div><div class="tile-desc">${i.desc}</div></div>
-                <div class="mimzik-slot"><img src="${AVATAR_FILE}" alt=""></div>
-            </div>`).join('');
-
-        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-        if (user) {
-            if (user.first_name) {
-                document.getElementById('greet-heading').innerText = 'Привет, ' + user.first_name + '!';
-                document.getElementById('prof-user-name').innerText = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+        window.initMimzikApp = function() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (!tg) return;
+            tg.ready();
+            tg.expand();
+            const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+            if (user) {
+                const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+                if (user.first_name) {
+                    document.getElementById('greet-heading').innerText = 'Привет, ' + user.first_name + '!';
+                }
+                if (fullName) {
+                    document.getElementById('prof-user-name').innerText = fullName;
+                }
+                if (user.username) {
+                    document.getElementById('prof-user-id').innerText = '@' + user.username;
+                }
             }
-            if (user.username) document.getElementById('prof-user-id').innerText = '@' + user.username;
-        }
+        };
+        window.initMimzikApp();
 
         const endDate = new Date();
         endDate.setDate(endDate.getDate() + 7);
@@ -341,13 +540,15 @@
             }
             document.body.className = 'theme-' + name;
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
         function setAddressStyle(el) {
             document.querySelectorAll('.s-chip').forEach(c => c.classList.remove('active'));
             el.classList.add('active');
-            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
         function searchCatalog() {
@@ -358,16 +559,23 @@
         }
 
         function triggerTool(toolId, toolName) {
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-            tg.sendData(JSON.stringify({ action: 'select_tool', tool: toolId, name: toolName }));
-            tg.close();
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) {
+                if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+                tg.sendData(JSON.stringify({ action: 'select_tool', tool: toolId, name: toolName }));
+                tg.close();
+            }
         }
 
         function buyPlan(planId, stars) {
-            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            tg.sendData(JSON.stringify({ action: 'buy_plan', plan: planId, stars: stars }));
-            tg.close();
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) {
+                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+                tg.sendData(JSON.stringify({ action: 'buy_plan', plan: planId, stars: stars }));
+                tg.close();
+            }
         }
     </script>
 </body>
 </html>
+
