@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Мимзик</title>
-<link rel="stylesheet" href="https://bunny.net">
-<script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;-webkit-tap-highlight-color:transparent;outline:none!important}
+button:focus,button:active,div:focus,div:active,input:focus{outline:none!important;box-shadow:none}
 body{
     padding:16px 14px 145px;min-height:100vh;overflow-x:hidden;color:#18122b;
     background-color:#ede4fc;
@@ -17,86 +16,81 @@ body{
         radial-gradient(circle at 20% 78%,rgba(124,58,237,.26) 0%,transparent 55%),
         radial-gradient(circle at 85% 88%,rgba(244,114,182,.24) 0%,transparent 50%);
     background-attachment:fixed;
-    transition:background-color .45s cubic-bezier(.22,1,.36,1),background-image .45s ease;
+    transition:background-color .4s ease,background-image .4s ease;
 }
 body.mode-pro{
-    background-color:#e2e8fc;
+    background-color:#dfe7fd;
     background-image:
-        radial-gradient(circle at 15% 12%,rgba(59,130,246,.38) 0%,transparent 52%),
-        radial-gradient(circle at 85% 20%,rgba(139,92,246,.36) 0%,transparent 52%),
-        radial-gradient(circle at 50% 85%,rgba(99,102,241,.30) 0%,transparent 55%);
+        radial-gradient(circle at 15% 12%,rgba(59,130,246,.42) 0%,transparent 52%),
+        radial-gradient(circle at 85% 20%,rgba(124,58,237,.38) 0%,transparent 52%),
+        radial-gradient(circle at 50% 85%,rgba(99,102,241,.34) 0%,transparent 55%);
 }
 body.mode-prem{
-    background-color:#f3e9e1;
+    background-color:#f4e8ee;
     background-image:
-        radial-gradient(circle at 15% 12%,rgba(245,158,11,.28) 0%,transparent 52%),
-        radial-gradient(circle at 85% 20%,rgba(168,85,247,.28) 0%,transparent 52%),
-        radial-gradient(circle at 50% 85%,rgba(251,191,36,.24) 0%,transparent 55%);
+        radial-gradient(circle at 15% 12%,rgba(244,114,182,.30) 0%,transparent 52%),
+        radial-gradient(circle at 85% 20%,rgba(245,158,11,.24) 0%,transparent 52%),
+        radial-gradient(circle at 50% 85%,rgba(192,132,252,.28) 0%,transparent 55%);
 }
 
 .splash{
     position:fixed;inset:0;z-index:9999;
-    background:rgba(245,239,255,.88);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);
+    background:rgba(245,239,255,.92);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
     background-image:radial-gradient(circle at 25% 25%,rgba(192,132,252,.28),transparent 55%),radial-gradient(circle at 75% 75%,rgba(253,230,138,.28),transparent 55%);
     display:flex;align-items:center;justify-content:center;
-    transition:opacity .42s cubic-bezier(.22,1,.36,1),visibility .42s ease;
+    transition:opacity .35s ease,visibility .35s ease;
 }
 .splash.sub-mode{
-    background:rgba(232,222,252,.92);
-    background-image:radial-gradient(circle at 20% 25%,rgba(59,130,246,.34),transparent 55%),radial-gradient(circle at 80% 75%,rgba(245,158,11,.34),transparent 55%);
+    background:rgba(235,226,252,.94);
+    background-image:radial-gradient(circle at 20% 25%,rgba(59,130,246,.32),transparent 55%),radial-gradient(circle at 80% 75%,rgba(245,158,11,.28),transparent 55%);
 }
 .splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.sp-img{width:210px;height:210px;filter:drop-shadow(0 24px 36px rgba(109,40,217,.26));animation:flt 2.4s ease-in-out infinite}
+.sp-img{width:210px;height:210px;animation:flt 2.4s ease-in-out infinite}
 .sp-img img,.hero-m img,.sq-img img{width:100%;height:100%;object-fit:contain}
 .sp-txt{
-    font-size:36px;font-weight:900;letter-spacing:-.03em;display:none;
-    background:linear-gradient(135deg,#6366f1,#a855f7,#f59e0b);
+    font-size:34px;font-weight:900;letter-spacing:-.03em;display:none;
+    background:linear-gradient(135deg,#4f46e5,#9333ea,#d97706);
     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 22px rgba(168,85,247,.4));
-    animation:popIn .38s cubic-bezier(.22,1,.36,1);
 }
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes tabFade{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes glowPulse{0%,100%{box-shadow:0 8px 24px rgba(168,85,247,.38),0 0 18px rgba(236,72,153,.32)}50%{box-shadow:0 12px 32px rgba(168,85,247,.62),0 0 28px rgba(236,72,153,.52)}}
-@keyframes glowBlue{0%,100%{box-shadow:0 8px 24px rgba(59,130,246,.38),0 0 18px rgba(124,58,237,.32)}50%{box-shadow:0 12px 32px rgba(59,130,246,.62),0 0 28px rgba(124,58,237,.52)}}
-@keyframes glowGold{0%,100%{box-shadow:0 8px 24px rgba(245,158,11,.38),0 0 18px rgba(168,85,247,.32)}50%{box-shadow:0 12px 32px rgba(245,158,11,.62),0 0 28px rgba(168,85,247,.52)}}
+@keyframes btnShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes smoothView{from{opacity:0}to{opacity:1}}
 
-.tap{transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .16s ease}
+.tap{transition:transform .14s ease,opacity .14s ease}
 .tap:active{transform:scale(.97);opacity:.92}
 
 .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .brand{
     font-size:28px;font-weight:900;letter-spacing:-.03em;
-    background:linear-gradient(135deg,#f5d0fe 0%,#f0abfc 50%,#ffffff 100%);
+    background:linear-gradient(135deg,#3b82f6 0%,#7c3aed 55%,#a855f7 100%);
     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 10px rgba(217,70,239,.85)) drop-shadow(0 0 22px rgba(168,85,247,.75));
+    filter:drop-shadow(0 0 12px rgba(124,58,237,.45));
     padding-left:4px;
 }
 .hdr-right{display:flex;align-items:center;gap:9px}
 .circle-btn{
     width:40px;height:40px;border-radius:50%;
-    background:rgba(255,255,255,.72);backdrop-filter:blur(22px);
-    border:1.5px solid #fff;box-shadow:0 6px 16px rgba(109,40,217,.14);
+    background:rgba(255,255,255,.76);backdrop-filter:blur(22px);
+    border:1.5px solid #fff;box-shadow:0 4px 14px rgba(109,40,217,.12);
     display:flex;align-items:center;justify-content:center;
     font-size:12.5px;font-weight:800;color:#7c3aed;cursor:pointer;
-    transition:all .24s ease;
+    transition:background .2s ease,color .2s ease;
 }
-.circle-btn.active{background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;box-shadow:0 6px 20px rgba(236,72,153,.38)}
+.circle-btn.active{background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff}
 
 .panel{
-    background:rgba(255,255,255,.54);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
-    border:1.5px solid rgba(255,255,255,.85);
-    box-shadow:0 14px 34px rgba(109,40,217,.09);
+    background:rgba(255,255,255,.56);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+    border:1.5px solid rgba(255,255,255,.88);
+    box-shadow:0 12px 30px rgba(109,40,217,.08);
     border-radius:30px;padding:18px;margin-bottom:16px;
 }
 .hflex{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
 .gh1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.12;color:#18122b}
-.hero-m{width:158px;height:158px;flex-shrink:0;filter:drop-shadow(0 16px 24px rgba(109,40,217,.26));animation:flt 3.2s ease-in-out infinite}
-.hcopy{min-height:58px;font-size:13.8px;color:#3f355c;font-weight:500;line-height:1.45;margin-bottom:14px;transition:all .45s ease}
-.hcopy.fb{opacity:0;transform:translateY(5px);filter:blur(4px)}
+.hero-m{width:158px;height:158px;flex-shrink:0;animation:flt 3.2s ease-in-out infinite}
+.hcopy{min-height:58px;font-size:13.8px;color:#3f355c;font-weight:500;line-height:1.45;margin-bottom:14px;transition:opacity .4s ease}
+.hcopy.fb{opacity:0}
 
-.ebox{background:rgba(255,255,255,.70);border:1.5px solid rgba(255,255,255,.9);border-radius:22px;padding:14px;margin-bottom:14px}
+.ebox{background:rgba(255,255,255,.72);border:1.5px solid rgba(255,255,255,.92);border-radius:22px;padding:14px;margin-bottom:14px}
 .etop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
 .ibadge{white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:12px}
 .tunt{font-size:10.5px;font-weight:700;color:#6d28d9;margin-top:4px;text-align:right}
@@ -104,107 +98,125 @@ body.mode-prem{
 .trk{width:100%;height:7px;background:rgba(124,58,237,.14);border-radius:8px;overflow:hidden;margin-bottom:12px}
 .fil{width:12%;min-width:18px;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:8px}
 .u3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.up{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:#524675}
+.up{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:#524675}
 .up b{color:#18122b;font-size:15px;font-weight:800}
-.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.82);border:1.5px solid rgba(168,85,247,.38);font-size:12px;font-weight:700;color:#6d28d9;white-space:nowrap;cursor:pointer}
+.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.84);border:1.5px solid rgba(168,85,247,.38);font-size:12px;font-weight:700;color:#6d28d9;white-space:nowrap;cursor:pointer}
 
-.mbtn{width:100%;padding:15px 14px;border:1.5px solid rgba(255,255,255,.88);border-radius:26px;background:linear-gradient(135deg,#8b5cf6,#c084fc,#ec4899);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;animation:glowPulse 2.8s infinite}
-.btn-pro-soft{background:linear-gradient(135deg,#3b82f6,#6366f1);animation:glowBlue 2.8s infinite}
-.btn-prem-soft{background:linear-gradient(135deg,#9333ea,#d97706,#eab308);animation:glowGold 2.8s infinite}
+/* Живое внутреннее сияние кнопок */
+.mbtn{
+    width:100%;padding:15px 14px;border:1.5px solid rgba(255,255,255,.92);border-radius:26px;
+    background:linear-gradient(120deg,#7c3aed,#c084fc,#ec4899,#9333ea);
+    background-size:240% 240%;animation:btnShimmer 3.2s ease infinite;
+    color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+}
+.btn-pro-soft{
+    background:linear-gradient(120deg,#2563eb,#60a5fa,#7c3aed,#3b82f6);
+    background-size:240% 240%;animation:btnShimmer 3.2s ease infinite;
+}
+.btn-prem-soft{
+    background:linear-gradient(120deg,#9333ea,#ec4899,#f59e0b,#c084fc);
+    background-size:240% 240%;animation:btnShimmer 3.2s ease infinite;
+}
 
 .idea-hero{
-    background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(243,232,255,.74));
-    backdrop-filter:blur(26px);border:1.5px solid rgba(168,85,247,.5);
+    background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(243,232,255,.76));
+    backdrop-filter:blur(26px);border:1.5px solid rgba(168,85,247,.48);
     border-radius:26px;padding:16px;margin-bottom:20px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    cursor:pointer;box-shadow:0 12px 26px rgba(109,40,217,.11);
+    cursor:pointer;
 }
 .idea-pill{display:inline-block;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;letter-spacing:.04em;margin-bottom:5px}
 .idea-main{font-size:14px;font-weight:700;color:#18122b;line-height:1.32}
 .static-arr{font-size:18px;font-weight:800;color:#7c3aed;flex-shrink:0}
 
-.sh{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px;color:#18122b}
+.sh{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px;color:#18122b}
 
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px}
 .sq{
     min-height:212px;border-radius:28px;padding:15px 13px 10px;
-    background:rgba(255,255,255,.58);backdrop-filter:blur(26px);
-    border:1.5px solid rgba(255,255,255,.88);
-    box-shadow:0 12px 26px rgba(109,40,217,.11);
+    background:rgba(255,255,255,.60);backdrop-filter:blur(26px);
+    border:1.5px solid rgba(255,255,255,.9);
     display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
 }
-.sq-blue{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(224,231,255,.72))}
-.sq-warm{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(254,243,199,.68))}
-.sq-mint{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(220,252,231,.65))}
-.sq-pink{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(252,231,243,.75))}
+.sq-blue{background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(224,231,255,.74))}
+.sq-warm{background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(254,243,199,.70))}
+.sq-mint{background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(220,252,231,.68))}
+.sq-pink{background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(252,231,243,.76))}
 .sqt{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
 .sqd{font-size:11.8px;color:#4a3f6b;font-weight:500;line-height:1.34;margin-top:5px}
 .sq-img{align-self:flex-end;width:116px;height:116px;margin:2px -4px -4px 0}
-.sq-img img{filter:drop-shadow(0 12px 18px rgba(109,40,217,.26));transform:scale(1.12)}
+.sq-img img{transform:scale(1.12)}
 
-.mcard{min-height:192px;border-radius:28px;padding:14px 13px 10px;background:rgba(255,255,255,.64);backdrop-filter:blur(26px);border:1.5px solid rgba(192,132,252,.65);box-shadow:0 10px 26px rgba(168,85,247,.16);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.mcard{min-height:196px;border-radius:28px;padding:14px 13px 10px;background:rgba(255,255,255,.66);backdrop-filter:blur(26px);border:1.5px solid rgba(192,132,252,.62);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
 .bprem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
 .bpro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
 .bfree{display:inline-block;background:rgba(124,58,237,.1);color:#6d28d9;font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:7px}
 
-.sfield{width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.68);backdrop-filter:blur(22px);font-size:14.5px;font-weight:500;color:#18122b;outline:none}
+.sfield{width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.72);backdrop-filter:blur(22px);font-size:14.5px;font-weight:500;color:#18122b}
 .sfield::placeholder{color:#6e6291}
 .cg{margin-top:22px}
 .cgh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .cat-mascot-free{width:76px;height:76px;flex-shrink:0}
-.cat-mascot-free img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(109,40,217,.24))}
+.cat-mascot-free img{width:100%;height:100%;object-fit:contain}
 .slist{display:flex;flex-direction:column;gap:8px}
-.srow{background:rgba(255,255,255,.64);backdrop-filter:blur(22px);border:1.5px solid rgba(255,255,255,.88);border-radius:20px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:600;color:#18122b;cursor:pointer}
-.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.58);border:1.5px solid rgba(255,255,255,.88);color:#6d28d9;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.srow{background:rgba(255,255,255,.66);backdrop-filter:blur(22px);border:1.5px solid rgba(255,255,255,.9);border-radius:20px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:600;color:#18122b;cursor:pointer}
+.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.60);border:1.5px solid rgba(255,255,255,.9);color:#6d28d9;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.54);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.88);border-radius:24px;padding:5px;margin-bottom:16px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.56);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.9);border-radius:24px;padding:5px;margin-bottom:16px}
 .swb{padding:11px 8px;border:none;border-radius:19px;background:transparent;color:#524675;cursor:pointer;text-align:center;transition:all .25s ease}
-.swb.active{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;animation:glowBlue 2.8s infinite}
-.swb.active.vt{background:linear-gradient(135deg,#9333ea,#d97706,#eab308);animation:glowGold 2.8s infinite}
-.wcard{background:rgba(255,255,255,.62);backdrop-filter:blur(28px);border:1.5px solid rgba(255,255,255,.9);border-radius:30px;padding:20px 18px;margin-bottom:18px;box-shadow:0 16px 34px rgba(109,40,217,.09);animation:tabFade .3s ease}
-.wcard.vg{border:1.5px solid rgba(245,158,11,.55);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(254,243,199,.45),rgba(243,232,255,.55))}
-.rib-pro{display:inline-block;background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin-bottom:10px}
-.rib-prem{display:inline-block;background:linear-gradient(135deg,#9333ea,#d97706);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin-bottom:10px}
+.swb.active{
+    background:linear-gradient(120deg,#2563eb,#60a5fa,#7c3aed,#3b82f6);
+    background-size:240% 240%;animation:btnShimmer 3s ease infinite;color:#fff;
+}
+.swb.active.vt{
+    background:linear-gradient(120deg,#9333ea,#ec4899,#f59e0b,#c084fc);
+    background-size:240% 240%;animation:btnShimmer 3s ease infinite;color:#fff;
+}
+.wcard{background:rgba(255,255,255,.64);backdrop-filter:blur(28px);border:1.5px solid rgba(255,255,255,.92);border-radius:30px;padding:20px 18px;margin-bottom:18px;animation:smoothView .24s ease}
+.wcard.vg{border:1.5px solid rgba(236,72,153,.42);background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(252,231,243,.48),rgba(254,243,199,.42))}
+.rib-pro{display:inline-block;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin-bottom:10px}
+.rib-prem{display:inline-block;background:linear-gradient(135deg,#9333ea,#ec4899,#f59e0b);color:#fff;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:12px;margin-bottom:10px;max-width:100%}
 
 .period-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#181524;border-radius:24px;padding:10px;margin:14px 0}
-.p-tile{background:rgba(255,255,255,.08);border:1.5px solid transparent;border-radius:18px;padding:14px 12px;text-align:left;color:rgba(255,255,255,.65);cursor:pointer;position:relative;transition:all .22s ease}
-.p-tile.sel{background:rgba(255,255,255,.16);border-color:#c084fc;color:#fff}
+.p-tile{background:rgba(255,255,255,.08);border:1.5px solid transparent;border-radius:18px;padding:14px 12px;text-align:left;color:rgba(255,255,255,.65);cursor:pointer;position:relative;transition:all .2s ease}
+.p-tile.sel{background:rgba(255,255,255,.16);border-color:#60a5fa;color:#fff}
 .p-badge-best{position:absolute;top:10px;right:10px;background:#110e1b;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
 .p-name{font-size:13px;font-weight:600;margin-bottom:4px}
 .p-val{font-size:23px;font-weight:800;letter-spacing:-.02em}
-.p-sub{font-size:11px;opacity:.78;margin-top:2px}
+.p-sub{font-size:11px;opacity:.82;margin-top:2px}
 
-.prem-price-box{background:rgba(255,255,255,.74);border:1.5px solid rgba(245,158,11,.45);border-radius:22px;padding:16px;margin:14px 0;text-align:center}
-.stars-pay-btn{width:100%;margin-top:9px;padding:13px;border:1.5px solid rgba(255,255,255,.35);border-radius:26px;background:#181524;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
-.star-2x{width:32px;height:32px;object-fit:contain;vertical-align:middle;margin-left:2px}
+.prem-price-box{background:rgba(255,255,255,.76);border:1.5px solid rgba(236,72,153,.35);border-radius:22px;padding:16px;margin:14px 0;text-align:center}
+.stars-pay-btn{width:100%;margin-top:9px;padding:13px;border:1.5px solid rgba(255,255,255,.35);border-radius:26px;background:#181524;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px}
+.star-2x{width:26px;height:26px;object-fit:contain;vertical-align:middle;margin-left:1px}
 
 .clist{list-style:none;margin:14px 0}.clist li{font-size:13.2px;color:#18122b;font-weight:500;margin-bottom:8px;display:flex;gap:8px;line-height:1.35}
-.wacc{background:rgba(255,255,255,.74);border:1.5px solid rgba(255,255,255,.92);border-radius:18px;padding:13px 15px;margin-bottom:12px;cursor:pointer;color:#18122b}
+.wacc{background:rgba(255,255,255,.76);border:1.5px solid rgba(255,255,255,.92);border-radius:18px;padding:13px 15px;margin-bottom:12px;cursor:pointer;color:#18122b}
 .waccb{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,.12);font-size:12.5px;color:#3f355c;line-height:1.6}
 .wacc.open .waccb{display:block}
 .t10{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .t10c{background:#fff;border:1px solid rgba(192,132,252,.45);border-radius:13px;padding:8px 10px;font-size:11.5px;font-weight:600;color:#18122b;display:flex;justify-content:space-between;cursor:pointer}
 
 .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.pack-card{background:rgba(255,255,255,.92);border:1.5px solid rgba(168,85,247,.38);border-radius:18px;padding:11px 8px;text-align:center;cursor:pointer}
+.pack-card{background:rgba(255,255,255,.94);border:1.5px solid rgba(168,85,247,.38);border-radius:18px;padding:11px 8px;text-align:center;cursor:pointer}
 .pack-card.hit{border-color:#9333ea;background:linear-gradient(180deg,#fff,#f3e8ff)}
 
-.tg-demo{background:rgba(235,228,252,.85);border:1.5px solid #fff;border-radius:22px;padding:12px;margin-bottom:12px}
+.tg-demo{background:rgba(235,228,252,.88);border:1.5px solid #fff;border-radius:22px;padding:12px;margin-bottom:12px}
 .tg-msg-u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;padding:10px 13px;border-radius:18px 18px 4px 18px;font-size:12.8px;line-height:1.4;max-width:86%;margin-left:auto;margin-bottom:9px}
-.tg-msg-b{background:#fff;color:#18122b;padding:11px 13px;border-radius:18px 18px 18px 4px;font-size:12.8px;line-height:1.45;max-width:92%;box-shadow:0 4px 12px rgba(109,40,217,.08)}
+.tg-msg-b{background:#fff;color:#18122b;padding:11px 13px;border-radius:18px 18px 18px 4px;font-size:12.8px;line-height:1.45;max-width:92%}
 
 #app-wrapper.hidden-bg{display:none!important}
-.fpage{display:none;min-height:100vh;padding:18px 16px 36px;flex-direction:column;justify-content:space-between;color:#18122b;animation:tabFade .3s cubic-bezier(.22,1,.36,1)}
+.fpage{display:none;min-height:100vh;padding:18px 16px 36px;flex-direction:column;justify-content:space-between;color:#18122b;animation:smoothView .22s ease}
 .fpage.open{display:flex}
-.xbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);border:1.5px solid #fff;color:#18122b;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(109,40,217,.12)}
-.pbox{background:rgba(255,255,255,.8);backdrop-filter:blur(24px);border:1.5px solid #fff;border-radius:22px;padding:15px;margin-bottom:11px;line-height:1.5;font-size:13.2px;color:#18122b}
-.bbtn{width:100%;padding:17px;border:none;border-radius:26px;background:#181524;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(24,21,36,.24)}
+.xbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);border:1.5px solid #fff;color:#18122b;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0}
+.pbox{background:rgba(255,255,255,.82);backdrop-filter:blur(24px);border:1.5px solid #fff;border-radius:22px;padding:15px;margin-bottom:11px;line-height:1.5;font-size:13.2px;color:#18122b}
+.bbtn{width:100%;padding:17px;border:none;border-radius:26px;background:#181524;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 
-.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.8);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 12px 30px rgba(109,40,217,.14);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
-.ntab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#524675;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .24s cubic-bezier(.22,1,.36,1)}
+.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.84);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(109,40,217,.12);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
+.ntab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#524675;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s ease,color .2s ease;-webkit-user-select:none;user-select:none}
 .ntab svg{width:18px;height:18px;stroke:currentColor}
-.ntab.active{background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed;border:1px solid rgba(168,85,247,.38)}
-.scr{display:none}.scr.active{display:block;animation:tabFade .3s cubic-bezier(.22,1,.36,1)}
+.ntab.active{background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed}
+.scr{display:none}.scr.active{display:block;animation:smoothView .22s ease}
 </style>
 </head>
 <body>
@@ -241,8 +253,8 @@ body.mode-prem{
 
 <div class="sh" data-i18n="my_super">Мои супер возможности</div>
 <div class="g2">
-<div class="sq sq-blue tap" onclick="openFeat('study')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_study_t">Учёба</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_study_d">Задачи по фото, объяснение тем и экзамены</div></div><div class="sq-img"><img src="AiRetouch_20261231_231502422.png"></div></div>
-<div class="sq sq-warm tap" onclick="openFeat('food')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_food_t">Повар и кухня</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_food_d">Рецепты, меню на неделю и праздничный стол</div></div><div class="sq-img"><img src="AiRetouch_20261231_231714721.png"></div></div>
+<div class="sq sq-blue tap" onclick="openFeat('study')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_study_t">Учёба</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_study_d">Задачи по фото, объяснение тем и экзамены</div></div><div class="sq-img"><img src="AIRetouch_20261231_231502422.png"></div></div>
+<div class="sq sq-warm tap" onclick="openFeat('food')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_food_t">Повар и кухня</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_food_d">Рецепты, меню на неделю и праздничный стол</div></div><div class="sq-img"><img src="AIRetouch_20261231_231714721.png"></div></div>
 <div class="sq sq-mint tap" onclick="openFeat('apps')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_apps_t">Сайты и приложения</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_apps_d">Соберу сайт, напишу код или Telegram-бота</div></div><div class="sq-img"><img src="file_00000000632c920a9f9abd4dd13c5f63.png"></div></div>
 <div class="sq sq-pink tap" onclick="go('catalog',0)"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_more_t">Ещё больше возможностей</div><span class="static-arr">→</span></div><div class="sqd" data-i18n="f_more_d">Перейди в Каталог — там более 599+ задач и функций</div></div><div class="sq-img"><img src="file_00000000363491f4a9b98ae117555bf9.png"></div></div>
 </div>
@@ -252,10 +264,10 @@ body.mode-prem{
 <div id="s-catalog" class="scr">
 <div class="sh" data-i18n="main_modes">Главные режимы</div>
 <div class="g2" style="margin-bottom:20px">
-<div class="mcard sq-warm tap" onclick="openPromo('premium','Мимзик для бизнеса','Твой личный отдел маркетинга и продаж: создаст карточки товаров для WB и Ozon, рекламные тексты, скрипт общения с клиентами и план запуска. Доступно с подпиской PREMIUM.')"><div><span class="bprem">PREMIUM</span><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_biz_t">Мимзик для бизнеса</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_biz_d">Личный маркетолог: карточки WB/Ozon, воронки и рост продаж</div></div><div class="sq-img" style="width:94px;height:94px"><img src="AiRetouch_20261231_232332988.png"></div></div>
-<div class="mcard sq-blue tap" onclick="openPromo('pro','Мимзик Эксперт','Глубокий режим для сложных вопросов: разбирает большие тексты, находит точные решения и держит в памяти весь ход диалога. Доступно с подпиской PRO.')"><div><span class="bpro">PRO</span><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_exp_t">Мимзик Эксперт</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_exp_d">Глубокий разбор сложных задач, таблиц и документов</div></div><div class="sq-img" style="width:94px;height:94px"><img src="IMG_20261231_113641.png"></div></div>
+<div class="mcard sq-warm tap" onclick="openPromo('premium','Мимзик для бизнеса','Твой личный отдел маркетинга и продаж: создаст карточки товаров для WB и Ozon, рекламные тексты, скрипт общения с клиентами и план запуска. Доступно с подпиской PREMIUM.')"><div><span class="bprem">PREMIUM</span><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_biz_t">Мимзик для бизнеса</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_biz_d">Личный маркетолог: карточки WB/Ozon, воронки и рост продаж</div></div><div class="sq-img" style="width:96px;height:96px"><img src="AIRetouch_20261231_232332988.png"></div></div>
+<div class="mcard sq-blue tap" onclick="openPromo('pro','Мимзик Эксперт','Глубокий режим для сложных вопросов: разбирает большие тексты, находит точные решения и держит в памяти весь ход диалога. Доступно с подпиской PRO.')"><div><span class="bpro">PRO</span><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_exp_t">Мимзик Эксперт</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_exp_d">Глубокий разбор сложных задач, таблиц и документов</div></div><div class="sq-img" style="width:96px;height:96px"><img src="file_00000000363491f4a9b98ae117555bf9.png"></div></div>
 </div>
-<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:12.5px;font-weight:700;color:#7c3aed" data-i18n="tasks_cnt">599+ задач</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:11px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.72);padding:4px 9px;border-radius:10px;white-space:nowrap" data-i18n="tasks_cnt">599+ задач</span></div>
 <input type="text" class="sfield" id="qinp" placeholder="Быстрый поиск по возможностям..." oninput="renderCat(this.value)">
 <div id="cbox"></div>
 </div>
@@ -271,13 +283,13 @@ body.mode-prem{
 <!-- Карточка PRO -->
 <div id="p1" class="wcard">
 <div style="text-align:center"><span class="rib-pro">Выгода 57% • Хит выбора</span></div>
-<div style="text-align:center"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Подписка PRO</div><div style="font-size:13px;font-weight:600;color:#3b82f6">Полный доступ</div></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Подписка PRO</div><div style="font-size:13px;font-weight:600;color:#2563eb">Полный доступ</div></div>
 
 <div class="period-grid">
 <div class="p-tile" id="pro-t-w" onclick="selProPer('week')">
 <div class="p-name">Неделя</div>
 <div class="p-val">499 ₽</div>
-<div class="p-sub">На 7 дней</div>
+<div class="p-sub" id="pro-w-until">До 7 января</div>
 </div>
 <div class="p-tile sel" id="pro-t-m" onclick="selProPer('month')">
 <span class="p-badge-best">выгодно</span>
@@ -288,13 +300,13 @@ body.mode-prem{
 </div>
 
 <ul class="clist">
-<li><span style="color:#3b82f6;font-weight:800">✓</span><span><b>350 кристаллов каждую неделю</b> (1 400+ за месяц)</span></li>
-<li><span style="color:#3b82f6;font-weight:800">✓</span><span>Работа <b>24/7 без ожидания 1 часа</b> и без ночной паузы</span></li>
-<li><span style="color:#3b82f6;font-weight:800">✓</span><span>Доступ к режиму <b>«Мимзик Эксперт»</b> и решению по фото</span></li>
-<li><span style="color:#3b82f6;font-weight:800">✓</span><span>Доступна докупка пакетов энергии: <b>Мини / Турбо / Мега-заряд</b></span></li>
+<li><span style="color:#2563eb;font-weight:800">✓</span><span><b>350 кристаллов каждую неделю</b> (1 400+ за месяц)</span></li>
+<li><span style="color:#2563eb;font-weight:800">✓</span><span>Работа <b>24/7 без ожидания 1 часа</b> и без ночной паузы</span></li>
+<li><span style="color:#2563eb;font-weight:800">✓</span><span>Доступ к режиму <b>«Мимзик Эксперт»</b> и решению по фото</span></li>
+<li><span style="color:#2563eb;font-weight:800">✓</span><span>Доступна докупка пакетов энергии: <b>Мини / Турбо / Мега-заряд</b></span></li>
 </ul>
 
-<div class="wacc" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700"><span>Пакеты докупки кристаллов для PRO</span><span>▾</span></div><div class="waccb" onclick="event.stopPropagation()">Если закончились недельные кристаллы, подписчики PRO могут докупить пакет в 1 клик:<div class="pack-grid"><div class="pack-card" onclick="openPromo('pro','Мини-заряд (+150 кристаллов)','Дополнительный пакет из 150 кристаллов за 299 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#3b82f6">299 ₽</div></div><div class="pack-card hit" onclick="openPromo('pro','Турбо-заряд (+500 кристаллов)','Популярный пакет из 500 кристаллов за 699 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="openPromo('pro','Мега-заряд (+1 500 кристаллов)','Максимальный пакет из 1 500 кристаллов за 1 099 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#3b82f6">1 099 ₽</div></div></div></div></div>
+<div class="wacc" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700"><span>Пакеты докупки кристаллов для PRO</span><span>▾</span></div><div class="waccb" onclick="event.stopPropagation()">Если закончились недельные кристаллы, подписчики PRO могут докупить пакет в 1 клик:<div class="pack-grid"><div class="pack-card" onclick="openPromo('pro','Мини-заряд (+150 кристаллов)','Дополнительный пакет из 150 кристаллов за 299 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">299 ₽</div></div><div class="pack-card hit" onclick="openPromo('pro','Турбо-заряд (+500 кристаллов)','Популярный пакет из 500 кристаллов за 699 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="openPromo('pro','Мега-заряд (+1 500 кристаллов)','Максимальный пакет из 1 500 кристаллов за 1 099 ₽. Доступно после подключения подписки PRO.')"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">1 099 ₽</div></div></div></div></div>
 
 <div class="wacc" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700"><span>Все функции подписки PRO</span><span>▾</span></div><div class="waccb">• 350 кристаллов каждую неделю (1 400+ кристаллов за месяц)<br>• Работа 24/7 без 1-часовой зарядки и без ночного перерыва<br>• Режим «Мимзик Эксперт» с глубоким анализом<br>• Решение задач по фото с пошаговым объяснением<br>• Создание сайтов, ботов, программ и таблиц Excel<br>• Эксклюзивная возможность докупать пакеты кристаллов</div></div>
 
@@ -304,8 +316,8 @@ body.mode-prem{
 
 <!-- Карточка PREMIUM -->
 <div id="p2" class="wcard vg" style="display:none">
-<div style="text-align:center"><span class="rib-prem">VIP-привилегии • Абсолютный безлимит</span></div>
-<div style="text-align:center"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Подписка PREMIUM</div><div style="font-size:13px;font-weight:600;color:#b45309">Максимальные возможности</div></div>
+<div style="text-align:center"><span class="rib-prem">VIP-привилегии • Полный безлимит</span></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Подписка PREMIUM</div><div style="font-size:13px;font-weight:600;color:#be185d">Максимальные возможности</div></div>
 
 <div class="prem-price-box">
 <div style="font-size:34px;font-weight:800;letter-spacing:-.03em;color:#18122b">2 199 ₽</div>
@@ -313,11 +325,11 @@ body.mode-prem{
 </div>
 
 <ul class="clist">
-<li><span style="color:#d97706;font-weight:800">✓</span><span><b>Абсолютный безлимит 24/7</b> — без кристаллов и процентов зарядки (∞)</span></li>
-<li><span style="color:#d97706;font-weight:800">✓</span><span><b>«Мимзик для бизнеса»</b>, генерация видео и аудио-ответы</span></li>
-<li><span style="color:#d97706;font-weight:800">✓</span><span>Удвоенная память диалога и <b>турбо-скорость без очереди</b></span></li>
-<li><span style="color:#d97706;font-weight:800">✓</span><span>Значок <b>PREMIUM-подписчика</b> в профиле</span></li>
-<li><span style="color:#d97706;font-weight:800">✓</span><span><b>10+ эксклюзивных тем</b> оформления и ранний доступ в Mini App</span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Абсолютный безлимит 24/7</b> — без кристаллов и процентов зарядки (∞)</span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span><b>«Мимзик для бизнеса»</b>, генерация видео и аудио-ответы</span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span>Удвоенная память диалога и <b>турбо-скорость без очереди</b></span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span>Значок <b>PREMIUM-подписчика</b> в профиле</span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span><b>10+ эксклюзивных тем</b> оформления и ранний доступ в Mini App</span></li>
 </ul>
 
 <div class="wacc" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700"><span>Все функции подписки PREMIUM</span><span>▾</span></div><div class="waccb">• Полный безлимит 24/7 без кристаллов и батареек<br>• Режим «Мимзик для бизнеса»: карточки WB/Ozon, воронки, аналитика<br>• Генерация видеороликов, 4K обработка фото и голосовые ответы<br>• Удвоенная память контекста и приоритет без очереди в часы пик<br>• Значок PREMIUM-подписчика в профиле<br>• 10+ эксклюзивных тем оформления в Mini App</div></div>
@@ -355,7 +367,7 @@ body.mode-prem{
 <!-- ПОЛНОЭКРАННАЯ СТРАНИЦА -->
 <div class="fpage" id="fp"><div id="fpb"></div><div style="margin-top:18px" id="fpf"></div></div>
 <script>
-setTimeout(function(){document.getElementById('sp').classList.add('hidden')},850);
+setTimeout(function(){document.getElementById('sp').classList.add('hidden')},800);
 
 (function(){
     var p='https:'+'//';
@@ -373,9 +385,9 @@ setTimeout(function(){document.getElementById('sp').classList.add('hidden')},850
 var tg=null,curLang='ru';
 var ST={
     m:'IMG_20261231_113641.png',
-    study:'AiRetouch_20261231_231502422.png',
-    food:'AiRetouch_20261231_231714721.png',
-    biz:'AiRetouch_20261231_232332988.png',
+    study:'AIRetouch_20261231_231502422.png',
+    food:'AIRetouch_20261231_231714721.png',
+    biz:'AIRetouch_20261231_232332988.png',
     apps:'file_00000000632c920a9f9abd4dd13c5f63.png',
     build:'file_00000000363491f4a9b98ae117555bf9.png',
     docs:'file_00000000a27491f4ac004a3aed050148.png',
@@ -429,9 +441,8 @@ var M=[
 ];
 var mi=0,we=document.getElementById('wmsg');
 we.innerText=M[0];
-setInterval(function(){we.classList.add('fb');setTimeout(function(){mi=(mi+1)%M.length;we.innerText=M[mi];we.classList.remove('fb')},450)},5000);
+setInterval(function(){we.classList.add('fb');setTimeout(function(){mi=(mi+1)%M.length;we.innerText=M[mi];we.classList.remove('fb')},400)},5000);
 
-// 100 ежедневных идей (меняются каждый день 100 дней подряд)
 var BASE_IDEAS=[
     {t:'Подбери вкусный ужин и готовый список покупок за 10 секунд',i:ST.food,id:'food',d:'Напиши, какие продукты есть дома или что хочется съесть — Мимзик составит пошаговый рецепт и список покупок.'},
     {t:'Сфотографируй сложную задачу — разберу её простыми словами',i:ST.study,id:'study',d:'Отправь фото примера или параграфа в чат — Мимзик объяснит решение так, что всё сразу станет понятно.'},
@@ -445,12 +456,8 @@ var BASE_IDEAS=[
     {t:'Составь сбалансированное меню на всю неделю для всей семьи',i:ST.food,id:'menu',d:'Укажи предпочтения и бюджет — Мимзик распишет завтраки, обеды и ужины на 7 дней.'}
 ];
 var IDEAS100=[];
-for(var k=0;k<100;k++){
-    var b=BASE_IDEAS[k%BASE_IDEAS.length];
-    IDEAS100.push({t:b.t,i:b.i,id:b.id,d:b.d});
-}
-var dayNum=Math.floor(Date.now()/86400000)%100;
-var todayIdea=IDEAS100[dayNum];
+for(var k=0;k<100;k++){var b=BASE_IDEAS[k%BASE_IDEAS.length];IDEAS100.push({t:b.t,i:b.i,id:b.id,d:b.d});}
+var todayIdea=IDEAS100[Math.floor(Date.now()/86400000)%100];
 document.getElementById('idea-txt').innerText=todayIdea.t;
 
 function openDailyIdea(){
@@ -468,6 +475,7 @@ var ed=new Date();ed.setDate(ed.getDate()+7);
 var ds='До '+ed.getDate()+' '+months[ed.getMonth()];
 document.getElementById('td1').innerText=ds;
 document.getElementById('td2').innerText=ds;
+document.getElementById('pro-w-until').innerText=ds;
 
 var subD=new Date();subD.setDate(subD.getDate()+30);
 document.getElementById('sub-until-2').innerText='До '+subD.getDate()+' '+months[subD.getMonth()];
@@ -516,7 +524,9 @@ var TS=[];
         d.v.forEach(function(v,vi){
             d.t.forEach(function(t,ti){
                 n++;
-                TS.push({id:'c'+n,title:v+' '+t,cat:d.c,tier:n<=130?'free':(n<=420?'pro':'premium'),top:(vi<2&&ti<3)});
+                var full=v+' '+t;
+                var clean=full.toLowerCase().replace(/[^а-яёa-z0-9\s]/gi,' ');
+                TS.push({id:'c'+n,title:full,clean:clean,cat:d.c,tier:n<=130?'free':(n<=420?'pro':'premium'),top:(vi<2&&ti<3)});
             });
         });
     });
@@ -524,7 +534,12 @@ var TS=[];
 })();
 
 function renderCat(q){
-    var b=document.getElementById('cbox'),s=q.trim().toLowerCase(),f=TS.filter(function(x){return s?x.title.toLowerCase().indexOf(s)!==-1:x.top});
+    var b=document.getElementById('cbox');
+    var words=q.toLowerCase().replace(/[^а-яёa-z0-9\s]/gi,' ').trim().split(/\s+/).filter(Boolean);
+    var f=TS.filter(function(x){
+        if(!words.length)return x.top;
+        return words.every(function(w){return x.clean.indexOf(w)!==-1;});
+    });
     if(!f.length){b.innerHTML='<div style="text-align:center;padding:28px;color:#524675">Ничего не найдено</div>';return}
     var g={};f.forEach(function(x){if(!g[x.cat])g[x.cat]=[];g[x.cat].push(x)});
     b.innerHTML=Object.keys(g).map(function(c){
@@ -561,7 +576,7 @@ function go(n,sp){
         document.getElementById('sp-w').style.display='none';
         document.getElementById('sp-t').style.display='block';
         s.classList.remove('hidden');
-        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('sub-mode')},400)},620);
+        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('sub-mode')},380)},550);
     }
     document.body.className=n==='tariffs'?(curSubTab===1?'mode-pro':'mode-prem'):'';
     document.querySelectorAll('.scr').forEach(function(x){x.classList.remove('active')});
@@ -570,7 +585,7 @@ function go(n,sp){
     var pb=document.getElementById('pbtn');
     if(n==='profile')pb.classList.add('active');
     else{pb.classList.remove('active');var t=document.getElementById('t-'+n);if(t)t.classList.add('active')}
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'auto'});
 }
 
 function swTab(i){
@@ -601,7 +616,7 @@ function openCatMore(cat){
     var m=window.CAT_META[cat],isP=m.moreTier==='premium';
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="'+(isP?'bprem':'bpro')+'">'+m.moreTier.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:184px;height:184px;margin:6px auto 14px"><img src="'+(m.img||ST.m)+'" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(109,40,217,.28))"></div>'+
+        '<div style="width:184px;height:184px;margin:6px auto 14px"><img src="'+(m.img||ST.m)+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:12px">'+cat+'</div>'+
         '<div class="pbox" style="text-align:center;font-size:14px">'+m.moreDesc+'</div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab('+(isP?2:1)+')">'+(isP?'Оформить подписку PREMIUM →':'Оформить подписку PRO →')+'</button>'
@@ -613,7 +628,7 @@ function openEnergy(){
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Энергия и кристаллы</div><button class="xbtn" onclick="closeFP()">✕</button></div>'+
         '<div class="pbox"><b>Период знакомства • 7 дней (299 кристаллов)</b><br>Мы начислили тебе <b>299 кристаллов</b>. Днём (08:00–22:59) заряд расходуется до 25 кристаллов за сеанс, после чего Мимзик 1 час заряжается у розетки, а с 23:00 до 07:59 стоит на ночной зарядке.</div>'+
         '<div class="pbox"><b>Расход и расчёт на 299 кристаллов:</b><br>• Вопрос в чате — <b>1 кристалл</b> (до 299 сообщений)<br>• Перевод, рецепт или текст — <b>2 кристалла</b> (до 149 задач)<br>• Решение задачи по фото — <b>4 кристалла</b> (до 74 задач)<br>• Генерация 1 картинки — <b>15 кристаллов</b> (до 19 картинок)<br><span style="color:#6d28d9;font-weight:600">Пример: 5 картинок + 20 задач по фото + 20 рецептов + 104 вопроса!</span></div>'+
-        '<div class="pbox"><b>Пополнение энергии (доступно с подпиской PRO):</b><div class="pack-grid"><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#3b82f6">299 ₽</div></div><div class="pack-card hit" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#3b82f6">1 099 ₽</div></div></div></div>',
+        '<div class="pbox"><b>Пополнение энергии (доступно с подпиской PRO):</b><div class="pack-grid"><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">299 ₽</div></div><div class="pack-card hit" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">1 099 ₽</div></div></div></div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1)">Увеличить лимиты с подпиской →</button>'
     );
 }
@@ -630,7 +645,7 @@ function openFeat(k){
         '<div style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:14px">'+D.t+'</div>'+
         '<div class="pbox"><div style="font-size:11.5px;font-weight:800;color:#047857;margin-bottom:4px">ЗНАКОМСТВО (299 КРИСТАЛЛОВ)</div><div style="white-space:pre-line">'+D.f+'</div></div>'+
         '<div class="pbox"><div style="font-size:11.5px;font-weight:800;color:#2563eb;margin-bottom:4px">С ПОДПИСКОЙ PRO</div><div style="white-space:pre-line">'+D.p+'</div></div>'+
-        '<div class="pbox"><div style="font-size:11.5px;font-weight:800;color:#b45309;margin-bottom:4px">С ПОДПИСКОЙ PREMIUM</div><div style="white-space:pre-line">'+D.v+'</div></div>',
+        '<div class="pbox"><div style="font-size:11.5px;font-weight:800;color:#be185d;margin-bottom:4px">С ПОДПИСКОЙ PREMIUM</div><div style="white-space:pre-line">'+D.v+'</div></div>',
         '<button class="bbtn tap" onclick="sendTool(\''+k+'\',\''+D.t+'\')">Попробовать</button>'
     );
 }
@@ -639,7 +654,7 @@ function openPromo(tr,t,d){
     var p=tr==='premium';
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="'+(p?'bprem':'bpro')+'">'+tr.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:154px;height:154px;margin:8px auto 14px"><img src="'+(p?ST.biz:ST.m)+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="width:154px;height:154px;margin:8px auto 14px"><img src="'+(p?ST.biz:ST.build)+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:12px">'+t+'</div>'+
         '<div class="pbox" style="text-align:center;font-size:14px">'+d+'</div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab('+(p?2:1)+')">'+(p?'Оформить подписку PREMIUM →':'Оформить подписку PRO →')+'</button>'
@@ -653,7 +668,7 @@ function openTask(id,t,c,tr){
         :'<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab('+(tr==='premium'?2:1)+')">Открыть с подпиской '+tr.toUpperCase()+' →</button>';
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:11.5px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.92);padding:5px 12px;border-radius:11px">'+c.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:176px;height:176px;margin:4px auto 10px"><img src="IMG_20261231_113641.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(109,40,217,.26))"></div>'+
+        '<div style="width:184px;height:184px;margin:4px auto 10px"><img src="IMG_20261231_113641.png" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:12px">'+t+'</div>'+
         '<div class="tg-demo"><div style="font-size:10.5px;font-weight:700;color:#6d28d9;margin-bottom:8px">ПРИМЕР ДИАЛОГА В TELEGRAM</div><div class="tg-msg-u">'+(m.exU||t)+'</div><div class="tg-msg-b" style="white-space:pre-line"><b>Мимзик:</b>\n'+(m.exB||'Готово! Я разобрал твой запрос и подготовил подробный пошаговый результат.')+'</div></div>',
         fb
@@ -665,4 +680,3 @@ function buy(p,v){if(tg){tg.sendData(JSON.stringify({action:'buy_plan',plan:p,am
 </script>
 </body>
 </html>
-
