@@ -4,12 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Мимзик</title>
-<script>
-(function(){
-var f=document.createElement('link');f.rel='stylesheet';f.href='https://'+'googleapis.com;
-var s=document.createElement('script');s.src='https://'+'telegram.org/js/telegram-web-app.js';s.onload=function(){if(window.initMimzikApp)window.initMimzikApp();};document.head.appendChild(s);
-})();
-</script>
+<link rel="stylesheet" href="https://googleapis.com">
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Rubik',-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 body{padding:16px 14px 115px;min-height:100vh;overflow-x:hidden;color:#1e1b4b;background:#dcd4f7 radial-gradient(circle at 14% 10%,rgba(167,139,250,.68),transparent 50%),radial-gradient(circle at 88% 18%,rgba(244,114,182,.52),transparent 50%),radial-gradient(circle at 20% 76%,rgba(125,211,252,.6),transparent 52%),radial-gradient(circle at 85% 88%,rgba(251,191,36,.34),transparent 48%) fixed;transition:background .45s}
@@ -19,11 +15,11 @@ body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189
 .bg-doodles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22}
 .splash-overlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#e0e7ff,#f3e8ff,#fce7f3);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .32s,visibility .32s;padding:24px;text-align:center}
 .splash-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-mascot-box{width:124px;height:124px;margin-bottom:14px;filter:drop-shadow(0 16px 26px rgba(109,40,217,.28));animation:floatFree 1.8s ease-in-out infinite}
+.splash-mascot-box{width:156px;height:156px;margin-bottom:14px;filter:drop-shadow(0 18px 30px rgba(109,40,217,.3));animation:floatFree 1.8s ease-in-out infinite}
 .splash-mascot-box img{width:100%;height:100%;object-fit:contain}
-.splash-title{font-size:34px;font-weight:900;background:linear-gradient(135deg,#4f46e5,#9333ea,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
-.splash-sub{font-size:14px;font-weight:700;color:#5b5582;margin-bottom:20px}
-.splash-bar{width:150px;height:5px;background:rgba(124,58,237,.18);border-radius:6px;overflow:hidden}
+.splash-title{font-size:35px;font-weight:900;background:linear-gradient(135deg,#4f46e5,#9333ea,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.splash-sub{font-size:14.5px;font-weight:700;color:#5b5582;margin-bottom:20px}
+.splash-bar{width:160px;height:5px;background:rgba(124,58,237,.18);border-radius:6px;overflow:hidden}
 .splash-bar-fill{width:100%;height:100%;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);animation:barMove .7s ease-out forwards}
 @keyframes floatFree{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes barMove{from{transform:translateX(-100%)}to{transform:translateX(0)}}
@@ -38,7 +34,7 @@ body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189
 .crystal-panel{position:relative;z-index:2;background:rgba(255,255,255,.66);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 14px 34px rgba(79,70,229,.12);border-radius:30px;padding:20px;margin-bottom:22px}
 .hero-flex{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .greet-h1{font-size:26px;font-weight:900;line-height:1.15}
-.hero-mascot-free{width:106px;height:106px;flex-shrink:0;filter:drop-shadow(0 12px 22px rgba(109,40,217,.28));animation:floatFree 3.6s ease-in-out infinite}
+.hero-mascot-free{width:108px;height:108px;flex-shrink:0;filter:drop-shadow(0 12px 22px rgba(109,40,217,.28));animation:floatFree 3.6s ease-in-out infinite}
 .hero-mascot-free img{width:100%;height:100%;object-fit:contain}
 .hero-copy{min-height:60px;font-size:13.8px;color:#3b3566;font-weight:500;line-height:1.46;margin-bottom:16px;transition:opacity .4s}
 .energy-box{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(243,232,255,.74));border:1.5px solid #fff;border-radius:22px;padding:15px;margin-bottom:14px}
@@ -115,7 +111,6 @@ body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189
 .bottom-sheet{width:100%;max-height:86vh;overflow-y:auto;background:linear-gradient(165deg,#f5f3ff,#fce7f3,#fff);border-top:2px solid #fff;border-radius:30px 30px 0 0;padding:20px 18px 34px;animation:slideUp .25s ease-out}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .sheet-tier-box{background:rgba(255,255,255,.85);border:1.5px solid #fff;border-radius:20px;padding:13px 14px;margin-bottom:10px}
-/* Тематический неоновый экран для каждой из 550+ задач */
 .task-neon-screen{position:fixed;inset:0;z-index:600;display:none;flex-direction:column;justify-content:space-between;padding:22px 20px 36px;color:#fff;overflow-y:auto;background:#231d42 radial-gradient(circle at 18% 15%,rgba(168,85,247,.58),transparent 50%),radial-gradient(circle at 82% 25%,rgba(236,72,153,.52),transparent 50%),radial-gradient(circle at 30% 85%,rgba(56,189,248,.48),transparent 52%)}
 .task-neon-screen.open{display:flex;animation:fadeIn .22s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -134,7 +129,7 @@ body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189
 <div id="splash-screen" class="splash-overlay">
 <div class="splash-mascot-box" id="splash-mascot-wrap"><img src="IMG_20261231_113641.png" alt=""></div>
 <div class="splash-title" id="splash-title">Мимзик</div>
-<div class="splash-sub" id="splash-sub">Твой AI-ассистент</div>
+<div class="splash-sub" id="splash-sub">Твой персональный AI-ассистент</div>
 <div class="splash-bar"><div class="splash-bar-fill"></div></div>
 </div>
 
@@ -241,9 +236,10 @@ body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189
 </div>
 
 <script>
+setTimeout(function(){var s=document.getElementById('splash-screen');if(s)s.classList.add('hidden')},1050);
 var STICKERS={main:'IMG_20261231_113641.png',study:'IMG_20261231_113641.png',food:'IMG_20261231_113641.png',code:'IMG_20261231_113641.png'};
 (function(){
-fetch('https://'+'github.com').then(function(r){return r.json()}).then(function(files){
+fetch('https://github.com').then(function(r){return r.json()}).then(function(files){
 if(!Array.isArray(files))return;
 var st=files.filter(function(f){return f.name&&f.name.indexOf('file_00000000')===0&&f.name.slice(-4)==='.png'}).map(function(f){return f.name});
 if(st[0]){STICKERS.study=st[0];document.getElementById('img-study').src=st[0]}
@@ -293,7 +289,6 @@ document.getElementById('catalog-list-box').innerHTML=h;
 document.getElementById('tools-counter').innerText=n+' задач';
 })();
 
-setTimeout(function(){document.getElementById('splash-screen').classList.add('hidden')},1050);
 function showSubscriptionSplash(){
 var sp=document.getElementById('splash-screen');
 document.getElementById('splash-mascot-wrap').style.display='none';
@@ -308,8 +303,9 @@ var wEl=document.getElementById('live-welcome-msg');
 function typeMsg(t,i){if(i<=t.length){wEl.innerText=t.slice(0,i);setTimeout(function(){typeMsg(t,i+1)},18)}}
 setTimeout(function(){typeMsg(msg1,1);setTimeout(function(){wEl.style.opacity='0';setTimeout(function(){wEl.style.opacity='1';typeMsg(msg2,1)},400)},6000)},850);
 
-window.initMimzikApp=function(){
-var tg=window.Telegram&&window.Telegram.WebApp;if(!tg)return;tg.ready();tg.expand();
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){
+tg.ready();tg.expand();
 var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
 if(u){
 var full=[u.first_name,u.last_name].filter(Boolean).join(' ');
@@ -317,8 +313,7 @@ if(u.first_name)document.getElementById('greet-heading').innerText='Привет
 if(full)document.getElementById('prof-user-name').innerText=full;
 if(u.username)document.getElementById('prof-user-id').innerText='@'+u.username;
 }
-};
-window.initMimzikApp();
+}
 
 var endD=new Date();endD.setDate(endD.getDate()+7);
 var months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -359,7 +354,7 @@ study:{t:'Учёба с Мимзиком',i:STICKERS.study,id:'study',f:'• О�
 food:{t:'Повар и кухня',i:STICKERS.food,id:'food',f:'• Идеи завтраков, обедов и ужинов\n• Простые пошаговые рецепты\n• Подсказки по замене продуктов',p:'• Меню на всю неделю под твой вкус\n• Готовый список покупок в магазин\n• Подсчёт калорий, БЖУ и ПП-рацион',v:'• Шеф-меню для праздничного стола\n• Персональная книга рецептов\n• Генерация фото готового блюда'},
 apps:{t:'Сайты и приложения',i:STICKERS.code,id:'apps',f:'• Базовый HTML/CSS и скрипты\n• Понятное объяснение ошибок в коде\n• Идеи структуры сайта',p:'• Готовые лендинги, формы и боты\n• Скрипты на Python и таблицы Excel\n• Интеграция платежей и API',v:'• Telegram Mini Apps под ключ\n• Архитектура сложных проектов\n• Режим «Мимзик для бизнеса»'}
 }[key];
-openSheet('<div style="display:flex; justify-content:space-between;align-items:center;margin-bottom:6px">РЕЖИМ МИМЗИКА✕'+D.t+'БЕСПЛАТНО (ЗНАКОМСТВО)'+D.f+'С ПОДПИСКОЙ PRO'+D.p+'С ПОДПИСКОЙ PREMIUM'+D.v+'Попробовать');
+openSheet('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:12px;font-weight:800;color:#6d28d9">РЕЖИМ МИМЗИКА</span><button onclick="closeSheet()" style="border:none;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-weight:900">✕</button></div><div style="width:104px;height:104px;margin:0 auto 8px"><img src="'+D. i+'" style="width:100%;height:100%;object-fit:contain">'+D.t+'БЕСПЛАТНО (ЗНАКОМСТВО)'+D.f+'С ПОДПИСКОЙ PRO'+D.p+'С ПОДПИСКОЙ PREMIUM'+D.v+'Попробовать');
 }
 function openSubPromoSheet(tier,title,desc){
 var isP=tier==='premium';
@@ -385,10 +380,11 @@ var q=document.getElementById('catalog-search').value.toLowerCase();
 document.querySelectorAll('.skill-row').forEach(function(r){r.style.display=r.innerText.toLowerCase().includes(q)?'flex':'none'});
 }
 function triggerTool(id,name){
-var tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){if(tg.HapticFeedback)tg.HapticFeedback.impactOccurred('medium');tg.sendData(JSON.stringify({action:'select_tool',tool:id,name:name}));tg.close()}
 }
 function buyPlan(plan,stars){
-var tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){if(tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');tg.sendData(JSON.stringify({action:'buy_plan',plan:plan,stars:stars}));tg.close()}
-    }
+}
+
+
+```
