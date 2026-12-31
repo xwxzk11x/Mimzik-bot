@@ -1,498 +1,394 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Мимзик</title>
-    <link rel="stylesheet" href="https://googleapis.com">
-    <script src="https://telegram.org"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rubik', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { padding: 16px 14px 115px; min-height: 100vh; overflow-x: hidden; color: #fff; background-color: #272049; background-image: radial-gradient(circle at 14% 12%, rgba(168,85,247,.58) 0%, transparent 48%), radial-gradient(circle at 86% 22%, rgba(236,72,153,.48) 0%, transparent 48%), radial-gradient(circle at 22% 75%, rgba(99,102,241,.55) 0%, transparent 52%), radial-gradient(circle at 85% 88%, rgba(217,70,239,.45) 0%, transparent 48%); background-attachment: fixed; transition: background .5s ease; }
-        body.mode-expert { background-color: #102a30; background-image: radial-gradient(circle at 15% 12%, rgba(16,185,129,.52) 0%, transparent 48%), radial-gradient(circle at 85% 24%, rgba(6,182,212,.48) 0%, transparent 48%), radial-gradient(circle at 25% 80%, rgba(99,102,241,.5) 0%, transparent 52%); }
-        body.mode-business { background-color: #1c1929; background-image: radial-gradient(circle at 16% 12%, rgba(245,158,11,.38) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(139,92,246,.42) 0%, transparent 48%), radial-gradient(circle at 50% 85%, rgba(234,179,8,.3) 0%, transparent 52%); }
-        body.mode-vip-neon { background-color: #2b1442; background-image: radial-gradient(circle at 15% 12%, rgba(236,72,153,.65) 0%, transparent 50%), radial-gradient(circle at 85% 25%, rgba(139,92,246,.62) 0%, transparent 50%), radial-gradient(circle at 30% 85%, rgba(56,189,248,.52) 0%, transparent 50%); }
-        body.mode-vip-gold { background-color: #2c1f3b; background-image: radial-gradient(circle at 18% 12%, rgba(250,204,21,.45) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(217,70,239,.48) 0%, transparent 50%), radial-gradient(circle at 25% 85%, rgba(168,85,247,.48) 0%, transparent 50%); }
-
-        .biz-bg-decor { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .16; }
-        body.mode-business .biz-bg-decor { display: block; }
-
-        .splash-overlay { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(145deg, #272049 0%, #3d2566 50%, #4d225e 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .35s ease, visibility .35s ease; padding: 24px; text-align: center; }
-        .splash-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .splash-mascot-box { width: 122px; height: 122px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 16px 28px rgba(168,85,247,.45)); animation: floatFree 1.8s ease-in-out infinite; }
-        .splash-mascot-box img { width: 100%; height: 100%; object-fit: contain; }
-        .splash-title { font-size: 34px; font-weight: 900; background: linear-gradient(135deg, #fff, #e9d5ff, #f9a8d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
-        .splash-sub { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8); margin-bottom: 20px; }
-        .splash-bar { width: 150px; height: 5px; background: rgba(255,255,255,.16); border-radius: 6px; overflow: hidden; }
-        .splash-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #818cf8, #e879f9, #f472b6); animation: barMove .75s ease-out forwards; }
-        @keyframes floatFree { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-        @keyframes barMove { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-
-        @keyframes shimmerSweep { 0% { transform: translateX(-150%) skewX(-22deg); } 55%, 100% { transform: translateX(260%) skewX(-22deg); } }
-        .shiny-btn { position: relative; overflow: hidden; transition: transform .15s; }
-        .shiny-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shimmerSweep 2.6s infinite; pointer-events: none; }
-        .shiny-btn:active { transform: scale(.96); }
-
-        .top-header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 8px; }
-        .brand-wrap { display: flex; align-items: center; gap: 8px; }
-        .brand-word { font-size: 24px; font-weight: 900; color: #fff; padding-left: 4px; }
-        .mode-pill-badge { display: none; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); color: #fff; cursor: pointer; }
-        body.mode-expert .mode-pill-badge, body.mode-business .mode-pill-badge { display: inline-flex; align-items: center; gap: 4px; }
-
-        .profile-chip { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,.14); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.3); padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
-        .profile-chip.active { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: rgba(255,255,255,.6); }
-
-        .crystal-panel { position: relative; z-index: 2; background: rgba(255,255,255,.11); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.25); box-shadow: 0 16px 36px rgba(15,10,40,.24), inset 0 1px 0 rgba(255,255,255,.28); border-radius: 30px; padding: 20px; margin-bottom: 22px; }
-        .hero-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .greet-h1 { font-size: 26px; font-weight: 900; line-height: 1.15; color: #fff; }
-        .hero-mascot-free { width: 92px; height: 92px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 12px 22px rgba(168,85,247,.45)); animation: floatFree 3.6s ease-in-out infinite; }
-        .hero-mascot-free img { width: 100%; height: 100%; object-fit: contain; }
-        .hero-copy { min-height: 62px; font-size: 13.8px; color: rgba(255,255,255,.9); font-weight: 500; line-height: 1.46; margin-bottom: 16px; transition: opacity .4s ease; }
-
-        .energy-box { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.22); border-radius: 22px; padding: 15px; margin-bottom: 16px; }
-        .energy-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-        .energy-name { font-size: 14.5px; font-weight: 800; color: #fff; padding-top: 3px; }
-        .trial-col { display: flex; flex-direction: column; align-items: flex-end; }
-        .intro-badge { white-space: nowrap; background: linear-gradient(135deg, rgba(168,85,247,.42), rgba(236,72,153,.42)); border: 1px solid rgba(255,255,255,.36); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 11px; border-radius: 11px; }
-        .trial-until-sm { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.72); margin-top: 4px; padding-right: 4px; }
-        .energy-sub { display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,.8); font-weight: 600; margin-bottom: 8px; }
-        .crystal-track { width: 100%; height: 8px; background: rgba(255,255,255,.14); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
-        .crystal-fill { width: 12%; min-width: 18px; height: 100%; background: linear-gradient(90deg, #818cf8, #e879f9, #f472b6); border-radius: 8px; }
-
-        .usage-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .u-pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.24); border-radius: 14px; padding: 9px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.82); }
-        .u-pill b { color: #fff; font-size: 14px; font-weight: 900; }
-
-        .manage-sub-btn { width: 100%; padding: 15px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 18px; background: linear-gradient(135deg, rgba(124,58,237,.8) 0%, rgba(219,39,119,.8) 100%); backdrop-filter: blur(18px); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 10px 24px rgba(168,85,247,.35); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .section-heading { position: relative; z-index: 2; font-size: 21px; font-weight: 900; margin: 4px 0 14px; color: #fff; }
-
-        .cards-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 11px; }
-        .ref-card { min-height: 176px; border-radius: 26px; padding: 14px 13px 10px; border: 1.5px solid rgba(255,255,255,.28); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); box-shadow: 0 12px 26px rgba(15,10,40,.24), inset 0 1px 0 rgba(255,255,255,.3); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .2s; }
-        .ref-card:active { transform: scale(.96); }
-        .ref-card.expert-active { border-color: #34d399; box-shadow: 0 0 24px rgba(52,211,153,.38); }
-        .ref-card.biz-active { border-color: #fbbf24; box-shadow: 0 0 24px rgba(251,191,36,.38); }
-
-        .tint-1 { background: linear-gradient(155deg, rgba(129,140,248,.35), rgba(255,255,255,.1)); }
-        .tint-2 { background: linear-gradient(155deg, rgba(244,114,182,.34), rgba(255,255,255,.1)); }
-        .tint-3 { background: linear-gradient(155deg, rgba(56,189,248,.34), rgba(255,255,255,.1)); }
-        .tint-4 { background: linear-gradient(155deg, rgba(52,211,153,.34), rgba(255,255,255,.1)); }
-        .tint-biz { background: linear-gradient(155deg, rgba(245,158,11,.36), rgba(255,255,255,.1)); }
-
-        .card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-        .tile-title { font-size: 16px; font-weight: 800; line-height: 1.18; color: #fff; }
-        .glass-arrow { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-        .tile-desc { font-size: 11.8px; color: rgba(255,255,255,.84); line-height: 1.34; font-weight: 500; margin-top: 5px; max-width: 88%; }
-
-        .card-sticker-wrap { align-self: flex-end; width: 76px; height: 76px; margin: 4px -4px -4px 0; display: flex; align-items: center; justify-content: center; }
-        .card-sticker-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
-        .future-slot { width: 58px; height: 58px; border-radius: 18px; background: rgba(255,255,255,.11); border: 1.5px dashed rgba(255,255,255,.34); }
-
-        .goto-catalog-banner { position: relative; z-index: 2; margin-top: 16px; background: linear-gradient(135deg, rgba(168,85,247,.3), rgba(236,72,153,.26)); backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.34); border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
-        .goto-catalog-banner:active { transform: scale(.98); }
-
-        .search-pill-wrap { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.14); backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.3); border-radius: 22px; padding: 4px 16px; margin-top: 10px; }
-        .search-field { width: 100%; padding: 11px 0; border: none; background: transparent; font-size: 14.5px; font-weight: 600; color: #fff; outline: none; }
-        .search-field::placeholder { color: rgba(255,255,255,.6); }
-
-        .cat-group { position: relative; z-index: 2; margin-top: 22px; }
-        .cat-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .cat-mini-slot { width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.12); border: 1.5px dashed rgba(255,255,255,.3); flex-shrink: 0; }
-        .cat-group-title { font-size: 18px; font-weight: 800; color: #fff; }
-        .cat-group-sub { font-size: 12px; color: rgba(255,255,255,.74); font-weight: 500; }
-
-        .skill-list { display: flex; flex-direction: column; gap: 9px; }
-        .skill-row { background: rgba(255,255,255,.12); backdrop-filter: blur(22px); border: 1.5px solid rgba(255,255,255,.25); border-radius: 19px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 700; color: #fff; cursor: pointer; }
-        .skill-row:active { transform: scale(.98); background: rgba(255,255,255,.2); }
-        .skill-row span.chev { color: #e879f9; font-size: 19px; font-weight: 800; }
-
-        .plans-side-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
-        .plan-col-card { background: linear-gradient(165deg, rgba(129,140,248,.26), rgba(255,255,255,.11)); backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.32); box-shadow: 0 14px 32px rgba(15,10,40,.28); border-radius: 26px; padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }
-        .plan-col-card.vip-col { border-color: rgba(244,114,182,.7); background: linear-gradient(165deg, rgba(192,132,252,.32), rgba(236,72,153,.26), rgba(255,255,255,.12)); }
-        .plan-badge-sm { display: inline-block; align-self: flex-start; background: rgba(255,255,255,.18); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 9px; margin-bottom: 8px; }
-        .plan-col-card.vip-col .plan-badge-sm { background: linear-gradient(135deg, #9333ea, #ec4899); }
-        .plan-mascot-slot { width: 70px; height: 70px; margin: 2px auto 8px; display: flex; align-items: center; justify-content: center; }
-
-        .p-col-name { font-size: 16px; font-weight: 900; color: #fff; text-align: center; line-height: 1.2; }
-        .p-col-sub { font-size: 11px; font-weight: 600; color: #e9d5ff; text-align: center; margin: 3px 0 8px; }
-        .p-col-old { text-decoration: line-through; color: rgba(255,255,255,.58); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .p-col-price { font-size: 27px; font-weight: 900; color: #fff; display: flex; align-items: center; justify-content: center; gap: 5px; margin: 2px 0; }
-        .p-col-term { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.8); text-align: center; margin-bottom: 10px; }
-
-        .p-col-list { list-style: none; margin-bottom: 10px; }
-        .p-col-list li { font-size: 11px; color: rgba(255,255,255,.92); font-weight: 500; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 5px; line-height: 1.28; }
-        .p-col-list li b { color: #fff; font-weight: 800; }
-
-        .inner-accordion { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 9px; margin-bottom: 10px; cursor: pointer; }
-        .inner-acc-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.8px; font-weight: 800; color: #fff; gap: 3px; }
-        .inner-acc-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.2); font-size: 10.5px; color: rgba(255,255,255,.9); line-height: 1.48; }
-        .inner-accordion.open .inner-acc-body { display: block; }
-
-        .col-btn-pro { width: 100%; padding: 12px 6px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 15px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
-        .col-btn-vip { width: 100%; padding: 12px 6px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 15px; background: linear-gradient(135deg, #9333ea, #ec4899); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
-
-        .vip-perks-panel { position: relative; z-index: 2; background: linear-gradient(145deg, rgba(168,85,247,.24), rgba(236,72,153,.22)); border: 1.5px solid rgba(244,114,182,.48); border-radius: 26px; padding: 18px; margin-bottom: 14px; }
-        .vip-theme-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .v-chip { padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; }
-        .v-chip.active { background: linear-gradient(135deg, #ec4899, #f59e0b); border-color: #fff; }
-
-        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
-        .stat-pill { background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.24); border-radius: 18px; padding: 12px; }
-        .stat-lbl { font-size: 11px; color: rgba(255,255,255,.74); font-weight: 600; margin-bottom: 4px; }
-        .stat-val { font-size: 15px; font-weight: 800; color: #fff; }
-        .style-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .s-chip { padding: 8px 13px; border-radius: 14px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; }
-        .s-chip.active { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: #fff; }
-
-        .crystal-nav { position: fixed; bottom: 16px; left: 16px; right: 16px; background: rgba(39,32,73,.82); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.28); box-shadow: 0 12px 32px rgba(10,8,30,.45); border-radius: 26px; padding: 6px; display: flex; gap: 6px; z-index: 100; }
-        .nav-tab { flex: 1; padding: 9px 4px; border: none; background: transparent; border-radius: 20px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.68); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all .2s; }
-        .nav-tab svg { width: 18px; height: 18px; stroke: currentColor; }
-        .nav-tab.active { background: rgba(255,255,255,.18); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
-        .tab-screen { display: none; }
-        .tab-screen.active { display: block; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Мимзик</title>
+<script>
+(function(){
+var f=document.createElement('link');f.rel='stylesheet';f.href='https://'+'googleapis.com;
+var s=document.createElement('script');s.src='https://'+'telegram.org/js/telegram-web-app.js';s.onload=function(){if(window.initMimzikApp)window.initMimzikApp();};document.head.appendChild(s);
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Rubik',-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:16px 14px 115px;min-height:100vh;overflow-x:hidden;color:#1e1b4b;background:#dcd4f7 radial-gradient(circle at 14% 10%,rgba(167,139,250,.68),transparent 50%),radial-gradient(circle at 88% 18%,rgba(244,114,182,.52),transparent 50%),radial-gradient(circle at 20% 76%,rgba(125,211,252,.6),transparent 52%),radial-gradient(circle at 85% 88%,rgba(251,191,36,.34),transparent 48%) fixed;transition:background .45s}
+body.theme-study{background:#d5d8fa radial-gradient(circle at 15% 12%,rgba(99,102,241,.55),transparent 50%),radial-gradient(circle at 85% 20%,rgba(250,204,21,.45),transparent 50%) fixed}
+body.theme-food{background:#f3d8e8 radial-gradient(circle at 15% 12%,rgba(244,114,182,.55),transparent 50%),radial-gradient(circle at 85% 20%,rgba(251,191,36,.48),transparent 50%) fixed}
+body.theme-apps{background:#cfe4fa radial-gradient(circle at 15% 12%,rgba(56,189,248,.55),transparent 50%),radial-gradient(circle at 85% 20%,rgba(139,92,246,.52),transparent 50%) fixed}
+.bg-doodles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22}
+.splash-overlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#e0e7ff,#f3e8ff,#fce7f3);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .32s,visibility .32s;padding:24px;text-align:center}
+.splash-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-mascot-box{width:124px;height:124px;margin-bottom:14px;filter:drop-shadow(0 16px 26px rgba(109,40,217,.28));animation:floatFree 1.8s ease-in-out infinite}
+.splash-mascot-box img{width:100%;height:100%;object-fit:contain}
+.splash-title{font-size:34px;font-weight:900;background:linear-gradient(135deg,#4f46e5,#9333ea,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.splash-sub{font-size:14px;font-weight:700;color:#5b5582;margin-bottom:20px}
+.splash-bar{width:150px;height:5px;background:rgba(124,58,237,.18);border-radius:6px;overflow:hidden}
+.splash-bar-fill{width:100%;height:100%;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);animation:barMove .7s ease-out forwards}
+@keyframes floatFree{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes barMove{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes shimmerSweep{0%{transform:translateX(-150%) skewX(-22deg)}55%,100%{transform:translateX(260%) skewX(-22deg)}}
+.shiny-btn{position:relative;overflow:hidden;transition:transform .15s}
+.shiny-btn::after{content:'';position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shimmerSweep 2.5s infinite;pointer-events:none}
+.shiny-btn:active{transform:scale(.96)}
+.top-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand-word{font-size:24px;font-weight:900;color:#1e1b4b;padding-left:4px}
+.profile-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px);border:1.5px solid #fff;box-shadow:0 6px 18px rgba(79,70,229,.12);padding:8px 14px;border-radius:22px;font-size:13px;font-weight:700;color:#1e1b4b;cursor:pointer}
+.profile-chip.active{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff}
+.crystal-panel{position:relative;z-index:2;background:rgba(255,255,255,.66);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 14px 34px rgba(79,70,229,.12);border-radius:30px;padding:20px;margin-bottom:22px}
+.hero-flex{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.greet-h1{font-size:26px;font-weight:900;line-height:1.15}
+.hero-mascot-free{width:106px;height:106px;flex-shrink:0;filter:drop-shadow(0 12px 22px rgba(109,40,217,.28));animation:floatFree 3.6s ease-in-out infinite}
+.hero-mascot-free img{width:100%;height:100%;object-fit:contain}
+.hero-copy{min-height:60px;font-size:13.8px;color:#3b3566;font-weight:500;line-height:1.46;margin-bottom:16px;transition:opacity .4s}
+.energy-box{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(243,232,255,.74));border:1.5px solid #fff;border-radius:22px;padding:15px;margin-bottom:14px}
+.energy-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.energy-name{font-size:14.5px;font-weight:800;padding-top:3px}
+.trial-col{display:flex;flex-direction:column;align-items:flex-end}
+.intro-badge{white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:11px}
+.trial-until-sm{font-size:10.5px;font-weight:700;color:#645f8c;margin-top:4px;padding-right:4px}
+.energy-sub{display:flex;justify-content:space-between;font-size:12.5px;color:#5b5582;font-weight:600;margin-bottom:8px}
+.crystal-track{width:100%;height:8px;background:rgba(124,58,237,.14);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.crystal-fill{width:12%;min-width:18px;height:100%;background:linear-gradient(90deg,#6366f1,#c084fc,#ec4899);border-radius:8px}
+.usage-3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.u-pill{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#5b5582}
+.u-pill b{color:#1e1b4b;font-size:14.5px;font-weight:900}
+.energy-more-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;font-weight:700;color:#6d28d9;background:rgba(124,58,237,.1);padding:6px 12px;border-radius:12px;cursor:pointer}
+.manage-sub-btn{width:100%;padding:15px;border:1.5px solid #fff;border-radius:18px;background:linear-gradient(135deg,#6366f1,#a855f7 55%,#ec4899);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(139,92,246,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.section-heading{position:relative;z-index:2;font-size:21px;font-weight:900;margin:4px 0 14px}
+.home-cards-stack{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px}
+.big-feature-card{min-height:154px;border-radius:28px;padding:18px 16px 12px;border:1.5px solid #fff;backdrop-filter:blur(28px);box-shadow:0 12px 26px rgba(79,70,229,.12);display:flex;justify-content:space-between;gap:10px;position:relative;overflow:hidden;cursor:pointer;transition:transform .15s}
+.big-feature-card:active{transform:scale(.97)}
+.tint-1{background:linear-gradient(145deg,rgba(199,210,254,.9),rgba(243,232,255,.85),rgba(255,255,255,.9))}
+.tint-2{background:linear-gradient(145deg,rgba(251,207,232,.9),rgba(254,243,199,.85),rgba(255,255,255,.9))}
+.tint-3{background:linear-gradient(145deg,rgba(186,230,253,.9),rgba(224,231,255,.85),rgba(255,255,255,.9))}
+.bf-left{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.bf-title-row{display:flex;align-items:center;gap:8px}
+.bf-title{font-size:19px;font-weight:900}
+.neon-arrow{font-size:19px;font-weight:900;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bf-desc{font-size:13px;color:#3b3566;font-weight:600;line-height:1.38;margin-top:6px}
+.bf-tag{align-self:flex-start;margin-top:10px;font-size:11px;font-weight:800;color:#6d28d9;background:rgba(255,255,255,.78);padding:4px 10px;border-radius:10px}
+.bf-mascot{width:112px;height:112px;flex-shrink:0;align-self:flex-end;margin-bottom:-6px;margin-right:-4px}
+.bf-mascot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(79,70,229,.28))}
+.goto-catalog-banner{position:relative;z-index:2;margin-top:16px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(243,232,255,.88),rgba(254,243,199,.78));border:1.5px solid #fff;border-radius:24px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.modes-2-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:22px}
+.mode-card{min-height:168px;border-radius:26px;padding:14px 13px 10px;border:1.5px solid #fff;backdrop-filter:blur(26px);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.mode-biz{background:linear-gradient(155deg,rgba(253,230,138,.85),rgba(243,232,255,.88),rgba(255,255,255,.9))}
+.mode-exp{background:linear-gradient(155deg,rgba(199,210,254,.88),rgba(251,207,232,.85),rgba(255,255,255,.9))}
+.badge-prem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
+.badge-pro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
+.badge-free{display:inline-block;background:rgba(16,185,129,.16);color:#047857;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:7px}
+.future-slot{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.55);border:1.5px dashed rgba(124,58,237,.35);align-self:flex-end}
+.search-field{position:relative;z-index:2;width:100%;margin-top:10px;padding:14px 16px;border-radius:20px;border:1.5px solid #fff;background:rgba(255,255,255,.88);font-size:14.5px;font-weight:600;color:#1e1b4b;outline:none}
+.cat-group{position:relative;z-index:2;margin-top:20px}
+.cat-group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat-mini-slot{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.65);border:1.5px dashed rgba(124,58,237,.35);flex-shrink:0}
+.cat-group-title{font-size:17.5px;font-weight:900}
+.cat-group-sub{font-size:11.5px;color:#5b5582;font-weight:600}
+.skill-list{display:flex;flex-direction:column;gap:8px}
+.skill-row{background:rgba(255,255,255,.8);backdrop-filter:blur(20px);border:1.5px solid #fff;border-radius:18px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:700;cursor:pointer}
+.skill-row:active{transform:scale(.98);background:#fff}
+.skill-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sub-switcher{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.58);border:1.5px solid #fff;border-radius:22px;padding:5px;margin-bottom:16px}
+.sub-sw-btn{padding:11px 8px;border:none;border-radius:17px;background:transparent;cursor:pointer;text-align:center}
+.sub-sw-btn.active{background:#1e1b4b;color:#fff}
+.sub-sw-btn.active.vip-tab{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.sw-t{font-size:14px;font-weight:900;display:block}
+.sw-s{font-size:11px;font-weight:600;opacity:.8}
+.wide-plan-card{position:relative;z-index:2;background:rgba(255,255,255,.8);backdrop-filter:blur(28px);border:1.5px solid #fff;border-radius:30px;padding:20px 18px;margin-bottom:18px}
+.wide-plan-card.vip-glow{border:2px solid #c084fc;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(243,232,255,.9),rgba(252,231,243,.9))}
+.wide-slot-center{width:92px;height:92px;border-radius:26px;background:rgba(255,255,255,.65);border:2px dashed rgba(124,58,237,.35);margin:4px auto 14px}
+.limits-4-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(238,242,255,.88);border:1.5px solid #fff;border-radius:20px;padding:12px 6px;margin:14px 0;text-align:center}
+.lim-b{font-size:17px;font-weight:900;display:block}
+.lim-s{font-size:10.5px;font-weight:600;color:#5b5582}
+.price-banner{background:linear-gradient(145deg,#272049,#3b2566);color:#fff;border-radius:24px;padding:18px;margin:14px 0}
+.vip-glow .price-banner{background:linear-gradient(145deg,#4c1d95,#9d174d)}
+.disc-pill{background:#ef4444;color:#fff;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:10px}
+.wide-acc{background:rgba(245,243,255,.92);border:1.5px solid #fff;border-radius:18px;padding:13px 15px;margin-bottom:12px;cursor:pointer}
+.wide-acc-head{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800}
+.wide-acc-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,.14);font-size:12.5px;color:#3b3566;line-height:1.6}
+.wide-acc.open .wide-acc-body{display:block}
+.themes-10-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.t10-chip{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:13px;padding:8px 10px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(15,10,40,.52);backdrop-filter:blur(6px);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.sheet-backdrop.open{display:flex}
+.bottom-sheet{width:100%;max-height:86vh;overflow-y:auto;background:linear-gradient(165deg,#f5f3ff,#fce7f3,#fff);border-top:2px solid #fff;border-radius:30px 30px 0 0;padding:20px 18px 34px;animation:slideUp .25s ease-out}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-tier-box{background:rgba(255,255,255,.85);border:1.5px solid #fff;border-radius:20px;padding:13px 14px;margin-bottom:10px}
+/* Тематический неоновый экран для каждой из 550+ задач */
+.task-neon-screen{position:fixed;inset:0;z-index:600;display:none;flex-direction:column;justify-content:space-between;padding:22px 20px 36px;color:#fff;overflow-y:auto;background:#231d42 radial-gradient(circle at 18% 15%,rgba(168,85,247,.58),transparent 50%),radial-gradient(circle at 82% 25%,rgba(236,72,153,.52),transparent 50%),radial-gradient(circle at 30% 85%,rgba(56,189,248,.48),transparent 52%)}
+.task-neon-screen.open{display:flex;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.try-black-btn{width:100%;padding:17px;border:1.5px solid rgba(255,255,255,.28);border-radius:20px;background:#0d0c14;color:#fff;font-size:16px;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.45);cursor:pointer;letter-spacing:.3px}
+.try-black-btn:active{transform:scale(.97)}
+.crystal-nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.84);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 12px 30px rgba(79,70,229,.16);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
+.nav-tab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#645f8c;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav-tab svg{width:18px;height:18px;stroke:currentColor}
+.nav-tab.active{background:linear-gradient(135deg,#e0e7ff,#fce7f3);color:#6d28d9}
+.tab-screen{display:none}.tab-screen.active{display:block}
+</style>
 </head>
 <body>
-    <svg class="biz-bg-decor" viewBox="0 0 400 800" fill="none">
-        <path d="M20 650 L110 560 L190 600 L310 430 L380 460" stroke="#fbbf24" stroke-width="3"/>
-        <circle cx="110" cy="560" r="6" fill="#fbbf24"/><circle cx="190" cy="600" r="6" fill="#fbbf24"/><circle cx="310" cy="430" r="6" fill="#fbbf24"/>
-        <rect x="40" y="140" width="90" height="65" rx="12" stroke="#fff" stroke-width="2"/><rect x="270" y="210" width="95" height="75" rx="12" stroke="#fbbf24" stroke-width="2"/>
-    </svg>
+<svg class="bg-doodles" viewBox="0 0 400 800" fill="none"><circle cx="65" cy="140" r="38" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 6"/><polygon points="340,180 365,225 315,225" stroke="#ec4899" stroke-width="2"/><rect x="35" y="540" width="54" height="54" rx="14" stroke="#f59e0b" stroke-width="2" transform="rotate(15 35 540)"/></svg>
 
-    <div id="splash-screen" class="splash-overlay">
-        <div class="splash-mascot-box" id="splash-mascot-wrap"><img src="IMG_20261231_113641.png" alt=""></div>
-        <div class="splash-title" id="splash-title">Мимзик</div>
-        <div class="splash-sub" id="splash-sub">Твой AI-ассистент</div>
-        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
-    </div>
+<div id="splash-screen" class="splash-overlay">
+<div class="splash-mascot-box" id="splash-mascot-wrap"><img src="IMG_20261231_113641.png" alt=""></div>
+<div class="splash-title" id="splash-title">Мимзик</div>
+<div class="splash-sub" id="splash-sub">Твой AI-ассистент</div>
+<div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
 
-    <div class="top-header">
-        <div class="brand-wrap">
-            <div class="brand-word">Мимзик</div>
-            <span class="mode-pill-badge" id="active-mode-pill" onclick="resetThemeMode()">Обычный ✕</span>
-        </div>
-        <button class="profile-chip" id="top-profile-btn" onclick="openScreen('profile', false)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Профиль
-        </button>
-    </div>
+<div class="top-header">
+<div class="brand-word">Мимзик</div>
+<button class="profile-chip" id="top-profile-btn" onclick="openScreen('profile',false)">Профиль</button>
+</div>
 
-    <div id="screen-home" class="tab-screen active">
-        <div class="crystal-panel">
-            <div class="hero-flex">
-                <div class="greet-h1" id="greet-heading">Привет!</div>
-                <div class="hero-mascot-free"><img src="IMG_20261231_113641.png" alt=""></div>
-            </div>
-            <div class="hero-copy" id="live-welcome-msg"></div>
-            <div class="energy-box">
-                <div class="energy-top">
-                    <span class="energy-name">Энергия и кристаллы</span>
-                    <div class="trial-col">
-                        <span class="intro-badge">Знакомство • 7 дней</span>
-                        <span class="trial-until-sm" id="trial-until-text">До 7 января</span>
-                    </div>
-                </div>
-                <div class="energy-sub"><span>Использовано за период</span><span>0 из 199 кристаллов</span></div>
-                <div class="crystal-track"><div class="crystal-fill"></div></div>
-                <div class="usage-3-grid">
-                    <div class="u-pill"><span>Картинки</span><b>0</b></div>
-                    <div class="u-pill"><span>Диалоги</span><b>0</b></div>
-                    <div class="u-pill"><span>Доступно</span><b style="color:#f472b6;">199</b></div>
-                </div>
-            </div>
-            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', 'sub')">Управлять подпиской →</button>
-        </div>
+<div id="screen-home" class="tab-screen active">
+<div class="crystal-panel">
+<div class="hero-flex"><div class="greet-h1" id="greet-heading">Привет!</div><div class="hero-mascot-free"><img src="IMG_20261231_113641.png" alt=""></div></div>
+<div class="hero-copy" id="live-welcome-msg"></div>
+<div class="energy-box">
+<div class="energy-top"><span class="energy-name">Энергия и кристаллы</span><div class="trial-col"><span class="intro-badge">Знакомство • 7 дней</span><span class="trial-until-sm" id="trial-until-text">До 7 января</span></div></div>
+<div class="energy-sub"><span>Использовано за период</span><span>0 из 199 кристаллов</span></div>
+<div class="crystal-track"><div class="crystal-fill"></div></div>
+<div class="usage-3-grid"><div class="u-pill"><span>Картинки</span><b>0</b></div><div class="u-pill"><span>Диалоги</span><b>0</b></div><div class="u-pill"><span>Доступно</span><b style="color:#db2777">199</b></div></div>
+<div class="energy-more-link" onclick="openEnergyDetails()">Подробнее об энергии и кристаллах →</div>
+</div>
+<button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs','sub')">Управлять подпиской →</button>
+</div>
 
-        <div class="section-heading">Мои супер возможности</div>
-        <div class="cards-grid">
-            <div class="ref-card tint-1" onclick="triggerTool('study', 'Учёба')">
-                <div><div class="card-top-row"><div class="tile-title">Учёба</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Решу задачу по фото и понятно объясню любую тему</div></div>
-                <div class="card-sticker-wrap"><img id="img-study" src="IMG_20261231_113641.png" alt=""></div>
-            </div>
-            <div class="ref-card tint-2" onclick="triggerTool('food', 'Повар и кухня')">
-                <div><div class="card-top-row"><div class="tile-title">Повар и кухня</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Придумаю вкусный рецепт из того, что есть дома</div></div>
-                <div class="card-sticker-wrap"><img id="img-food" src="IMG_20261231_113641.png" alt=""></div>
-            </div>
-            <div class="ref-card tint-3" onclick="triggerTool('apps', 'Сайты и приложения')">
-                <div><div class="card-top-row"><div class="tile-title">Сайты и приложения</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Соберу сайт, напишу код или помогу с программой</div></div>
-                <div class="card-sticker-wrap"><img id="img-code" src="IMG_20261231_113641.png" alt=""></div>
-            </div>
-            <div class="ref-card tint-4" id="card-expert-mode" onclick="toggleExpertMode()">
-                <div><div class="card-top-row"><div class="tile-title">Эксперт-режим</div><div class="glass-arrow">↗</div></div><div class="tile-desc" id="expert-card-desc">Свободный ИИ-чат с глубоким разбором и сменой стиля</div></div>
-                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
-            </div>
-        </div>
+<div class="section-heading">Мои супер возможности</div>
+<div class="home-cards-stack">
+<div class="big-feature-card tint-1" onclick="openFeatureDetail('study')"><div class="bf-left"><div><div class="bf-title-row"><div class="bf-title">Учёба</div><span class="neon-arrow">↗</span></div><div class="bf-desc">Решу задачу по фото, разберу сложную тему простыми словами и помогу с экзаменами</div></div><span class="bf-tag">Нажми, чтобы открыть возможности</span></div><div class="bf-mascot"><img id="img-study" src="IMG_20261231_113641.png" alt=""></div></div>
+<div class="big-feature-card tint-2" onclick="openFeatureDetail('food')"><div class="bf-left"><div><div class="bf-title-row"><div class="bf-title">Повар и кухня</div><span class="neon-arrow">↗</span></div><div class="bf-desc">Подберу вкусное блюдо, меню на неделю, праздничный стол и список покупок</div></div><span class="bf-tag">Нажми, чтобы открыть возможности</span></div><div class="bf-mascot"><img id="img-food" src="IMG_20261231_113641.png" alt=""></div></div>
+<div class="big-feature-card tint-3" onclick="openFeatureDetail('apps')"><div class="bf-left"><div><div class="bf-title-row"><div class="bf-title">Сайты и приложения</div><span class="neon-arrow">↗</span></div><div class="bf-desc">Соберу готовый сайт, напишу рабочий код, бота или помогу с программой</div></div><span class="bf-tag">Нажми, чтобы открыть возможности</span></div><div class="bf-mascot"><img id="img-code" src="IMG_20261231_113641.png" alt=""></div></div>
+</div>
 
-        <div class="goto-catalog-banner" onclick="openScreen('catalog', false)">
-            <div><div style="font-size:15px;font-weight:800;">Ещё больше супер возможностей</div><div style="font-size:12px;color:rgba(255,255,255,.82);">Перейди в Каталог — там переводчик, фото и десятки режимов</div></div>
-            <div class="glass-arrow">→</div>
-        </div>
-    </div>
+<div class="goto-catalog-banner" onclick="openScreen('catalog',false)">
+<div><div style="font-size:15px;font-weight:900;margin-bottom:2px">Ещё больше супер возможностей</div><div style="font-size:12px;color:#4c4675;font-weight:600">Перейди в Каталог — там более 550+ задач и функций</div></div>
+<span class="neon-arrow" style="font-size:22px">→</span>
+</div>
+</div>
 
-    <div id="screen-catalog" class="tab-screen">
-        <div class="section-heading">Главные режимы</div>
-        <div class="cards-grid" style="margin-bottom:22px;">
-            <div class="ref-card tint-biz" id="card-biz-mode" onclick="toggleBusinessMode()">
-                <div><div class="card-top-row"><div class="tile-title">Мимзик для бизнеса</div><div class="glass-arrow">↗</div></div><div class="tile-desc" id="biz-card-desc">Маркетплейсы, продажи и деловой стиль интерфейса</div></div>
-                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
-            </div>
-            <div class="ref-card tint-1" onclick="triggerTool('plan', 'План на день')">
-                <div><div class="card-top-row"><div class="tile-title">План на день</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Чёткое расписание, цели и список задач</div></div>
-                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
-            </div>
-        </div>
+<div id="screen-catalog" class="tab-screen">
+<div class="section-heading">Главные режимы</div>
+<div class="modes-2-grid">
+<div class="mode-card mode-biz" onclick="openSubPromoSheet('premium','Мимзик для бизнеса','Максимальные возможности для бизнеса, маркетплейсов и роста продаж. Доступно с подпиской PREMIUM.')"><div><span class="badge-prem">PREMIUM</span><div style="font-size:16px;font-weight:900">Мимзик для бизнеса</div><div style="font-size:11.5px;color:#4c4675;font-weight:600;margin-top:4px">Маркетплейсы, стратегия и рост продаж</div></div><div class="future-slot"></div></div>
+<div class="mode-card mode-exp" onclick="openSubPromoSheet('pro','Мимзик Эксперт','Глубокий профессиональный анализ, точные ответы и расширенная память диалога. Доступно с подпиской PRO.')"><div><span class="badge-pro">PRO</span><div style="font-size:16px;font-weight:900">Мимзик Эксперт</div><div style="font-size:11.5px;color:#4c4675;font-weight:600;margin-top:4px">Углублённый разбор сложных задач</div></div><div class="future-slot"></div></div>
+</div>
 
-        <div class="section-heading" style="margin-bottom:6px;">Все супер возможности</div>
-        <div class="search-pill-wrap">
-            <span>🔍</span>
-            <input type="text" class="search-field" id="catalog-search" placeholder="Быстрый поиск по возможностям..." oninput="searchCatalog()">
-        </div>
-        <div id="catalog-list-box"></div>
-    </div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="section-heading" style="margin-bottom:0">Все супер возможности</div><span style="font-size:12px;font-weight:800;color:#6d28d9" id="tools-counter">550+ задач</span></div>
+<input type="text" class="search-field" id="catalog-search" placeholder="Быстрый поиск по возможностям..." oninput="searchCatalog()">
+<div id="catalog-list-box"></div>
+</div>
 
-    <div id="screen-tariffs" class="tab-screen">
-        <div class="section-heading" style="text-align:center;margin-bottom:14px;">Выбери свою подписку</div>
-        <div class="plans-side-grid">
-            <div class="plan-col-card">
-                <div>
-                    <div class="plan-badge-sm">Популярный выбор</div>
-                    <div class="plan-mascot-slot"><div class="future-slot"></div></div>
-                    <div class="p-col-name">Подписка PRO</div>
-                    <div class="p-col-sub">Полный доступ</div>
-                    <div class="p-col-old">1 399 <span class="tg-star" data-sz="15"></span></div>
-                    <div class="p-col-price">599 <span class="tg-star" data-sz="26"></span></div>
-                    <div class="p-col-term">подписка на 30 дней</div>
-                    <ul class="p-col-list">
-                        <li>✓ <span>Работаю для тебя <b>24/7</b></span></li>
-                        <li>✓ <span><b>500+ задач</b> в неделю</span></li>
-                        <li>✓ <span><b>25 картинок</b> в неделю</span></li>
-                        <li>✓ <span><b>ИИ-студия</b> и репетитор</span></li>
-                        <li>✓ <span>Бизнес и маркетплейсы</span></li>
-                    </ul>
-                    <div class="inner-accordion" onclick="this.classList.toggle('open')">
-                        <div class="inner-acc-head"><span>Все функции подписки PRO</span><span>▾</span></div>
-                        <div class="inner-acc-body">• Все 14+ режимов каталога<br>• Решение задач по фото<br>• Улучшение качества фото<br>• Создание сайтов и кода<br>• Голосовой переводчик<br>• Умные напоминания 24/7</div>
-                    </div>
-                </div>
-                <button class="col-btn-pro shiny-btn" onclick="buyPlan('pro', 599)">PRO за 599 <span class="tg-star" data-sz="18"></span></button>
-            </div>
+<div id="screen-tariffs" class="tab-screen">
+<div class="section-heading" style="text-align:center;margin-bottom:14px">Выбери свою подписку на месяц</div>
+<div class="sub-switcher">
+<button class="sub-sw-btn active" id="sw-pro" onclick="switchSubTab('pro')"><span class="sw-t">Подписка PRO</span><span class="sw-s">базовые лимиты</span></button>
+<button class="sub-sw-btn vip-tab" id="sw-prem" onclick="switchSubTab('prem')"><span class="sw-t">Подписка PREMIUM</span><span class="sw-s">максимум ×3 + VIP</span></button>
+</div>
 
-            <div class="plan-col-card vip-col">
-                <div>
-                    <div class="plan-badge-sm">Максимум</div>
-                    <div class="plan-mascot-slot"><div class="future-slot"></div></div>
-                    <div class="p-col-name">Подписка PREMIUM</div>
-                    <div class="p-col-sub" style="color:#f9a8d4;">Максимальные возможности</div>
-                    <div class="p-col-old">3 999 <span class="tg-star" data-sz="15"></span></div>
-                    <div class="p-col-price">1 799 <span class="tg-star" data-sz="26"></span></div>
-                    <div class="p-col-term">подписка на 30 дней</div>
-                    <ul class="p-col-list">
-                        <li>✓ <span><b>Значок VIP</b> в профиле</span></li>
-                        <li>✓ <span><b>1 000+ задач</b> в неделю</span></li>
-                        <li>✓ <span><b>75 картинок</b> в неделю</span></li>
-                        <li>✓ <span><b>3 видео</b> в неделю + фото</span></li>
-                        <li>✓ <span>Эксклюзив в <b>Mini App</b></span></li>
-                    </ul>
-                    <div class="inner-accordion" onclick="this.classList.toggle('open')">
-                        <div class="inner-acc-head"><span>Все функции подписки PREMIUM</span><span>▾</span></div>
-                        <div class="inner-acc-body">• Всё из подписки PRO ×3<br>• Генерация видеороликов<br>• Оживление старых фото<br>• VIP-темы в Mini App<br>• Приоритет сервера 24/7<br>• Закрытые новинки первым</div>
-                    </div>
-                </div>
-                <button class="col-btn-vip shiny-btn" onclick="buyPlan('premium', 1799)">VIP за 1 799 <span class="tg-star" data-sz="18"></span></button>
-            </div>
-        </div>
+<div id="card-sub-pro" class="wide-plan-card">
+<div class="wide-slot-center"></div>
+<div style="text-align:center"><div style="font-size:22px;font-weight:900">Подписка PRO</div><div style="font-size:13px;font-weight:700;color:#6d28d9">Комфортная работа и учёба каждый день</div></div>
+<div class="limits-4-row"><div><span class="lim-b">24/7</span><span class="lim-s">работаю</span></div><div><span class="lim-b">500+</span><span class="lim-s">задач/нед</span></div><div><span class="lim-b">25</span><span class="lim-s">картинок</span></div><div><span class="lim-b">300+</span><span class="lim-s">функций</span></div></div>
+<div class="price-banner"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:12px;font-weight:700;opacity:.85">Подписка PRO • 30 дней</span><span class="disc-pill">-57%</span></div><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:900">20</span><span class="tg-star" data-sz="26"></span><span style="font-size:15px;opacity:.85">в день</span></div><div style="font-size:13.5px;margin-top:4px"><span style="text-decoration:line-through;opacity:.6">1 399 ⭐️</span> <b>599 <span class="tg-star" data-sz="15"></span> за весь срок</b></div></div>
+<div class="wide-acc" onclick="this.classList.toggle('open')"><div class="wide-acc-head"><span>Все функции подписки PRO</span><span>▾</span></div><div class="wide-acc-body">• Доступ к режиму <b>«Мимзик Эксперт»</b><br>• Решение задач по фото с пошаговым разбором<br>• Улучшение качества фото и смена фона<br>• Создание сайтов, программ и таблиц<br>• Голосовой переводчик и расшифровка аудио<br>• Бонус PRO в Mini App: расширенная память и быстрый старт</div></div>
+<button class="manage-sub-btn shiny-btn" onclick="buyPlan('pro',599)">Подключить PRO за 599 <span class="tg-star" data-sz="18"></span></button>
+</div>
 
-        <div class="vip-perks-panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <div style="font-size:16px;font-weight:900;">Бонусы PREMIUM в Mini App</div>
-                <span style="font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#9333ea,#ec4899);padding:3px 9px;border-radius:9px;">VIP-студия</span>
-            </div>
-            <div style="font-size:12px;color:rgba(255,255,255,.82);line-height:1.4;">Подписчики PREMIUM открывают эксклюзивные темы оформления приложения, значок VIP в профиле и генерацию видео:</div>
-            <div class="vip-theme-chips">
-                <div class="v-chip active" onclick="setVipTheme('default', this)">Хрустальный неон</div>
-                <div class="v-chip" onclick="setVipTheme('vip-neon', this)">Королевский неон</div>
-                <div class="v-chip" onclick="setVipTheme('vip-gold', this)">Золотой люкс</div>
-            </div>
-        </div>
-    </div>
+<div id="card-sub-prem" class="wide-plan-card vip-glow" style="display:none">
+<div class="wide-slot-center" style="border-color:#c084fc"></div>
+<div style="text-align:center"><span class="badge-prem" style="margin-bottom:6px">VIP-СТАТУС + МАКСИМУМ</span><div style="font-size:22px;font-weight:900">Подписка PREMIUM</div><div style="font-size:13px;font-weight:700;color:#db2777">Максимальные возможности с бизнесом и 10+ темами</div></div>
+<div class="limits-4-row"><div><span class="lim-b">VIP</span><span class="lim-s">статус</span></div><div><span class="lim-b">1 000+</span><span class="lim-s">задач/нед</span></div><div><span class="lim-b">75</span><span class="lim-s">картинок</span></div><div><span class="lim-b">550+</span><span class="lim-s">функций</span></div></div>
+<div class="price-banner"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:12px;font-weight:700;opacity:.9">Подписка PREMIUM • 30 дней</span><span class="disc-pill">-55%</span></div><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:900">60</span><span class="tg-star" data-sz="26"></span><span style="font-size:15px;opacity:.9">в день</span></div><div style="font-size:13.5px;margin-top:4px"><span style="text-decoration:line-through;opacity:.65">3 999 ⭐️</span> <b>1 799 <span class="tg-star" data-sz="15"></span> за весь срок</b></div></div>
+<div class="wide-acc" onclick="this.classList.toggle('open')"><div class="wide-acc-head"><span>Все функции подписки PREMIUM</span><span>▾</span></div><div class="wide-acc-body">• Всё из подписки PRO в тройном объёме<br>• Полный доступ к <b>«Мимзик для бизнеса»</b> (WB/Ozon, аналитика, воронки)<br>• Генерация видеороликов по тексту и по фото (3 видео/нед)<br>• Оживление портретов и студийная ретушь 4K<br>• Значок <b>VIP</b> в профиле и приоритет сервера 24/7<br>• <b>Бонусы PREMIUM в Mini App:</b> 10+ эксклюзивных тем оформления</div></div>
+<div class="wide-acc" onclick="this.classList.toggle('open')"><div class="wide-acc-head"><span>Бонусы PREMIUM в Mini App (10+ тем)</span><span>▾</span></div><div class="wide-acc-body" onclick="event.stopPropagation()">Доступно после активации подписки PREMIUM:<div class="themes-10-grid" id="vip-10-themes"></div></div></div>
+<button class="manage-sub-btn shiny-btn" onclick="buyPlan('premium',1799)">Подключить PREMIUM за 1 799 <span class="tg-star" data-sz="18"></span></button>
+</div>
+</div>
 
-    <div id="screen-profile" class="tab-screen">
-        <div class="crystal-panel">
-            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                <div class="hero-mascot-free" style="width:72px;height:72px;animation:none;"><img src="IMG_20261231_113641.png" alt=""></div>
-                <div>
-                    <div style="display:flex;align-items:center;gap:7px;">
-                        <span style="font-size:21px;font-weight:900;" id="prof-user-name"></span>
-                        <span id="prof-vip-badge" style="display:none;font-size:10.5px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#ec4899);padding:3px 8px;border-radius:8px;">VIP</span>
-                    </div>
-                    <div style="font-size:13px;color:#d8b4fe;font-weight:700;" id="prof-user-id"></div>
-                </div>
-            </div>
-            <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-lbl">Подписка</div><div class="stat-val">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#d8b4fe;font-weight:700;margin-top:2px;" id="trial-end-date">До 7 января</div></div>
-                <div class="stat-pill"><div class="stat-lbl">Баланс</div><div class="stat-val" style="color:#f472b6;">199 Кристаллов</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);font-weight:600;margin-top:2px;">Активен</div></div>
-            </div>
-            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', 'sub')">Управлять подпиской →</button>
-        </div>
-        <div class="crystal-panel">
-            <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Как Мимзику к тебе обращаться?</div>
-            <div style="font-size:12.5px;color:rgba(255,255,255,.75);">Выбери стиль общения — Мимзик запомнит его в чате</div>
-            <div class="style-chips">
-                <div class="s-chip active" onclick="setAddressStyle(this)">По имени</div>
-                <div class="s-chip" onclick="setAddressStyle(this)">На «ты»</div>
-                <div class="s-chip" onclick="setAddressStyle(this)">На «Вы»</div>
-                <div class="s-chip" onclick="setAddressStyle(this)">Босс</div>
-            </div>
-        </div>
-    </div>
+<div id="screen-profile" class="tab-screen">
+<div class="crystal-panel">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="hero-mascot-free" style="width:76px;height:76px;animation:none"><img src="IMG_20261231_113641.png" alt=""></div><div><div style="font-size:21px;font-weight:900" id="prof-user-name"></div><div style="font-size:13px;color:#6d28d9;font-weight:700" id="prof-user-id"></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+<div style="background:rgba(255,255,255,.85);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#645f8c;font-weight:600">Подписка</div><div style="font-size:15px;font-weight:800">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#6d28d9;font-weight:700" id="trial-end-date">До 7 января</div></div>
+<div style="background:rgba(255,255,255,.85);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#645f8c;font-weight:600">Баланс</div><div style="font-size:15px;font-weight:800;color:#db2777">199 Кристаллов</div><div style="font-size:11.5px;color:#645f8c;font-weight:600">Активен</div></div>
+</div>
+<button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs','sub')">Управлять подпиской →</button>
+</div>
+</div>
 
-    <div class="crystal-nav">
-        <button class="nav-tab active" id="tab-home" onclick="openScreen('home', false)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Главная
-        </button>
-        <button class="nav-tab" id="tab-catalog" onclick="openScreen('catalog', false)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            Каталог
-        </button>
-        <button class="nav-tab" id="tab-tariffs" onclick="openScreen('tariffs', 'sub')">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13"/></svg>
-            Подписка
-        </button>
-    </div>
+<div class="crystal-nav">
+<button class="nav-tab active" id="tab-home" onclick="openScreen('home',false)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</button>
+<button class="nav-tab" id="tab-catalog" onclick="openScreen('catalog',false)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Каталог</button>
+<button class="nav-tab" id="tab-tariffs" onclick="openScreen('tariffs','sub')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13"/></svg>Подписка</button>
+</div>
 
-    <script>
-        document.getElementById('catalog-list-box').innerHTML = [
-            { t: 'Учёба, развитие и языки', s: 'Задачи по фото, переводчик и репетитор', l: [['study', 'Решить задачу по фото с объяснением'], ['translator', 'Перевести текст или фото на любой язык'], ['essay', 'Написать сочинение, эссе или конспект']] },
-            { t: 'Творчество, фото и соцсети', s: 'Картинки, посты, сценарии и подарки', l: [['image', 'Сгенерировать картинку по описанию'], ['social', 'Придумать пост, сторис или сценарий'], ['ideas', 'Подобрать оригинальный подарок близким']] },
-            { t: 'Тексты, письма и работа', s: 'Деловые письма, редактура и код', l: [['mail', 'Составить красивое письмо или поздравление'], ['editor', 'Исправить ошибки и улучшить стиль текста'], ['business', 'Описания товаров для WB / Ozon и идеи']] },
-            { t: 'Дом, кухня и поддержка', s: 'Рецепты, напоминания и советы', l: [['food', 'Подобрать рецепт из того, что есть дома'], ['reminder', 'Поставить умное напоминание в чат'], ['support', 'Выслушать, поддержать и дать совет']] }
-        ].map(function(g) {
-            return '<div class="cat-group"><div class="cat-group-head"><div class="cat-mini-slot"></div><div><div class="cat-group-title">' + g.t + '</div><div class="cat-group-sub">' + g.s + '</div></div></div><div class="skill-list">' + g.l.map(function(x) { return '<div class="skill-row" onclick="triggerTool(\'' + x[0] + '\',\'' + x[1] + '\')"><span>' + x[1] + '</span><span class="chev">›</span></div>'; }).join('') + '</div></div>';
-        }).join('');
+<div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()"><div class="bottom-sheet" onclick="event.stopPropagation()" id="sheet-content"></div></div>
 
-        fetch('https://github.com').then(function(r) { return r.json(); }).then(function(files) {
-            if (!Array.isArray(files)) return;
-            var st = files.filter(function(f) { return f.name && f.name.indexOf('file_00000000') === 0 && f.name.slice(-4) === '.png'; }).map(function(f) { return f.name; });
-            if (st[0]) document.getElementById('img-study').src = st[0];
-            if (st[1]) document.getElementById('img-food').src = st[1];
-            if (st[2]) document.getElementById('img-code').src = st[2];
-        }).catch(function() {});
+<div class="task-neon-screen" id="task-neon-screen">
+<svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.18" viewBox="0 0 400 800" fill="none"><circle cx="320" cy="120" r="70" stroke="#e879f9" stroke-width="2"/><polygon points="50,620 110,720 10,720" stroke="#38bdf8" stroke-width="2"/><rect x="260" y="540" width="90" height="90" rx="22" stroke="#facc15" stroke-width="2" transform="rotate(18 260 540)"/></svg>
+<div style="position:relative;z-index:2">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><span style="font-size:12px;font-weight:800;letter-spacing:.8px;color:#e9d5ff;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:12px" id="tn-cat">КАТЕГОРИЯ</span><button onclick="closeTaskScreen()" style="border:none;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:900;cursor:pointer">✕</button></div>
+<div style="width:110px;height:110px;margin:10px auto 20px;filter:drop-shadow(0 16px 28px rgba(236,72,153,.45))"><img src="IMG_20261231_113641.png" style="width:100%;height:100%;object-fit:contain" alt=""></div>
+<div style="font-size:25px;font-weight:900;text-align:center;line-height:1.22;margin-bottom:12px" id="tn-title"></div>
+<div style="font-size:14px;color:rgba(255,255,255,.85);text-align:center;line-height:1.5;max-width:320px;margin:0 auto 24px" id="tn-desc"></div>
+<div style="background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:22px;padding:16px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.9)"><b>Как это работает:</b><br>Нажми кнопку «Попробовать» ниже — Мимзик сразу откроет диалог в чате, настроенный именно под эту задачу. Просто отправь свой текст или фото!</div>
+</div>
+<div style="position:relative;z-index:2"><button class="try-black-btn" id="tn-action-btn">Попробовать</button></div>
+</div>
 
-        document.querySelectorAll('.tg-star').forEach(function(el) {
-            var s = el.getAttribute('data-sz');
-            el.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" style="vertical-align:middle;"><path fill="#facc15" d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.46l-6.18 3.25L7 13.83 2 8.96l6.91-1L12 1.7z"/></svg>';
-        });
+<script>
+var STICKERS={main:'IMG_20261231_113641.png',study:'IMG_20261231_113641.png',food:'IMG_20261231_113641.png',code:'IMG_20261231_113641.png'};
+(function(){
+fetch('https://'+'github.com').then(function(r){return r.json()}).then(function(files){
+if(!Array.isArray(files))return;
+var st=files.filter(function(f){return f.name&&f.name.indexOf('file_00000000')===0&&f.name.slice(-4)==='.png'}).map(function(f){return f.name});
+if(st[0]){STICKERS.study=st[0];document.getElementById('img-study').src=st[0]}
+if(st[1]){STICKERS.food=st[1];document.getElementById('img-food').src=st[1]}
+if(st[2]){STICKERS.code=st[2];document.getElementById('img-code').src=st[2]}
+}).catch(function(){});
+})();
 
-        setTimeout(function() { document.getElementById('splash-screen').classList.add('hidden'); }, 1050);
+function renderStars(){
+document.querySelectorAll('.tg-star').forEach(function(el){
+var s=el.getAttribute('data-sz');
+el.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#facc15" d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.46l-6.18 3.25L7 13.83 2 8.96l6.91-1L12 1.7z"/></svg>';
+});
+}
+renderStars();
 
-        function showSubscriptionSplash() {
-            var sp = document.getElementById('splash-screen');
-            document.getElementById('splash-mascot-wrap').style.display = 'none';
-            document.getElementById('splash-title').innerText = 'Подписка';
-            document.getElementById('splash-sub').innerText = 'Выбери свой уровень возможностей';
-            sp.classList.remove('hidden');
-            setTimeout(function() { sp.classList.add('hidden'); }, 650);
-        }
+document.getElementById('vip-10-themes').innerHTML=['Королевский неон','Золотой люкс','Северное сияние','Розовый кварц','Изумрудный шёлк','Космический индиго','Персиковый закат','Алмазный лёд','Лавандовый рассвет','Рубиновый бархат','Солнечный неон'].map(function(t){
+return '<div class="t10-chip" onclick="openSubPromoSheet(\'premium\',\'Тема «'+t+'»\',\'Эксклюзивные темы оформления открываются с подпиской PREMIUM.\')"><span>'+t+'</span><span>🔒</span></div>';
+}).join('');
 
-        var msg1 = 'Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.';
-        var msg2 = 'Готов поболтать, решить задачу, приготовить ужин или придумать крутой проект. Нажми на любую карточку или напиши мне в чат!';
-        var welcomeEl = document.getElementById('live-welcome-msg');
-        function typeMessage(text, idx) {
-            if (idx <= text.length) {
-                welcomeEl.innerText = text.slice(0, idx);
-                setTimeout(function() { typeMessage(text, idx + 1); }, 18);
-            }
-        }
-        setTimeout(function() {
-            typeMessage(msg1, 1);
-            setTimeout(function() {
-                welcomeEl.style.opacity = '0';
-                setTimeout(function() { welcomeEl.style.opacity = '1'; typeMessage(msg2, 1); }, 400);
-            }, 6000);
-        }, 850);
+(function(){
+var D=[
+{c:'Учёба, школа и вуз',s:'Задачи по фото, билеты, эссе и объяснения',v:['Решить задачу по фото:','Понятно объяснить тему:','Написать конспект:','Подготовить шпаргалку:','Проверить ошибки:'],t:['Алгебра','Геометрия','Физика','Химия','Русский язык','Английский','История','Биология','Обществознание','Информатика','Литература','Экономика']},
+{c:'Кухня, рецепты и питание',s:'Блюда, меню на неделю, выпечка и ПП',v:['Подобрать рецепт:','Составить меню:','Рассчитать калории:','Чем заменить продукт:','Рецепт выпечки:'],t:['Быстрый ужин','Праздничный салат','Пицца и паста','Сырники и блины','Крем-суп','Курица и рыба','Полезный завтрак','Десерт без сахара','Смузи','Список покупок','Блюда в духовке','ПП-рацион']},
+{c:'Бизнес и маркетплейсы',s:'Карточки WB/Ozon, воронки и реклама',v:['SEO-описание для WB:','Оффер для Ozon:','Бизнес-план:','Скрипт продаж:','Анализ конкурентов:'],t:['Одежда','Косметика','Товары для дома','Электроника','Детские товары','Автотовары','Спорт','Бьюти-услуги','Онлайн-курсы','Кофейня','Реклама в Telegram','Автоворонка']},
+{c:'Программирование и сайты',s:'Лендинги, боты, скрипты и дизайн',v:['Собрать код сайта:','Написать бота:','Исправить баг в коде:','Калькулятор для сайта:','Адаптивная вёрстка:'],t:['Лендинг','Интернет-магазин','Telegram Mini App','Парсер Python','SQL-запрос','Анимация CSS','Форма оплаты','Мини-игра JS','Формулы Excel','API-связка','Чат-бот с ИИ','Портфолио']},
+{c:'Переводчик и языки',s:'Переводы, диалоги и практика речи',v:['Перевести текст:','Деловое письмо:','Фразы носителей:','Подготовка к интервью:','Перевод вывески:'],t:['Английский','Китайский','Турецкий','Испанский','Немецкий','Французский','Корейский','Японский','Итальянский','Арабский','Путешествия','Переговоры']},
+{c:'Творчество, фото и соцсети',s:'Картинки, сценарии Reels и посты',v:['Промпт для фото:','Сценарий Reels:','Вовлекающий пост:','Название бренда:','Идея подарка:'],t:['3D-аватарка','Обложка видео','Ролик на 30 сек','Пост в канал','Поздравление','Подарок маме','Сюрприз близким','Дизайн комнаты','Логотип','Сторителлинг','Стихотворение','Фотосессия']},
+{c:'Дом, здоровье и психология',s:'Поддержка, планирование и советы',v:['Составить план:','Бережный совет:','Комплекс упражнений:','Разобрать ситуацию:','Распорядок дня:'],t:['Антистресс','Продуктивность','Зарядка для спины','Режим сна','Семейный бюджет','Быстрая уборка','Сборы в отпуск','Важный разговор','Мотивация','Уход за цветами','Выбор фильма','Напоминания']},
+{c:'Документы и карьера',s:'Договоры, резюме и заявления',v:['Грамотный шаблон:','Проверить пункты:','Улучшить текст:','Ответы на вопросы:','Составить обращение:'],t:['Резюме','Сопроводительное письмо','Договор услуг','Заявление на возврат','Карьерный план','Самопрезентация','Коммерческое предложение','Анкета клиента','Оферта сайта','Отчёт о работе']}
+];
+var h='',n=0;
+D.forEach(function(d){
+var r='';
+d.v.forEach(function(v){
+d.t.forEach(function(t){
+n++;var title=v+' '+t;
+var tier=n<=95?'free':(n<=340?'pro':'premium');
+var b=tier==='free'?'<span class="badge-free">БЕСПЛАТНО</span>':(tier==='pro'?'<span class="badge-pro">PRO</span>':'<span class="badge-prem">PREMIUM</span>');
+var safe=title.replace(/'/g,'');
+r+='<div class="skill-row" onclick="openTaskScreen(\'cat_'+n+'\',\''+safe+'\',\''+d.c+'\',\''+tier+'\')"><span>'+title+'</span><div class="skill-right">'+b+'<span style="color:#9333ea;font-size:18px;font-weight:900">›</span></div></div>';
+});
+});
+h+='<div class="cat-group"><div class="cat-group-head"><div class="cat-mini-slot"></div><div><div class="cat-group-title">'+d.c+'</div><div class="cat-group-sub">'+d.s+'</div></div></div><div class="skill-list">'+r+'</div></div>';
+});
+document.getElementById('catalog-list-box').innerHTML=h;
+document.getElementById('tools-counter').innerText=n+' задач';
+})();
 
-        var tg = window.Telegram && window.Telegram.WebApp;
-        if (tg) {
-            tg.ready(); tg.expand();
-            var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-            if (u) {
-                var full = [u.first_name, u.last_name].filter(Boolean).join(' ');
-                if (u.first_name) document.getElementById('greet-heading').innerText = 'Привет, ' + u.first_name + '!';
-                if (full) document.getElementById('prof-user-name').innerText = full;
-                if (u.username) document.getElementById('prof-user-id').innerText = '@' + u.username;
-            }
-        }
+setTimeout(function(){document.getElementById('splash-screen').classList.add('hidden')},1050);
+function showSubscriptionSplash(){
+var sp=document.getElementById('splash-screen');
+document.getElementById('splash-mascot-wrap').style.display='none';
+document.getElementById('splash-title').innerText='Подписка';
+document.getElementById('splash-sub').innerText='Выбери свой уровень доступа';
+sp.classList.remove('hidden');setTimeout(function(){sp.classList.add('hidden')},650);
+}
 
-        var endD = new Date(); endD.setDate(endD.getDate() + 7);
-        var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-        var dateStr = 'До ' + endD.getDate() + ' ' + months[endD.getMonth()];
-        document.getElementById('trial-until-text').innerText = dateStr;
-        document.getElementById('trial-end-date').innerText = dateStr;
+var msg1='Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.';
+var msg2='Готов поболтать, решить задачу, приготовить вкусное блюдо или собрать сайт. Выбирай любой режим или пиши мне в чат!';
+var wEl=document.getElementById('live-welcome-msg');
+function typeMsg(t,i){if(i<=t.length){wEl.innerText=t.slice(0,i);setTimeout(function(){typeMsg(t,i+1)},18)}}
+setTimeout(function(){typeMsg(msg1,1);setTimeout(function(){wEl.style.opacity='0';setTimeout(function(){wEl.style.opacity='1';typeMsg(msg2,1)},400)},6000)},850);
 
-        function openScreen(name, splashType) {
-            if (splashType === 'sub') showSubscriptionSplash();
-            document.querySelectorAll('.tab-screen').forEach(function(s) { s.classList.remove('active'); });
-            document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
-            document.getElementById('screen-' + name).classList.add('active');
-            var pb = document.getElementById('top-profile-btn');
-            if (name === 'profile') { pb.classList.add('active'); } else { pb.classList.remove('active'); var n = document.getElementById('tab-' + name); if (n) n.classList.add('active'); }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-        }
+window.initMimzikApp=function(){
+var tg=window.Telegram&&window.Telegram.WebApp;if(!tg)return;tg.ready();tg.expand();
+var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+if(u){
+var full=[u.first_name,u.last_name].filter(Boolean).join(' ');
+if(u.first_name)document.getElementById('greet-heading').innerText='Привет, '+u.first_name+'!';
+if(full)document.getElementById('prof-user-name').innerText=full;
+if(u.username)document.getElementById('prof-user-id').innerText='@'+u.username;
+}
+};
+window.initMimzikApp();
 
-        function toggleExpertMode() {
-            var isExp = document.body.classList.contains('mode-expert');
-            document.body.className = isExp ? '' : 'mode-expert';
-            document.getElementById('card-expert-mode').classList.toggle('expert-active', !isExp);
-            document.getElementById('card-biz-mode').classList.remove('biz-active');
-            document.getElementById('active-mode-pill').innerText = !isExp ? 'Эксперт-режим ✕' : '';
-            document.getElementById('expert-card-desc').innerText = !isExp ? 'Активен! Глубокий анализ и точные ответы' : 'Свободный ИИ-чат с глубоким разбором и сменой стиля';
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        }
+var endD=new Date();endD.setDate(endD.getDate()+7);
+var months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var dateStr='До '+endD.getDate()+' '+months[endD.getMonth()];
+document.getElementById('trial-until-text').innerText=dateStr;
+document.getElementById('trial-end-date').innerText=dateStr;
 
-        function toggleBusinessMode() {
-            var isBiz = document.body.classList.contains('mode-business');
-            document.body.className = isBiz ? '' : 'mode-business';
-            document.getElementById('card-biz-mode').classList.toggle('biz-active', !isBiz);
-            document.getElementById('card-expert-mode').classList.remove('expert-active');
-            document.getElementById('active-mode-pill').innerText = !isBiz ? 'Бизнес-режим ✕' : '';
-            document.getElementById('biz-card-desc').innerText = !isBiz ? 'Активен! Маркетплейсы, стратегия и продажи' : 'Маркетплейсы, продажи и деловой стиль интерфейса';
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        }
+function openScreen(name,sp){
+if(sp==='sub')showSubscriptionSplash();
+document.body.className='';
+document.querySelectorAll('.tab-screen').forEach(function(s){s.classList.remove('active')});
+document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active')});
+document.getElementById('screen-'+name).classList.add('active');
+var pb=document.getElementById('top-profile-btn');
+if(name==='profile'){pb.classList.add('active')}else{pb.classList.remove('active');var n=document.getElementById('tab-'+name);if(n)n.classList.add('active')}
+window.scrollTo({top:0,behavior:'smooth'});
+}
 
-        function resetThemeMode() {
-            document.body.className = '';
-            document.getElementById('card-expert-mode').classList.remove('expert-active');
-            document.getElementById('card-biz-mode').classList.remove('biz-active');
-        }
+function switchSubTab(tab){
+document.getElementById('sw-pro').classList.toggle('active',tab==='pro');
+document.getElementById('sw-prem').classList.toggle('active',tab==='prem');
+document.getElementById('card-sub-pro').style.display=tab==='pro'?'block':'none';
+document.getElementById('card-sub-prem').style.display=tab==='prem'?'block':'none';
+renderStars();
+}
 
-        function setVipTheme(theme, el) {
-            document.querySelectorAll('.v-chip').forEach(function(c) { c.classList.remove('active'); });
-            el.classList.add('active');
-            document.body.className = theme === 'default' ? '' : 'mode-' + theme;
-            document.getElementById('prof-vip-badge').style.display = theme === 'default' ? 'none' : 'inline-block';
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-        }
+function openSheet(html){document.getElementById('sheet-content').innerHTML=html;document.getElementById('sheet-backdrop').classList.add('open');renderStars()}
+function closeSheet(){document.getElementById('sheet-backdrop').classList.remove('open');document.body.className=''}
 
-        function setAddressStyle(el) {
-            document.querySelectorAll('.s-chip').forEach(function(c) { c.classList.remove('active'); });
-            el.classList.add('active');
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-        }
+function openEnergyDetails(){
+openSheet('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:20px;font-weight:900">Энергия и кристаллы</div><button onclick="closeSheet()" style="border:none;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-weight:900">✕</button></div><div style="font-size:13px;color:#4c4675;line-height:1.45;margin-bottom:14px">На период <b>«Знакомство • 7 дней»</b> тебе начислено <b>199 кристаллов</b>.</div><div class="sheet-tier-box"><b>Стоимость действий:</b><br>• Вопрос в чате — <b>1 кристалл</b><br>• Перевод или проверка текста — <b>2 кристалла</b><br>• Решение задачи по фото — <b>4 кристалла</b><br>• Написание кода или меню — <b>5 кристаллов</b><br>• Генерация 1 картинки — <b>15 кристаллов</b></div><div class="sheet-tier-box" style="background:linear-gradient(135deg,#eef2ff,#fce7f3)"><b>Пример на 199 кристаллов:</b><br>Хватит на <b>5 картинок</b> (75), <b>15 задач по фото</b> (60) и ещё <b>64 вопроса</b> в чате!</div><button class="manage-sub-btn shiny-btn" onclick="closeSheet();openScreen(\'tariffs\',\'sub\')">Увеличить лимиты с подпиской →</button>');
+}
 
-        function searchCatalog() {
-            var q = document.getElementById('catalog-search').value.toLowerCase();
-            document.querySelectorAll('.skill-row').forEach(function(r) { r.style.display = r.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; });
-        }
-
-        function triggerTool(id, name) {
-            var mode = document.body.classList.contains('mode-expert') ? 'expert' : (document.body.classList.contains('mode-business') ? 'business' : 'standard');
-            if (tg) { if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); tg.sendData(JSON.stringify({ action: 'select_tool', tool: id, name: name, mode: mode })); tg.close(); }
-        }
-
-        function buyPlan(plan, stars) {
-            if (tg) { if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); tg.sendData(JSON.stringify({ action: 'buy_plan', plan: plan, stars: stars })); tg.close(); }
-        }
-    </script>
-</body>
-</html>
+function openFeatureDetail(key){
+document.body.className='theme-'+key;
+var D={
+study:{t:'Учёба с Мимзиком',i:STICKERS.study,id:'study',f:'• Объяснение тем простыми словами\n• Помощь с домашкой и правилами\n• До 3 решений по фото бесплатно',p:'• Безлимит задач по фото с разбором\n• Подготовка к ОГЭ, ЕГЭ и экзаменам\n• Написание конспектов и сочинений',v:'• Персональный ИИ-репетитор 24/7\n• Разбор сложных вузовских задач\n• Максимальный приоритет ответов'},
+food:{t:'Повар и кухня',i:STICKERS.food,id:'food',f:'• Идеи завтраков, обедов и ужинов\n• Простые пошаговые рецепты\n• Подсказки по замене продуктов',p:'• Меню на всю неделю под твой вкус\n• Готовый список покупок в магазин\n• Подсчёт калорий, БЖУ и ПП-рацион',v:'• Шеф-меню для праздничного стола\n• Персональная книга рецептов\n• Генерация фото готового блюда'},
+apps:{t:'Сайты и приложения',i:STICKERS.code,id:'apps',f:'• Базовый HTML/CSS и скрипты\n• Понятное объяснение ошибок в коде\n• Идеи структуры сайта',p:'• Готовые лендинги, формы и боты\n• Скрипты на Python и таблицы Excel\n• Интеграция платежей и API',v:'• Telegram Mini Apps под ключ\n• Архитектура сложных проектов\n• Режим «Мимзик для бизнеса»'}
+}[key];
+openSheet('<div style="display:flex; justify-content:space-between;align-items:center;margin-bottom:6px">РЕЖИМ МИМЗИКА✕'+D.t+'БЕСПЛАТНО (ЗНАКОМСТВО)'+D.f+'С ПОДПИСКОЙ PRO'+D.p+'С ПОДПИСКОЙ PREMIUM'+D.v+'Попробовать');
+}
+function openSubPromoSheet(tier,title,desc){
+var isP=tier==='premium';
+openSheet(''+tier.toUpperCase()+'✕'+title+''+desc+''+(isP?'Оформить подписку PREMIUM →':'Оформить подписку PRO →')+'');
+}
+function openTaskScreen(id,title,cat,tier){
+document.getElementById('tn-cat').innerText=cat.toUpperCase();
+document.getElementById('tn-title').innerText=title;
+document.getElementById('tn-desc').innerText='Персональный неоновый режим «'+title+'». Мимзик уже подготовил нужные нейросетевые настройки для точного и быстрого ответа.';
+var btn=document.getElementById('tn-action-btn');
+if(tier==='free'){
+btn.innerText='Попробовать';
+btn.onclick=function(){triggerTool(id,title)};
+}else{
+btn.innerText='Попробовать ('+tier.toUpperCase()+')';
+btn.onclick=function(){closeTaskScreen();openSubPromoSheet(tier,title,'Эта задача входит в расширенный каталог. Оформите подписку '+tier.toUpperCase()+', чтобы запускать её в один клик.')};
+}
+document.getElementById('task-neon-screen').classList.add('open');
+}
+function closeTaskScreen(){document.getElementById('task-neon-screen').classList.remove('open')}
+function searchCatalog(){
+var q=document.getElementById('catalog-search').value.toLowerCase();
+document.querySelectorAll('.skill-row').forEach(function(r){r.style.display=r.innerText.toLowerCase().includes(q)?'flex':'none'});
+}
+function triggerTool(id,name){
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){if(tg.HapticFeedback)tg.HapticFeedback.impactOccurred('medium');tg.sendData(JSON.stringify({action:'select_tool',tool:id,name:name}));tg.close()}
+}
+function buyPlan(plan,stars){
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){if(tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');tg.sendData(JSON.stringify({action:'buy_plan',plan:plan,stars:stars}));tg.close()}
+    }
