@@ -7,222 +7,271 @@
     <link rel="stylesheet" href="https://googleapis.com">
     <script src="https://telegram.org"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { padding: 16px 16px 112px; min-height: 100vh; overflow-x: hidden; color: #1e1b4b; transition: background 0.45s ease; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rubik', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { padding: 16px 14px 115px; min-height: 100vh; overflow-x: hidden; color: #fff; background-color: #272049; background-image: radial-gradient(circle at 14% 12%, rgba(168,85,247,.58) 0%, transparent 48%), radial-gradient(circle at 86% 22%, rgba(236,72,153,.48) 0%, transparent 48%), radial-gradient(circle at 22% 75%, rgba(99,102,241,.55) 0%, transparent 52%), radial-gradient(circle at 85% 88%, rgba(217,70,239,.45) 0%, transparent 48%); background-attachment: fixed; transition: background .5s ease; }
+        body.mode-expert { background-color: #102a30; background-image: radial-gradient(circle at 15% 12%, rgba(16,185,129,.52) 0%, transparent 48%), radial-gradient(circle at 85% 24%, rgba(6,182,212,.48) 0%, transparent 48%), radial-gradient(circle at 25% 80%, rgba(99,102,241,.5) 0%, transparent 52%); }
+        body.mode-business { background-color: #1c1929; background-image: radial-gradient(circle at 16% 12%, rgba(245,158,11,.38) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(139,92,246,.42) 0%, transparent 48%), radial-gradient(circle at 50% 85%, rgba(234,179,8,.3) 0%, transparent 52%); }
+        body.mode-vip-neon { background-color: #2b1442; background-image: radial-gradient(circle at 15% 12%, rgba(236,72,153,.65) 0%, transparent 50%), radial-gradient(circle at 85% 25%, rgba(139,92,246,.62) 0%, transparent 50%), radial-gradient(circle at 30% 85%, rgba(56,189,248,.52) 0%, transparent 50%); }
+        body.mode-vip-gold { background-color: #2c1f3b; background-image: radial-gradient(circle at 18% 12%, rgba(250,204,21,.45) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(217,70,239,.48) 0%, transparent 50%), radial-gradient(circle at 25% 85%, rgba(168,85,247,.48) 0%, transparent 50%); }
 
-        body.theme-home { background-color: #ebe6fb; background-image: radial-gradient(circle at 12% 10%, rgba(167,139,250,0.68) 0%, transparent 50%), radial-gradient(circle at 88% 20%, rgba(244,114,182,0.55) 0%, transparent 50%), radial-gradient(circle at 22% 72%, rgba(96,165,250,0.65) 0%, transparent 52%), radial-gradient(circle at 85% 88%, rgba(192,132,252,0.62) 0%, transparent 48%); background-attachment: fixed; }
-        body.theme-catalog { background-color: #dfd8fa; background-image: radial-gradient(circle at 15% 10%, rgba(129,140,248,0.7) 0%, transparent 50%), radial-gradient(circle at 88% 24%, rgba(192,132,252,0.68) 0%, transparent 50%), radial-gradient(circle at 20% 78%, rgba(56,189,248,0.58) 0%, transparent 52%), radial-gradient(circle at 85% 88%, rgba(232,121,249,0.52) 0%, transparent 48%); background-attachment: fixed; }
-        body.theme-tariffs { background-color: #e6defb; background-image: radial-gradient(circle at 14% 12%, rgba(167,139,250,0.7) 0%, transparent 50%), radial-gradient(circle at 86% 20%, rgba(244,114,182,0.6) 0%, transparent 50%), radial-gradient(circle at 50% 60%, rgba(129,140,248,0.65) 0%, transparent 55%); background-attachment: fixed; }
-        body.theme-profile { background-color: #e5dffa; background-image: radial-gradient(circle at 16% 12%, rgba(167,139,250,0.68) 0%, transparent 48%), radial-gradient(circle at 85% 28%, rgba(96,165,250,0.65) 0%, transparent 50%); background-attachment: fixed; }
+        .biz-bg-decor { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .16; }
+        body.mode-business .biz-bg-decor { display: block; }
 
-        .splash-overlay { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(145deg, #e0e7ff 0%, #f3e8ff 50%, #fce7f3 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.32s ease, visibility 0.32s ease; padding: 24px; text-align: center; }
+        .splash-overlay { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(145deg, #272049 0%, #3d2566 50%, #4d225e 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .35s ease, visibility .35s ease; padding: 24px; text-align: center; }
         .splash-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .splash-mascot-free { width: 122px; height: 122px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; filter: drop-shadow(0 16px 26px rgba(109,40,217,0.3)); animation: floatFree 1.6s ease-in-out infinite; }
-        .splash-title { font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #4338ca, #9333ea, #db2777); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
-        .splash-sub { font-size: 14px; font-weight: 700; color: #5b5582; margin-bottom: 20px; }
-        .splash-bar { width: 150px; height: 6px; background: rgba(124,58,237,0.16); border-radius: 6px; overflow: hidden; }
-        .splash-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #4f46e5, #a855f7, #ec4899); animation: barMove 0.7s ease-out forwards; }
-        @keyframes floatFree { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+        .splash-mascot-box { width: 122px; height: 122px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 16px 28px rgba(168,85,247,.45)); animation: floatFree 1.8s ease-in-out infinite; }
+        .splash-mascot-box img { width: 100%; height: 100%; object-fit: contain; }
+        .splash-title { font-size: 34px; font-weight: 900; background: linear-gradient(135deg, #fff, #e9d5ff, #f9a8d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+        .splash-sub { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.8); margin-bottom: 20px; }
+        .splash-bar { width: 150px; height: 5px; background: rgba(255,255,255,.16); border-radius: 6px; overflow: hidden; }
+        .splash-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #818cf8, #e879f9, #f472b6); animation: barMove .75s ease-out forwards; }
+        @keyframes floatFree { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
         @keyframes barMove { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 
         @keyframes shimmerSweep { 0% { transform: translateX(-150%) skewX(-22deg); } 55%, 100% { transform: translateX(260%) skewX(-22deg); } }
-        .shiny-btn { position: relative; overflow: hidden; transition: transform 0.15s; }
-        .shiny-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent); animation: shimmerSweep 2.4s infinite; pointer-events: none; }
-        .shiny-btn:active { transform: scale(0.96); }
+        .shiny-btn { position: relative; overflow: hidden; transition: transform .15s; }
+        .shiny-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shimmerSweep 2.6s infinite; pointer-events: none; }
+        .shiny-btn:active { transform: scale(.96); }
 
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-        .brand-word { font-size: 24px; font-weight: 900; color: #1e1b4b; padding-left: 4px; }
-        .profile-chip { display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(238,242,255,0.78)); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid #ffffff; box-shadow: 0 8px 20px rgba(79,70,229,0.12); padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; color: #1e1b4b; cursor: pointer; }
-        .profile-chip.active { background: linear-gradient(135deg, #6366f1, #9333ea); color: #ffffff; border-color: #ffffff; }
-        .profile-chip svg { width: 15px; height: 15px; stroke: currentColor; }
+        .top-header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 8px; }
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-word { font-size: 24px; font-weight: 900; color: #fff; padding-left: 4px; }
+        .mode-pill-badge { display: none; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); color: #fff; cursor: pointer; }
+        body.mode-expert .mode-pill-badge, body.mode-business .mode-pill-badge { display: inline-flex; align-items: center; gap: 4px; }
 
-        .crystal-panel { background: linear-gradient(155deg, rgba(255,255,255,0.8), rgba(245,243,255,0.68)); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1.5px solid #ffffff; box-shadow: 0 14px 34px rgba(79,70,229,0.12), inset 0 1px 0 #ffffff; border-radius: 30px; padding: 20px; margin-bottom: 22px; }
-        .hero-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .greet-h1 { font-size: 26px; font-weight: 900; line-height: 1.15; color: #1e1b4b; }
-        .hero-mascot-free { width: 88px; height: 88px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 10px 18px rgba(109,40,217,0.28)); animation: floatFree 3.6s ease-in-out infinite; }
-        .hero-copy { font-size: 13.5px; color: #4c4675; font-weight: 500; line-height: 1.46; margin-bottom: 16px; }
+        .profile-chip { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,.14); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.3); padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
+        .profile-chip.active { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: rgba(255,255,255,.6); }
 
-        .energy-box { background: linear-gradient(135deg, rgba(224,231,255,0.85), rgba(252,231,243,0.75)); border: 1.5px solid #ffffff; border-radius: 22px; padding: 15px; margin-bottom: 16px; }
-        .energy-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .energy-name { font-size: 14px; font-weight: 800; color: #1e1b4b; }
-        .intro-badge { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #ffffff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
-        .energy-sub { display: flex; justify-content: space-between; font-size: 12.5px; color: #5b5582; font-weight: 600; margin-bottom: 8px; }
-        .crystal-track { width: 100%; height: 8px; background: rgba(124,58,237,0.14); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
-        .crystal-fill { width: 12%; min-width: 18px; height: 100%; background: linear-gradient(90deg, #4f46e5, #a855f7, #ec4899); border-radius: 8px; }
+        .crystal-panel { position: relative; z-index: 2; background: rgba(255,255,255,.11); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.25); box-shadow: 0 16px 36px rgba(15,10,40,.24), inset 0 1px 0 rgba(255,255,255,.28); border-radius: 30px; padding: 20px; margin-bottom: 22px; }
+        .hero-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .greet-h1 { font-size: 26px; font-weight: 900; line-height: 1.15; color: #fff; }
+        .hero-mascot-free { width: 92px; height: 92px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 12px 22px rgba(168,85,247,.45)); animation: floatFree 3.6s ease-in-out infinite; }
+        .hero-mascot-free img { width: 100%; height: 100%; object-fit: contain; }
+        .hero-copy { min-height: 62px; font-size: 13.8px; color: rgba(255,255,255,.9); font-weight: 500; line-height: 1.46; margin-bottom: 16px; transition: opacity .4s ease; }
 
-        .usage-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .u-pill { background: rgba(255,255,255,0.88); border: 1px solid #ffffff; border-radius: 13px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 600; color: #5b5582; }
-        .u-pill b { color: #1e1b4b; font-weight: 800; }
+        .energy-box { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.22); border-radius: 22px; padding: 15px; margin-bottom: 16px; }
+        .energy-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+        .energy-name { font-size: 14.5px; font-weight: 800; color: #fff; padding-top: 3px; }
+        .trial-col { display: flex; flex-direction: column; align-items: flex-end; }
+        .intro-badge { white-space: nowrap; background: linear-gradient(135deg, rgba(168,85,247,.42), rgba(236,72,153,.42)); border: 1px solid rgba(255,255,255,.36); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 11px; border-radius: 11px; }
+        .trial-until-sm { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.72); margin-top: 4px; padding-right: 4px; }
+        .energy-sub { display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,.8); font-weight: 600; margin-bottom: 8px; }
+        .crystal-track { width: 100%; height: 8px; background: rgba(255,255,255,.14); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+        .crystal-fill { width: 12%; min-width: 18px; height: 100%; background: linear-gradient(90deg, #818cf8, #e879f9, #f472b6); border-radius: 8px; }
 
-        .manage-sub-btn { width: 100%; padding: 15px; border: 1.5px solid #ffffff; border-radius: 18px; background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%); color: #ffffff; font-size: 15px; font-weight: 800; box-shadow: 0 10px 24px rgba(139,92,246,0.32); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .section-heading { font-size: 21px; font-weight: 900; margin: 4px 0 14px; color: #1e1b4b; }
+        .usage-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .u-pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.24); border-radius: 14px; padding: 9px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.82); }
+        .u-pill b { color: #fff; font-size: 14px; font-weight: 900; }
 
-        /* Многоцветные переливы карточек */
-        .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
-        .ref-card { min-height: 170px; border-radius: 26px; padding: 14px 13px 10px; border: 1.5px solid #ffffff; backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); box-shadow: 0 10px 24px rgba(79,70,229,0.11), inset 0 1px 0 #ffffff; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.15s; }
-        .ref-card:active { transform: scale(0.96); }
+        .manage-sub-btn { width: 100%; padding: 15px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 18px; background: linear-gradient(135deg, rgba(124,58,237,.8) 0%, rgba(219,39,119,.8) 100%); backdrop-filter: blur(18px); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 10px 24px rgba(168,85,247,.35); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .section-heading { position: relative; z-index: 2; font-size: 21px; font-weight: 900; margin: 4px 0 14px; color: #fff; }
 
-        .tint-1 { background: linear-gradient(145deg, #a5b4fc 0%, #ddd6fe 52%, #fce7f3 100%); }
-        .tint-2 { background: linear-gradient(145deg, #f0abfc 0%, #e9d5ff 52%, #dbeafe 100%); }
-        .tint-3 { background: linear-gradient(145deg, #f9a8d4 0%, #fed7aa 52%, #fef3c7 100%); }
-        .tint-4 { background: linear-gradient(145deg, #7dd3fc 0%, #bae6fd 52%, #e0e7ff 100%); }
-        .tint-5 { background: linear-gradient(145deg, #6ee7b7 0%, #a7f3d0 52%, #dbeafe 100%); }
-        .tint-6 { background: linear-gradient(145deg, #c084fc 0%, #f472b6 52%, #fde68a 100%); }
+        .cards-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 11px; }
+        .ref-card { min-height: 176px; border-radius: 26px; padding: 14px 13px 10px; border: 1.5px solid rgba(255,255,255,.28); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); box-shadow: 0 12px 26px rgba(15,10,40,.24), inset 0 1px 0 rgba(255,255,255,.3); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .2s; }
+        .ref-card:active { transform: scale(.96); }
+        .ref-card.expert-active { border-color: #34d399; box-shadow: 0 0 24px rgba(52,211,153,.38); }
+        .ref-card.biz-active { border-color: #fbbf24; box-shadow: 0 0 24px rgba(251,191,36,.38); }
+
+        .tint-1 { background: linear-gradient(155deg, rgba(129,140,248,.35), rgba(255,255,255,.1)); }
+        .tint-2 { background: linear-gradient(155deg, rgba(244,114,182,.34), rgba(255,255,255,.1)); }
+        .tint-3 { background: linear-gradient(155deg, rgba(56,189,248,.34), rgba(255,255,255,.1)); }
+        .tint-4 { background: linear-gradient(155deg, rgba(52,211,153,.34), rgba(255,255,255,.1)); }
+        .tint-biz { background: linear-gradient(155deg, rgba(245,158,11,.36), rgba(255,255,255,.1)); }
 
         .card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-        .tile-title { font-size: 16px; font-weight: 800; line-height: 1.18; color: #1e1b4b; }
-        .arrow-pill { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 8px rgba(79,70,229,0.14); font-size: 13px; font-weight: 800; color: #4f46e5; }
-        .tile-desc { font-size: 11.8px; color: #2e2a5c; line-height: 1.32; font-weight: 600; margin-top: 4px; max-width: 86%; }
-        .prem-badge { display: inline-block; background: linear-gradient(135deg, #6d28d9, #db2777); color: #ffffff; font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; margin-bottom: 4px; }
-        .card-mascot-free { align-self: flex-end; width: 66px; height: 66px; margin-top: 4px; margin-right: -4px; margin-bottom: -4px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 8px 14px rgba(79,70,229,0.25)); }
+        .tile-title { font-size: 16px; font-weight: 800; line-height: 1.18; color: #fff; }
+        .glass-arrow { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+        .tile-desc { font-size: 11.8px; color: rgba(255,255,255,.84); line-height: 1.34; font-weight: 500; margin-top: 5px; max-width: 88%; }
 
-        /* Цветной Каталог */
-        .search-field { width: 100%; margin-top: 12px; padding: 14px 16px; border-radius: 20px; border: 1.5px solid #ffffff; background: rgba(255,255,255,0.88); font-size: 14.5px; font-weight: 600; color: #1e1b4b; outline: none; box-shadow: 0 6px 18px rgba(79,70,229,0.08); }
-        .cat-group { margin-top: 20px; }
+        .card-sticker-wrap { align-self: flex-end; width: 76px; height: 76px; margin: 4px -4px -4px 0; display: flex; align-items: center; justify-content: center; }
+        .card-sticker-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+        .future-slot { width: 58px; height: 58px; border-radius: 18px; background: rgba(255,255,255,.11); border: 1.5px dashed rgba(255,255,255,.34); }
+
+        .goto-catalog-banner { position: relative; z-index: 2; margin-top: 16px; background: linear-gradient(135deg, rgba(168,85,247,.3), rgba(236,72,153,.26)); backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.34); border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+        .goto-catalog-banner:active { transform: scale(.98); }
+
+        .search-pill-wrap { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.14); backdrop-filter: blur(24px); border: 1.5px solid rgba(255,255,255,.3); border-radius: 22px; padding: 4px 16px; margin-top: 10px; }
+        .search-field { width: 100%; padding: 11px 0; border: none; background: transparent; font-size: 14.5px; font-weight: 600; color: #fff; outline: none; }
+        .search-field::placeholder { color: rgba(255,255,255,.6); }
+
+        .cat-group { position: relative; z-index: 2; margin-top: 22px; }
         .cat-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .cat-group-mascot { width: 46px; height: 46px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(79,70,229,0.22)); }
-        .cat-group-title { font-size: 18px; font-weight: 800; color: #1e1b4b; }
-        .cat-group-sub { font-size: 12px; color: #5b5582; font-weight: 600; }
-        .skill-list { display: flex; flex-direction: column; gap: 8px; }
-        .skill-row { backdrop-filter: blur(20px); border: 1.5px solid #ffffff; border-radius: 18px; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 700; color: #1e1b4b; cursor: pointer; box-shadow: 0 6px 16px rgba(79,70,229,0.08); }
-        .skill-row:active { transform: scale(0.98); }
-        .row-blue { background: linear-gradient(135deg, #c7d2fe, #e0f2fe, #ffffff); }
-        .row-purple { background: linear-gradient(135deg, #e9d5ff, #fce7f3, #ffffff); }
-        .row-pink { background: linear-gradient(135deg, #fbcfe8, #fed7aa, #ffffff); }
-        .row-mint { background: linear-gradient(135deg, #a7f3d0, #bae6fd, #ffffff); }
-        .skill-row span.chev { color: #6d28d9; font-size: 19px; font-weight: 800; }
+        .cat-mini-slot { width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.12); border: 1.5px dashed rgba(255,255,255,.3); flex-shrink: 0; }
+        .cat-group-title { font-size: 18px; font-weight: 800; color: #fff; }
+        .cat-group-sub { font-size: 12px; color: rgba(255,255,255,.74); font-weight: 500; }
 
-        /* 2 карточки подписки рядом */
-        .plans-side-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-        .plan-col-card { background: linear-gradient(155deg, #c7d2fe 0%, #e9d5ff 55%, #ffffff 100%); border: 1.5px solid #ffffff; box-shadow: 0 14px 30px rgba(99,102,241,0.16), inset 0 1px 0 #ffffff; border-radius: 26px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; }
-        .plan-col-card.vip-col { border: 1.5px solid rgba(192,132,252,0.95); background: linear-gradient(155deg, #e9d5ff 0%, #fbcfe8 52%, #fef3c7 100%); }
-        .plan-badge-sm { display: inline-block; align-self: flex-start; background: rgba(99,102,241,0.18); color: #4338ca; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 9px; margin-bottom: 6px; }
-        .plan-col-card.vip-col .plan-badge-sm { background: linear-gradient(135deg, #7c3aed, #db2777); color: #ffffff; }
-        .biz-mascot-box { width: 74px; height: 74px; margin: 2px auto 8px; filter: drop-shadow(0 8px 14px rgba(79,70,229,0.24)); }
-        .p-col-name { font-size: 18px; font-weight: 900; color: #1e1b4b; text-align: center; }
-        .p-col-sub { font-size: 11px; font-weight: 700; color: #4f46e5; text-align: center; margin-bottom: 8px; }
-        .p-col-old { text-decoration: line-through; color: #7e78a3; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 3px; }
-        .p-col-price { font-size: 25px; font-weight: 900; color: #1e1b4b; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 0; }
-        .p-col-term { font-size: 10.5px; font-weight: 700; color: #5b5582; text-align: center; margin-bottom: 10px; }
+        .skill-list { display: flex; flex-direction: column; gap: 9px; }
+        .skill-row { background: rgba(255,255,255,.12); backdrop-filter: blur(22px); border: 1.5px solid rgba(255,255,255,.25); border-radius: 19px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 700; color: #fff; cursor: pointer; }
+        .skill-row:active { transform: scale(.98); background: rgba(255,255,255,.2); }
+        .skill-row span.chev { color: #e879f9; font-size: 19px; font-weight: 800; }
 
-        .p-col-list { list-style: none; margin-bottom: 12px; }
-        .p-col-list li { font-size: 11px; color: #2e2a5c; font-weight: 600; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 5px; line-height: 1.28; }
-        .p-col-list li b { color: #1e1b4b; font-weight: 800; }
+        .plans-side-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+        .plan-col-card { background: linear-gradient(165deg, rgba(129,140,248,.26), rgba(255,255,255,.11)); backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.32); box-shadow: 0 14px 32px rgba(15,10,40,.28); border-radius: 26px; padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+        .plan-col-card.vip-col { border-color: rgba(244,114,182,.7); background: linear-gradient(165deg, rgba(192,132,252,.32), rgba(236,72,153,.26), rgba(255,255,255,.12)); }
+        .plan-badge-sm { display: inline-block; align-self: flex-start; background: rgba(255,255,255,.18); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 9px; margin-bottom: 8px; }
+        .plan-col-card.vip-col .plan-badge-sm { background: linear-gradient(135deg, #9333ea, #ec4899); }
+        .plan-mascot-slot { width: 70px; height: 70px; margin: 2px auto 8px; display: flex; align-items: center; justify-content: center; }
 
-        .col-btn-pro { width: 100%; padding: 11px 6px; border: 1.5px solid #ffffff; border-radius: 15px; background: linear-gradient(135deg, #4f46e5, #8b5cf6); color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 8px 18px rgba(99,102,241,0.3); white-space: nowrap; }
-        .col-btn-vip { width: 100%; padding: 11px 6px; border: 1.5px solid #ffffff; border-radius: 15px; background: linear-gradient(135deg, #7c3aed, #db2777); color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 8px 18px rgba(219,39,119,0.32); white-space: nowrap; }
+        .p-col-name { font-size: 16px; font-weight: 900; color: #fff; text-align: center; line-height: 1.2; }
+        .p-col-sub { font-size: 11px; font-weight: 600; color: #e9d5ff; text-align: center; margin: 3px 0 8px; }
+        .p-col-old { text-decoration: line-through; color: rgba(255,255,255,.58); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .p-col-price { font-size: 27px; font-weight: 900; color: #fff; display: flex; align-items: center; justify-content: center; gap: 5px; margin: 2px 0; }
+        .p-col-term { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.8); text-align: center; margin-bottom: 10px; }
 
-        .all-funcs-accordion { background: linear-gradient(135deg, #eef2ff, #fce7f3, #ffffff); border: 1.5px solid #ffffff; border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; cursor: pointer; }
-        .accordion-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: #1e1b4b; }
-        .accordion-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(109,40,217,0.12); font-size: 12.5px; color: #433d70; line-height: 1.6; }
-        .all-funcs-accordion.open .accordion-body { display: block; }
+        .p-col-list { list-style: none; margin-bottom: 10px; }
+        .p-col-list li { font-size: 11px; color: rgba(255,255,255,.92); font-weight: 500; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 5px; line-height: 1.28; }
+        .p-col-list li b { color: #fff; font-weight: 800; }
+
+        .inner-accordion { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 9px; margin-bottom: 10px; cursor: pointer; }
+        .inner-acc-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.8px; font-weight: 800; color: #fff; gap: 3px; }
+        .inner-acc-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.2); font-size: 10.5px; color: rgba(255,255,255,.9); line-height: 1.48; }
+        .inner-accordion.open .inner-acc-body { display: block; }
+
+        .col-btn-pro { width: 100%; padding: 12px 6px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 15px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+        .col-btn-vip { width: 100%; padding: 12px 6px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 15px; background: linear-gradient(135deg, #9333ea, #ec4899); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+
+        .vip-perks-panel { position: relative; z-index: 2; background: linear-gradient(145deg, rgba(168,85,247,.24), rgba(236,72,153,.22)); border: 1.5px solid rgba(244,114,182,.48); border-radius: 26px; padding: 18px; margin-bottom: 14px; }
+        .vip-theme-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .v-chip { padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; }
+        .v-chip.active { background: linear-gradient(135deg, #ec4899, #f59e0b); border-color: #fff; }
 
         .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
-        .stat-pill { background: linear-gradient(145deg, #e0e7ff, #fce7f3); border: 1.5px solid #ffffff; border-radius: 18px; padding: 12px; }
-        .stat-lbl { font-size: 11px; color: #645f8c; font-weight: 600; margin-bottom: 4px; }
-        .stat-val { font-size: 15px; font-weight: 800; color: #1e1b4b; }
+        .stat-pill { background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.24); border-radius: 18px; padding: 12px; }
+        .stat-lbl { font-size: 11px; color: rgba(255,255,255,.74); font-weight: 600; margin-bottom: 4px; }
+        .stat-val { font-size: 15px; font-weight: 800; color: #fff; }
         .style-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .s-chip { padding: 8px 13px; border-radius: 14px; background: rgba(255,255,255,0.85); border: 1.5px solid #ffffff; font-size: 12.5px; font-weight: 700; color: #4c4675; cursor: pointer; }
-        .s-chip.active { background: linear-gradient(135deg, #6366f1, #ec4899); color: #ffffff; border-color: #ffffff; }
+        .s-chip { padding: 8px 13px; border-radius: 14px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; }
+        .s-chip.active { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: #fff; }
 
-        .crystal-nav { position: fixed; bottom: 16px; left: 18px; right: 18px; background: rgba(255,255,255,0.85); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1.5px solid #ffffff; box-shadow: 0 12px 30px rgba(79,70,229,0.16); border-radius: 26px; padding: 6px; display: flex; gap: 6px; z-index: 100; }
-        .nav-tab { flex: 1; padding: 9px 4px; border: none; background: transparent; border-radius: 20px; font-size: 12px; font-weight: 700; color: #645f8c; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all 0.2s; }
+        .crystal-nav { position: fixed; bottom: 16px; left: 16px; right: 16px; background: rgba(39,32,73,.82); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border: 1.5px solid rgba(255,255,255,.28); box-shadow: 0 12px 32px rgba(10,8,30,.45); border-radius: 26px; padding: 6px; display: flex; gap: 6px; z-index: 100; }
+        .nav-tab { flex: 1; padding: 9px 4px; border: none; background: transparent; border-radius: 20px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.68); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all .2s; }
         .nav-tab svg { width: 18px; height: 18px; stroke: currentColor; }
-        .nav-tab.active { background: linear-gradient(135deg, #e0e7ff, #fce7f3); color: #6d28d9; box-shadow: 0 4px 14px rgba(109,40,217,0.18); }
-
+        .nav-tab.active { background: rgba(255,255,255,.18); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
         .tab-screen { display: none; }
         .tab-screen.active { display: block; }
     </style>
 </head>
-<body class="theme-home">
+<body>
+    <svg class="biz-bg-decor" viewBox="0 0 400 800" fill="none">
+        <path d="M20 650 L110 560 L190 600 L310 430 L380 460" stroke="#fbbf24" stroke-width="3"/>
+        <circle cx="110" cy="560" r="6" fill="#fbbf24"/><circle cx="190" cy="600" r="6" fill="#fbbf24"/><circle cx="310" cy="430" r="6" fill="#fbbf24"/>
+        <rect x="40" y="140" width="90" height="65" rx="12" stroke="#fff" stroke-width="2"/><rect x="270" y="210" width="95" height="75" rx="12" stroke="#fbbf24" stroke-width="2"/>
+    </svg>
 
     <div id="splash-screen" class="splash-overlay">
-        <div class="splash-mascot-free" id="splash-mascot-box" data-mascot="main"></div>
+        <div class="splash-mascot-box" id="splash-mascot-wrap"><img src="IMG_20261231_113641.png" alt=""></div>
         <div class="splash-title" id="splash-title">Мимзик</div>
         <div class="splash-sub" id="splash-sub">Твой AI-ассистент</div>
         <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     </div>
 
     <div class="top-header">
-        <div class="brand-word">Мимзик</div>
-        <button class="profile-chip" id="top-profile-btn" onclick="openScreen('profile', true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <div class="brand-wrap">
+            <div class="brand-word">Мимзик</div>
+            <span class="mode-pill-badge" id="active-mode-pill" onclick="resetThemeMode()">Обычный ✕</span>
+        </div>
+        <button class="profile-chip" id="top-profile-btn" onclick="openScreen('profile', false)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             Профиль
         </button>
     </div>
 
-    <!-- ГЛАВНАЯ -->
     <div id="screen-home" class="tab-screen active">
         <div class="crystal-panel">
             <div class="hero-flex">
                 <div class="greet-h1" id="greet-heading">Привет!</div>
-                <div class="hero-mascot-free" data-mascot="main"></div>
+                <div class="hero-mascot-free"><img src="IMG_20261231_113641.png" alt=""></div>
             </div>
-            <div class="hero-copy">Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.</div>
+            <div class="hero-copy" id="live-welcome-msg"></div>
             <div class="energy-box">
-                <div class="energy-top"><span class="energy-name">Энергия и кристаллы</span><span class="intro-badge">Знакомство • 7 дней</span></div>
+                <div class="energy-top">
+                    <span class="energy-name">Энергия и кристаллы</span>
+                    <div class="trial-col">
+                        <span class="intro-badge">Знакомство • 7 дней</span>
+                        <span class="trial-until-sm" id="trial-until-text">До 7 января</span>
+                    </div>
+                </div>
                 <div class="energy-sub"><span>Использовано за период</span><span>0 из 199 кристаллов</span></div>
                 <div class="crystal-track"><div class="crystal-fill"></div></div>
-                <div class="usage-mini-grid">
+                <div class="usage-3-grid">
                     <div class="u-pill"><span>Картинки</span><b>0</b></div>
                     <div class="u-pill"><span>Диалоги</span><b>0</b></div>
-                    <div class="u-pill"><span>Учёба и фото</span><b>0</b></div>
-                    <div class="u-pill"><span>Доступно</span><b style="color:#6d28d9;">199</b></div>
+                    <div class="u-pill"><span>Доступно</span><b style="color:#f472b6;">199</b></div>
                 </div>
             </div>
-            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', true)">Управлять подпиской →</button>
+            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', 'sub')">Управлять подпиской →</button>
         </div>
 
         <div class="section-heading">Мои супер возможности</div>
-        <div class="cards-grid" id="home-cards"></div>
+        <div class="cards-grid">
+            <div class="ref-card tint-1" onclick="triggerTool('study', 'Учёба')">
+                <div><div class="card-top-row"><div class="tile-title">Учёба</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Решу задачу по фото и понятно объясню любую тему</div></div>
+                <div class="card-sticker-wrap"><img id="img-study" src="IMG_20261231_113641.png" alt=""></div>
+            </div>
+            <div class="ref-card tint-2" onclick="triggerTool('food', 'Повар и кухня')">
+                <div><div class="card-top-row"><div class="tile-title">Повар и кухня</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Придумаю вкусный рецепт из того, что есть дома</div></div>
+                <div class="card-sticker-wrap"><img id="img-food" src="IMG_20261231_113641.png" alt=""></div>
+            </div>
+            <div class="ref-card tint-3" onclick="triggerTool('apps', 'Сайты и приложения')">
+                <div><div class="card-top-row"><div class="tile-title">Сайты и приложения</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Соберу сайт, напишу код или помогу с программой</div></div>
+                <div class="card-sticker-wrap"><img id="img-code" src="IMG_20261231_113641.png" alt=""></div>
+            </div>
+            <div class="ref-card tint-4" id="card-expert-mode" onclick="toggleExpertMode()">
+                <div><div class="card-top-row"><div class="tile-title">Эксперт-режим</div><div class="glass-arrow">↗</div></div><div class="tile-desc" id="expert-card-desc">Свободный ИИ-чат с глубоким разбором и сменой стиля</div></div>
+                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
+            </div>
+        </div>
+
+        <div class="goto-catalog-banner" onclick="openScreen('catalog', false)">
+            <div><div style="font-size:15px;font-weight:800;">Ещё больше супер возможностей</div><div style="font-size:12px;color:rgba(255,255,255,.82);">Перейди в Каталог — там переводчик, фото и десятки режимов</div></div>
+            <div class="glass-arrow">→</div>
+        </div>
     </div>
 
-    <!-- КАТАЛОГ -->
     <div id="screen-catalog" class="tab-screen">
         <div class="section-heading">Главные режимы</div>
-        <div class="cards-grid" id="catalog-top-cards" style="margin-bottom: 22px;"></div>
-
-        <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <div class="section-heading" style="margin-bottom:0;">Все возможности</div>
-            <span style="font-size:12.5px; color:#5b5582; font-weight:700;">по задачам</span>
-        </div>
-        <input type="text" class="search-field" id="catalog-search" placeholder="Найти возможность..." oninput="searchCatalog()">
-
-        <div id="catalog-groups"></div>
-
-        <div class="crystal-panel" style="margin-top: 24px; margin-bottom: 10px; background: linear-gradient(155deg, #c7d2fe, #fbcfe8, #fef3c7);">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px;">
-                <div>
-                    <div style="font-size:18px; font-weight:900; color:#1e1b4b;">Все возможности Мимзика</div>
-                    <div style="font-size:12px; color:#3b3561; font-weight:600;">Нажми на задачу — бот сразу откроет чат</div>
-                </div>
-                <div style="width:46px; height:46px;" data-mascot="biz_pro"></div>
+        <div class="cards-grid" style="margin-bottom:22px;">
+            <div class="ref-card tint-biz" id="card-biz-mode" onclick="toggleBusinessMode()">
+                <div><div class="card-top-row"><div class="tile-title">Мимзик для бизнеса</div><div class="glass-arrow">↗</div></div><div class="tile-desc" id="biz-card-desc">Маркетплейсы, продажи и деловой стиль интерфейса</div></div>
+                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
             </div>
-            <div class="skill-list" id="bottom-skills"></div>
+            <div class="ref-card tint-1" onclick="triggerTool('plan', 'План на день')">
+                <div><div class="card-top-row"><div class="tile-title">План на день</div><div class="glass-arrow">↗</div></div><div class="tile-desc">Чёткое расписание, цели и список задач</div></div>
+                <div class="card-sticker-wrap"><div class="future-slot"></div></div>
+            </div>
         </div>
+
+        <div class="section-heading" style="margin-bottom:6px;">Все супер возможности</div>
+        <div class="search-pill-wrap">
+            <span>🔍</span>
+            <input type="text" class="search-field" id="catalog-search" placeholder="Быстрый поиск по возможностям..." oninput="searchCatalog()">
+        </div>
+        <div id="catalog-list-box"></div>
     </div>
 
-    <!-- ПОДПИСКА -->
     <div id="screen-tariffs" class="tab-screen">
-        <div class="section-heading" style="text-align:center; margin-bottom: 14px;">Выбери свою подписку</div>
-
+        <div class="section-heading" style="text-align:center;margin-bottom:14px;">Выбери свою подписку</div>
         <div class="plans-side-grid">
             <div class="plan-col-card">
                 <div>
                     <div class="plan-badge-sm">Популярный выбор</div>
-                    <div class="biz-mascot-box" data-mascot="biz_pro"></div>
-                    <div class="p-col-name">Тариф PRO</div>
+                    <div class="plan-mascot-slot"><div class="future-slot"></div></div>
+                    <div class="p-col-name">Подписка PRO</div>
                     <div class="p-col-sub">Полный доступ</div>
                     <div class="p-col-old">1 399 <span class="tg-star" data-sz="15"></span></div>
-                    <div class="p-col-price">599 <span class="tg-star" data-sz="25"></span></div>
+                    <div class="p-col-price">599 <span class="tg-star" data-sz="26"></span></div>
                     <div class="p-col-term">подписка на 30 дней</div>
                     <ul class="p-col-list">
-                        <li>✓ <span>Работаю <b>24/7</b></span></li>
+                        <li>✓ <span>Работаю для тебя <b>24/7</b></span></li>
                         <li>✓ <span><b>500+ задач</b> в неделю</span></li>
                         <li>✓ <span><b>25 картинок</b> в неделю</span></li>
                         <li>✓ <span><b>ИИ-студия</b> и репетитор</span></li>
                         <li>✓ <span>Бизнес и маркетплейсы</span></li>
                     </ul>
+                    <div class="inner-accordion" onclick="this.classList.toggle('open')">
+                        <div class="inner-acc-head"><span>Все функции подписки PRO</span><span>▾</span></div>
+                        <div class="inner-acc-body">• Все 14+ режимов каталога<br>• Решение задач по фото<br>• Улучшение качества фото<br>• Создание сайтов и кода<br>• Голосовой переводчик<br>• Умные напоминания 24/7</div>
+                    </div>
                 </div>
                 <button class="col-btn-pro shiny-btn" onclick="buyPlan('pro', 599)">PRO за 599 <span class="tg-star" data-sz="18"></span></button>
             </div>
@@ -230,55 +279,63 @@
             <div class="plan-col-card vip-col">
                 <div>
                     <div class="plan-badge-sm">Максимум</div>
-                    <div class="biz-mascot-box" data-mascot="biz_vip"></div>
-                    <div class="p-col-name">PREMIUM</div>
-                    <div class="p-col-sub" style="color:#db2777;">Максимальные возможности</div>
+                    <div class="plan-mascot-slot"><div class="future-slot"></div></div>
+                    <div class="p-col-name">Подписка PREMIUM</div>
+                    <div class="p-col-sub" style="color:#f9a8d4;">Максимальные возможности</div>
                     <div class="p-col-old">3 999 <span class="tg-star" data-sz="15"></span></div>
-                    <div class="p-col-price">1 799 <span class="tg-star" data-sz="25"></span></div>
+                    <div class="p-col-price">1 799 <span class="tg-star" data-sz="26"></span></div>
                     <div class="p-col-term">подписка на 30 дней</div>
                     <ul class="p-col-list">
                         <li>✓ <span><b>Значок VIP</b> в профиле</span></li>
                         <li>✓ <span><b>1 000+ задач</b> в неделю</span></li>
                         <li>✓ <span><b>75 картинок</b> в неделю</span></li>
                         <li>✓ <span><b>3 видео</b> в неделю + фото</span></li>
-                        <li>✓ <span>ИИ-студия <b>Premium</b></span></li>
+                        <li>✓ <span>Эксклюзив в <b>Mini App</b></span></li>
                     </ul>
+                    <div class="inner-accordion" onclick="this.classList.toggle('open')">
+                        <div class="inner-acc-head"><span>Все функции подписки PREMIUM</span><span>▾</span></div>
+                        <div class="inner-acc-body">• Всё из подписки PRO ×3<br>• Генерация видеороликов<br>• Оживление старых фото<br>• VIP-темы в Mini App<br>• Приоритет сервера 24/7<br>• Закрытые новинки первым</div>
+                    </div>
                 </div>
                 <button class="col-btn-vip shiny-btn" onclick="buyPlan('premium', 1799)">VIP за 1 799 <span class="tg-star" data-sz="18"></span></button>
             </div>
         </div>
 
-        <div class="all-funcs-accordion" onclick="this.classList.toggle('open')">
-            <div class="accordion-head"><span>Все функции тарифа PRO</span><span>▾</span></div>
-            <div class="accordion-body">• Все возможности каталога без ограничений<br>• Улучшение качества фото и смена фона<br>• Создание готовых сайтов, программ и таблиц<br>• Расшифровка голосовых и озвучка текстов<br>• Персональный репетитор и проверка заданий</div>
-        </div>
-
-        <div class="all-funcs-accordion" onclick="this.classList.toggle('open')">
-            <div class="accordion-head"><span>Все функции тарифа PREMIUM</span><span>▾</span></div>
-            <div class="accordion-body">• Всё из тарифа PRO в увеличенном в 3 раза объёме<br>• Генерация видеороликов по тексту и по картинке<br>• Оживление портретов и старых фотографий<br>• Студийный ретушёр и повышение чёткости до 4K<br>• Закрытые новинки и VIP-приоритет сервера 24/7</div>
+        <div class="vip-perks-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="font-size:16px;font-weight:900;">Бонусы PREMIUM в Mini App</div>
+                <span style="font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#9333ea,#ec4899);padding:3px 9px;border-radius:9px;">VIP-студия</span>
+            </div>
+            <div style="font-size:12px;color:rgba(255,255,255,.82);line-height:1.4;">Подписчики PREMIUM открывают эксклюзивные темы оформления приложения, значок VIP в профиле и генерацию видео:</div>
+            <div class="vip-theme-chips">
+                <div class="v-chip active" onclick="setVipTheme('default', this)">Хрустальный неон</div>
+                <div class="v-chip" onclick="setVipTheme('vip-neon', this)">Королевский неон</div>
+                <div class="v-chip" onclick="setVipTheme('vip-gold', this)">Золотой люкс</div>
+            </div>
         </div>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div id="screen-profile" class="tab-screen">
         <div class="crystal-panel">
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                <div class="hero-mascot-free" style="width:68px;height:68px;animation:none;" data-mascot="main"></div>
+                <div class="hero-mascot-free" style="width:72px;height:72px;animation:none;"><img src="IMG_20261231_113641.png" alt=""></div>
                 <div>
-                    <div style="font-size:21px;font-weight:900;color:#1e1b4b;" id="prof-user-name"></div>
-                    <div style="font-size:13px;color:#6d28d9;font-weight:700;" id="prof-user-id"></div>
+                    <div style="display:flex;align-items:center;gap:7px;">
+                        <span style="font-size:21px;font-weight:900;" id="prof-user-name"></span>
+                        <span id="prof-vip-badge" style="display:none;font-size:10.5px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#ec4899);padding:3px 8px;border-radius:8px;">VIP</span>
+                    </div>
+                    <div style="font-size:13px;color:#d8b4fe;font-weight:700;" id="prof-user-id"></div>
                 </div>
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-lbl">Тариф</div><div class="stat-val">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#6d28d9;font-weight:700;margin-top:2px;" id="trial-end-date">До 6 января</div></div>
-                <div class="stat-pill"><div class="stat-lbl">Баланс</div><div class="stat-val" style="color:#6d28d9;">199 Кристаллов</div><div style="font-size:11.5px;color:#645f8c;font-weight:600;margin-top:2px;">Активен</div></div>
+                <div class="stat-pill"><div class="stat-lbl">Подписка</div><div class="stat-val">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#d8b4fe;font-weight:700;margin-top:2px;" id="trial-end-date">До 7 января</div></div>
+                <div class="stat-pill"><div class="stat-lbl">Баланс</div><div class="stat-val" style="color:#f472b6;">199 Кристаллов</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);font-weight:600;margin-top:2px;">Активен</div></div>
             </div>
-            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', true)">Управлять подпиской →</button>
+            <button class="manage-sub-btn shiny-btn" onclick="openScreen('tariffs', 'sub')">Управлять подпиской →</button>
         </div>
-
         <div class="crystal-panel">
             <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Как Мимзику к тебе обращаться?</div>
-            <div style="font-size:12.5px;color:#4c4675;">Выбери стиль общения — Мимзик запомнит его в чате</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.75);">Выбери стиль общения — Мимзик запомнит его в чате</div>
             <div class="style-chips">
                 <div class="s-chip active" onclick="setAddressStyle(this)">По имени</div>
                 <div class="s-chip" onclick="setAddressStyle(this)">На «ты»</div>
@@ -288,88 +345,71 @@
         </div>
     </div>
 
-    <!-- НАВИГАЦИЯ -->
     <div class="crystal-nav">
-        <button class="nav-tab active" id="tab-home" onclick="openScreen('home', true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <button class="nav-tab active" id="tab-home" onclick="openScreen('home', false)">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             Главная
         </button>
-        <button class="nav-tab" id="tab-catalog" onclick="openScreen('catalog', true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <button class="nav-tab" id="tab-catalog" onclick="openScreen('catalog', false)">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
             Каталог
         </button>
-        <button class="nav-tab" id="tab-tariffs" onclick="openScreen('tariffs', true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13"/></svg>
+        <button class="nav-tab" id="tab-tariffs" onclick="openScreen('tariffs', 'sub')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13"/></svg>
             Подписка
         </button>
     </div>
 
     <script>
-        function getMimzikSVG(role) {
-            var acc = {
-                study: '<path d="M22 24L50 13 78 24 50 35Z" fill="#312e81"/><rect x="36" y="28" width="28" height="8" rx="3" fill="#4338ca"/><line x1="74" y1="25" x2="74" y2="39" stroke="#facc15" stroke-width="2.5"/>',
-                lang: '<circle cx="75" cy="70" r="14" fill="#38bdf8" stroke="#fff" stroke-width="2"/><path d="M64 70H86M75 56V84" stroke="#fff" stroke-width="1.5"/>',
-                photo: '<rect x="64" y="58" width="24" height="18" rx="4" fill="#ec4899" stroke="#fff" stroke-width="2"/><circle cx="76" cy="67" r="5" fill="#fff"/>',
-                chat: '<rect x="62" y="54" width="26" height="18" rx="8" fill="#6366f1" stroke="#fff" stroke-width="2"/><circle cx="70" cy="63" r="2" fill="#fff"/><circle cx="75" cy="63" r="2" fill="#fff"/><circle cx="80" cy="63" r="2" fill="#fff"/>',
-                time: '<circle cx="75" cy="68" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><polyline points="75 61 75 68 80 71" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
-                video: '<rect x="62" y="58" width="26" height="18" rx="5" fill="#9333ea" stroke="#fff" stroke-width="2"/><polygon points="73,63 73,71 80,67" fill="#fff"/>',
-                code: '<rect x="31" y="45" width="16" height="11" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.2"/><rect x="53" y="45" width="16" height="11" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.2"/><line x1="47" y1="50" x2="53" y2="50" stroke="#38bdf8" stroke-width="2.2"/>',
-                plan: '<rect x="31" y="45" width="16" height="11" rx="3" fill="none" stroke="#a855f7" stroke-width="2.2"/><rect x="53" y="45" width="16" height="11" rx="3" fill="none" stroke="#a855f7" stroke-width="2.2"/>',
-                biz_pro: '<polygon points="46,72 54,72 56,88 50,94 44,88" fill="#4f46e5" stroke="#fff" stroke-width="1.5"/><rect x="31" y="45" width="16" height="11" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="53" y="45" width="16" height="11" rx="3" fill="none" stroke="#fff" stroke-width="2"/>',
-                biz_vip: '<polygon points="34,26 40,14 50,22 60,14 66,26" fill="#facc15" stroke="#fff" stroke-width="1.5"/><polygon points="46,72 54,72 56,88 50,94 44,88" fill="#db2777" stroke="#fff" stroke-width="1.5"/>'
-            }[role] || '';
-            return '<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="mB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#5b5485"/><stop offset="55%" stop-color="#322c54"/><stop offset="100%" stop-color="#1b1736"/></radialGradient></defs><circle cx="26" cy="34" r="12" fill="#322c54"/><circle cx="74" cy="34" r="12" fill="#322c54"/><circle cx="38" cy="24" r="11" fill="#3e3766"/><circle cx="62" cy="24" r="11" fill="#3e3766"/><circle cx="50" cy="56" r="34" fill="url(#mB)"/><ellipse cx="41" cy="52" rx="4.5" ry="7.5" fill="#fff"/><ellipse cx="59" cy="52" rx="4.5" ry="7.5" fill="#fff"/><circle cx="42" cy="50" r="2" fill="#1e1b4b"/><circle cx="60" cy="50" r="2" fill="#1e1b4b"/><path d="M45 65 Q50 70 55 65" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>' + acc + '</svg>';
-        }
-
-        function renderCard(item) {
-            var act = item.prem ? "openScreen('tariffs', true)" : "triggerTool('" + item.id + "','" + item.title + "','" + item.role + "')";
-            return '<div class="ref-card ' + item.tint + '" onclick="' + act + '"><div>' + (item.prem ? '<span class="prem-badge">PREMIUM</span>' : '') + '<div class="card-top-row"><div class="tile-title">' + item.title + '</div><div class="arrow-pill">↗</div></div><div class="tile-desc">' + item.desc + '</div></div><div class="card-mascot-free" data-mascot="' + item.role + '"></div></div>';
-        }
-
-        document.getElementById('home-cards').innerHTML = [
-            { id: 'study', title: 'Учёба', desc: 'Решу по фото или объясню любую тему', tint: 'tint-1', role: 'study' },
-            { id: 'translator', title: 'Переводчик', desc: 'Понимаю все языки мира', tint: 'tint-2', role: 'lang' },
-            { id: 'image', title: 'Генерация фото', desc: 'Сгенерирую любое фото по тексту', tint: 'tint-3', role: 'photo' },
-            { id: 'chat', title: 'Свободный диалог', desc: 'Отвечу на вопрос, помогу с идеями', tint: 'tint-4', role: 'chat' },
-            { id: 'reminder', title: 'Напоминания', desc: 'Напомню о важном в нужное время', tint: 'tint-5', role: 'time' },
-            { id: 'video', title: 'Генерация видео', desc: 'Создам ролик или оживлю фото', tint: 'tint-6', role: 'video', prem: true }
-        ].map(renderCard).join('');
-
-        document.getElementById('catalog-top-cards').innerHTML = [
-            { id: 'apps', title: 'Сайты и код', desc: 'Соберу сайт или помогу с программой', tint: 'tint-4', role: 'code' },
-            { id: 'plan', title: 'План на день', desc: 'Расписание, цели и задачи', tint: 'tint-6', role: 'plan' }
-        ].map(renderCard).join('');
-
-        document.getElementById('catalog-groups').innerHTML = [
-            { title: 'Учёба и развитие', sub: 'Задачи, сочинения и языки', role: 'study', cls: 'row-blue', list: [['study', 'Решить задачу по фото'], ['essay', 'Написать сочинение или эссе'], ['translator', 'Перевести текст на любой язык']] },
-            { title: 'Текст и общение', sub: 'Посты, письма и редактура', role: 'chat', cls: 'row-purple', list: [['social', 'Придумать пост или сценарий'], ['mail', 'Составить деловое или личное письмо'], ['editor', 'Исправить ошибки и улучшить текст']] },
-            { title: 'Творчество и медиа', sub: 'Картинки, идеи и стиль', role: 'photo', cls: 'row-pink', list: [['image', 'Сгенерировать картинку по описанию'], ['ideas', 'Подобрать подарок или идею праздника'], ['style', 'Подобрать образ и стиль одежды']] }
+        document.getElementById('catalog-list-box').innerHTML = [
+            { t: 'Учёба, развитие и языки', s: 'Задачи по фото, переводчик и репетитор', l: [['study', 'Решить задачу по фото с объяснением'], ['translator', 'Перевести текст или фото на любой язык'], ['essay', 'Написать сочинение, эссе или конспект']] },
+            { t: 'Творчество, фото и соцсети', s: 'Картинки, посты, сценарии и подарки', l: [['image', 'Сгенерировать картинку по описанию'], ['social', 'Придумать пост, сторис или сценарий'], ['ideas', 'Подобрать оригинальный подарок близким']] },
+            { t: 'Тексты, письма и работа', s: 'Деловые письма, редактура и код', l: [['mail', 'Составить красивое письмо или поздравление'], ['editor', 'Исправить ошибки и улучшить стиль текста'], ['business', 'Описания товаров для WB / Ozon и идеи']] },
+            { t: 'Дом, кухня и поддержка', s: 'Рецепты, напоминания и советы', l: [['food', 'Подобрать рецепт из того, что есть дома'], ['reminder', 'Поставить умное напоминание в чат'], ['support', 'Выслушать, поддержать и дать совет']] }
         ].map(function(g) {
-            return '<div class="cat-group"><div class="cat-group-head"><div class="cat-group-mascot" data-mascot="' + g.role + '"></div><div><div class="cat-group-title">' + g.title + '</div><div class="cat-group-sub">' + g.sub + '</div></div></div><div class="skill-list">' + g.list.map(function(s) { return '<div class="skill-row ' + g.cls + '" onclick="triggerTool(\'' + s[0] + '\',\'' + s[1] + '\',\'' + g.role + '\')"><span>' + s[1] + '</span><span class="chev">›</span></div>'; }).join('') + '</div></div>';
+            return '<div class="cat-group"><div class="cat-group-head"><div class="cat-mini-slot"></div><div><div class="cat-group-title">' + g.t + '</div><div class="cat-group-sub">' + g.s + '</div></div></div><div class="skill-list">' + g.l.map(function(x) { return '<div class="skill-row" onclick="triggerTool(\'' + x[0] + '\',\'' + x[1] + '\')"><span>' + x[1] + '</span><span class="chev">›</span></div>'; }).join('') + '</div></div>';
         }).join('');
 
-        document.getElementById('bottom-skills').innerHTML = [
-            ['reminder', 'Умные напоминания', 'time'], ['support', 'Психолог и поддержка', 'chat'], ['food', 'Питание и рецепты', 'plan'], ['business', 'Бизнес и маркетплейсы', 'biz_pro']
-        ].map(function(s) { return '<div class="skill-row row-mint" onclick="triggerTool(\'' + s[0] + '\',\'' + s[1] + '\',\'' + s[2] + '\')"><span>' + s[1] + '</span><span class="chev">›</span></div>'; }).join('');
+        fetch('https://github.com').then(function(r) { return r.json(); }).then(function(files) {
+            if (!Array.isArray(files)) return;
+            var st = files.filter(function(f) { return f.name && f.name.indexOf('file_00000000') === 0 && f.name.slice(-4) === '.png'; }).map(function(f) { return f.name; });
+            if (st[0]) document.getElementById('img-study').src = st[0];
+            if (st[1]) document.getElementById('img-food').src = st[1];
+            if (st[2]) document.getElementById('img-code').src = st[2];
+        }).catch(function() {});
 
-        document.querySelectorAll('[data-mascot]').forEach(function(b) { b.innerHTML = getMimzikSVG(b.getAttribute('data-mascot')); });
         document.querySelectorAll('.tg-star').forEach(function(el) {
             var s = el.getAttribute('data-sz');
-            el.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" style="vertical-align:middle;"><path fill="#facc15" d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-.9L12 1.6z"/><path fill="#fff" fill-opacity="0.75" d="M12 5.4l-1.35 3.1-3.35.45 2.45 2.3-.6 3.3L12 12.95l1.35-2.65-1.35-4.9z"/></svg>';
+            el.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" style="vertical-align:middle;"><path fill="#facc15" d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.46l-6.18 3.25L7 13.83 2 8.96l6.91-1L12 1.7z"/></svg>';
         });
 
-        function showSplash(title, sub, role, ms, cb) {
-            var sp = document.getElementById('splash-screen');
-            document.getElementById('splash-title').innerText = title;
-            document.getElementById('splash-sub').innerText = sub;
-            document.getElementById('splash-mascot-box').innerHTML = getMimzikSVG(role);
-            sp.classList.remove('hidden');
-            setTimeout(function() {
-                sp.classList.add('hidden');
-                if (cb) cb();
-            }, ms);
-        }
         setTimeout(function() { document.getElementById('splash-screen').classList.add('hidden'); }, 1050);
+
+        function showSubscriptionSplash() {
+            var sp = document.getElementById('splash-screen');
+            document.getElementById('splash-mascot-wrap').style.display = 'none';
+            document.getElementById('splash-title').innerText = 'Подписка';
+            document.getElementById('splash-sub').innerText = 'Выбери свой уровень возможностей';
+            sp.classList.remove('hidden');
+            setTimeout(function() { sp.classList.add('hidden'); }, 650);
+        }
+
+        var msg1 = 'Рад тебя видеть! Я уже настроился на твою волну — кидай любую идею, задачу, фото или вопрос, разберёмся вместе за пару секунд.';
+        var msg2 = 'Готов поболтать, решить задачу, приготовить ужин или придумать крутой проект. Нажми на любую карточку или напиши мне в чат!';
+        var welcomeEl = document.getElementById('live-welcome-msg');
+        function typeMessage(text, idx) {
+            if (idx <= text.length) {
+                welcomeEl.innerText = text.slice(0, idx);
+                setTimeout(function() { typeMessage(text, idx + 1); }, 18);
+            }
+        }
+        setTimeout(function() {
+            typeMessage(msg1, 1);
+            setTimeout(function() {
+                welcomeEl.style.opacity = '0';
+                setTimeout(function() { welcomeEl.style.opacity = '1'; typeMessage(msg2, 1); }, 400);
+            }, 6000);
+        }, 850);
 
         var tg = window.Telegram && window.Telegram.WebApp;
         if (tg) {
@@ -383,31 +423,60 @@
             }
         }
 
-        var d = new Date(); d.setDate(d.getDate() + 7);
-        var m = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-        document.getElementById('trial-end-date').innerText = 'До ' + d.getDate() + ' ' + m[d.getMonth()];
+        var endD = new Date(); endD.setDate(endD.getDate() + 7);
+        var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+        var dateStr = 'До ' + endD.getDate() + ' ' + months[endD.getMonth()];
+        document.getElementById('trial-until-text').innerText = dateStr;
+        document.getElementById('trial-end-date').innerText = dateStr;
 
-        function openScreen(name, withSplash) {
-            if (withSplash) {
-                if (name === 'tariffs') showSplash('Подписка', 'Выбери свой уровень доступа', 'biz_vip', 650);
-                if (name === 'catalog') showSplash('Каталог', 'Все возможности Мимзика', 'code', 650);
-                if (name === 'home') showSplash('Главная', 'Твой AI-ассистент', 'main', 550);
-                if (name === 'profile') showSplash('Профиль', 'Личные настройки и кристаллы', 'main', 550);
-            }
+        function openScreen(name, splashType) {
+            if (splashType === 'sub') showSubscriptionSplash();
             document.querySelectorAll('.tab-screen').forEach(function(s) { s.classList.remove('active'); });
             document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
             document.getElementById('screen-' + name).classList.add('active');
             var pb = document.getElementById('top-profile-btn');
             if (name === 'profile') { pb.classList.add('active'); } else { pb.classList.remove('active'); var n = document.getElementById('tab-' + name); if (n) n.classList.add('active'); }
-            document.body.className = 'theme-' + name;
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        function toggleExpertMode() {
+            var isExp = document.body.classList.contains('mode-expert');
+            document.body.className = isExp ? '' : 'mode-expert';
+            document.getElementById('card-expert-mode').classList.toggle('expert-active', !isExp);
+            document.getElementById('card-biz-mode').classList.remove('biz-active');
+            document.getElementById('active-mode-pill').innerText = !isExp ? 'Эксперт-режим ✕' : '';
+            document.getElementById('expert-card-desc').innerText = !isExp ? 'Активен! Глубокий анализ и точные ответы' : 'Свободный ИИ-чат с глубоким разбором и сменой стиля';
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function toggleBusinessMode() {
+            var isBiz = document.body.classList.contains('mode-business');
+            document.body.className = isBiz ? '' : 'mode-business';
+            document.getElementById('card-biz-mode').classList.toggle('biz-active', !isBiz);
+            document.getElementById('card-expert-mode').classList.remove('expert-active');
+            document.getElementById('active-mode-pill').innerText = !isBiz ? 'Бизнес-режим ✕' : '';
+            document.getElementById('biz-card-desc').innerText = !isBiz ? 'Активен! Маркетплейсы, стратегия и продажи' : 'Маркетплейсы, продажи и деловой стиль интерфейса';
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function resetThemeMode() {
+            document.body.className = '';
+            document.getElementById('card-expert-mode').classList.remove('expert-active');
+            document.getElementById('card-biz-mode').classList.remove('biz-active');
+        }
+
+        function setVipTheme(theme, el) {
+            document.querySelectorAll('.v-chip').forEach(function(c) { c.classList.remove('active'); });
+            el.classList.add('active');
+            document.body.className = theme === 'default' ? '' : 'mode-' + theme;
+            document.getElementById('prof-vip-badge').style.display = theme === 'default' ? 'none' : 'inline-block';
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
         function setAddressStyle(el) {
             document.querySelectorAll('.s-chip').forEach(function(c) { c.classList.remove('active'); });
             el.classList.add('active');
-            var tg = window.Telegram && window.Telegram.WebApp;
             if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
@@ -416,28 +485,13 @@
             document.querySelectorAll('.skill-row').forEach(function(r) { r.style.display = r.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; });
         }
 
-        function triggerTool(id, name, role) {
-            var tg = window.Telegram && window.Telegram.WebApp;
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-            showSplash(name, 'Запускаю режим в чате...', role || 'main', 650, function() {
-                if (tg) {
-                    tg.sendData(JSON.stringify({ action: 'select_tool', tool: id, name: name }));
-                    tg.close();
-                }
-            });
+        function triggerTool(id, name) {
+            var mode = document.body.classList.contains('mode-expert') ? 'expert' : (document.body.classList.contains('mode-business') ? 'business' : 'standard');
+            if (tg) { if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); tg.sendData(JSON.stringify({ action: 'select_tool', tool: id, name: name, mode: mode })); tg.close(); }
         }
 
         function buyPlan(plan, stars) {
-            var tg = window.Telegram && window.Telegram.WebApp;
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            var title = plan === 'premium' ? 'Тариф PREMIUM' : 'Тариф PRO';
-            var role = plan === 'premium' ? 'biz_vip' : 'biz_pro';
-            showSplash(title, 'Открываю оплату ' + stars + ' Stars...', role, 700, function() {
-                if (tg) {
-                    tg.sendData(JSON.stringify({ action: 'buy_plan', plan: plan, stars: stars }));
-                    tg.close();
-                }
-            });
+            if (tg) { if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); tg.sendData(JSON.stringify({ action: 'buy_plan', plan: plan, stars: stars })); tg.close(); }
         }
     </script>
 </body>
