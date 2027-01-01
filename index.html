@@ -9,54 +9,60 @@
 button:focus,button:active,div:focus,div:active,input:focus{outline:none!important;box-shadow:none}
 body{
     padding:16px 14px 145px;min-height:100vh;overflow-x:hidden;color:#18122b;
-    background-color:#ede4fc;
+    background-color:#e2d4fc;
     background-image:
-        radial-gradient(circle at 14% 10%,rgba(168,85,247,.34) 0%,transparent 52%),
-        radial-gradient(circle at 86% 16%,rgba(236,72,153,.28) 0%,transparent 50%),
-        radial-gradient(circle at 20% 78%,rgba(124,58,237,.26) 0%,transparent 55%),
-        radial-gradient(circle at 85% 88%,rgba(244,114,182,.24) 0%,transparent 50%);
+        radial-gradient(circle at 14% 10%,rgba(147,51,234,.36) 0%,transparent 52%),
+        radial-gradient(circle at 86% 16%,rgba(236,72,153,.30) 0%,transparent 50%),
+        radial-gradient(circle at 20% 78%,rgba(124,58,237,.28) 0%,transparent 55%),
+        radial-gradient(circle at 85% 88%,rgba(244,114,182,.26) 0%,transparent 50%);
     background-attachment:fixed;
     transition:background-color .4s ease,background-image .4s ease;
 }
-body.mode-pro{
-    background-color:#eef4ff;
+body.mode-cat{
+    background-color:#ebd2e8;
     background-image:
-        radial-gradient(circle at 15% 12%,rgba(96,165,250,.44) 0%,transparent 54%),
-        radial-gradient(circle at 85% 18%,rgba(167,139,250,.40) 0%,transparent 54%),
-        radial-gradient(circle at 50% 85%,rgba(125,211,252,.36) 0%,transparent 56%);
+        radial-gradient(circle at 15% 12%,rgba(192,38,211,.34) 0%,transparent 54%),
+        radial-gradient(circle at 85% 20%,rgba(225,29,72,.26) 0%,transparent 52%),
+        radial-gradient(circle at 45% 85%,rgba(147,51,234,.32) 0%,transparent 56%);
+}
+body.mode-pro{
+    background-color:#cfe2ff;
+    background-image:
+        radial-gradient(circle at 15% 12%,rgba(37,99,235,.48) 0%,transparent 54%),
+        radial-gradient(circle at 85% 18%,rgba(124,58,237,.44) 0%,transparent 54%),
+        radial-gradient(circle at 50% 85%,rgba(56,189,248,.42) 0%,transparent 56%);
 }
 body.mode-prem{
-    background-color:#f6ecf0;
+    background-color:#f2dce6;
     background-image:
-        radial-gradient(circle at 15% 12%,rgba(244,114,182,.28) 0%,transparent 52%),
-        radial-gradient(circle at 85% 20%,rgba(245,158,11,.22) 0%,transparent 52%),
-        radial-gradient(circle at 50% 85%,rgba(192,132,252,.26) 0%,transparent 55%);
+        radial-gradient(circle at 15% 12%,rgba(236,72,153,.36) 0%,transparent 52%),
+        radial-gradient(circle at 85% 20%,rgba(245,158,11,.32) 0%,transparent 52%),
+        radial-gradient(circle at 50% 85%,rgba(168,85,247,.34) 0%,transparent 55%);
 }
 
-/* Автоматическая обрезка водяного знака снизу без потери прозрачности */
-.no-wm{clip-path:inset(0 0 7.5% 0);-webkit-clip-path:inset(0 0 7.5% 0)}
-
+/* Стартовая вишнёво-фиолетовая заставка */
 .splash{
     position:fixed;inset:0;z-index:9999;
-    background:rgba(245,239,255,.92);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
-    background-image:radial-gradient(circle at 25% 25%,rgba(192,132,252,.28),transparent 55%),radial-gradient(circle at 75% 75%,rgba(253,230,138,.28),transparent 55%);
+    background:linear-gradient(155deg,#581c87 0%,#831843 52%,#6d28d9 100%);
     display:flex;align-items:center;justify-content:center;
-    transition:opacity .35s ease,visibility .35s ease;
+    transition:opacity .4s ease,visibility .4s ease;
 }
-.splash.sub-mode{
-    background:rgba(235,226,252,.94);
-    background-image:radial-gradient(circle at 20% 25%,rgba(59,130,246,.32),transparent 55%),radial-gradient(circle at 80% 75%,rgba(245,158,11,.28),transparent 55%);
+/* Светлая белая с сиренево-лавандовым заставка для Подписки и Профиля */
+.splash.light-mode{
+    background:#f7f3ff;
+    background-image:
+        radial-gradient(circle at 20% 20%,rgba(167,139,250,.40),transparent 58%),
+        radial-gradient(circle at 80% 80%,rgba(192,132,252,.38),transparent 58%);
 }
 .splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.sp-img{width:210px;height:210px;animation:flt 2.4s ease-in-out infinite}
+.sp-img{width:238px;height:238px;filter:drop-shadow(0 18px 36px rgba(244,114,182,.45));animation:flt 2.4s ease-in-out infinite}
 .sp-img img,.hero-m img,.sq-img img,.brand-m img{width:100%;height:100%;object-fit:contain}
 .sp-txt{
-    font-size:34px;font-weight:900;letter-spacing:-.03em;display:none;
-    background:linear-gradient(135deg,#4f46e5,#9333ea,#d97706);
+    font-size:35px;font-weight:900;letter-spacing:-.03em;display:none;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#a855f7);
     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes miniWiggle{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(-2px) rotate(4deg)}}
 @keyframes btnShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes smoothView{from{opacity:0}to{opacity:1}}
 @keyframes blinkDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -65,19 +71,26 @@ body.mode-prem{
 .tap:active{transform:scale(.97);opacity:.92}
 
 .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.brand-wrap{display:flex;align-items:center;gap:7px;padding-left:2px}
-.brand-m{width:34px;height:34px;flex-shrink:0;animation:miniWiggle 3s ease-in-out infinite}
+.brand-wrap{display:flex;align-items:center;gap:9px;padding-left:2px}
+.brand-m{
+    width:42px;height:42px;border-radius:50%;flex-shrink:0;
+    background:rgba(255,255,255,.9);
+    border:2px solid #c084fc;
+    box-shadow:0 4px 14px rgba(124,58,237,.22);
+    padding:3px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+}
 .brand{
-    font-size:27px;font-weight:900;letter-spacing:-.03em;
-    background:linear-gradient(135deg,#60a5fa 0%,#a855f7 55%,#c084fc 100%);
+    font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1;
+    background:linear-gradient(135deg,#3b82f6 0%,#7c3aed 55%,#a855f7 100%);
     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 12px rgba(168,85,247,.5));
+    filter:drop-shadow(0 0 12px rgba(124,58,237,.45));
 }
 .hdr-right{display:flex;align-items:center;gap:9px}
 .circle-btn{
     width:40px;height:40px;border-radius:50%;
-    background:rgba(255,255,255,.78);backdrop-filter:blur(22px);
-    border:1.5px solid #fff;box-shadow:0 4px 14px rgba(109,40,217,.12);
+    background:rgba(255,255,255,.82);backdrop-filter:blur(22px);
+    border:1.5px solid #fff;box-shadow:0 4px 14px rgba(109,40,217,.14);
     display:flex;align-items:center;justify-content:center;
     font-size:12.5px;font-weight:800;color:#7c3aed;cursor:pointer;
     transition:background .2s ease,color .2s ease;
@@ -85,18 +98,17 @@ body.mode-prem{
 .circle-btn.active{background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff}
 
 .panel{
-    background:rgba(255,255,255,.58);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
-    border:1.5px solid rgba(255,255,255,.9);
-    box-shadow:0 12px 30px rgba(109,40,217,.08);
+    background:rgba(255,255,255,.76);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+    border:1.5px solid #fff;
+    box-shadow:0 14px 32px rgba(109,40,217,.11);
     border-radius:30px;padding:18px;margin-bottom:16px;
 }
 .hflex{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
 .gh1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.12;color:#18122b}
 .hero-m{width:158px;height:158px;flex-shrink:0;animation:flt 3.2s ease-in-out infinite}
-.hcopy{min-height:58px;font-size:13.8px;color:#3f355c;font-weight:500;line-height:1.45;margin-bottom:14px;transition:opacity .4s ease}
-.hcopy.fb{opacity:0}
+.hcopy{min-height:66px;font-size:13.6px;color:#3f355c;font-weight:500;line-height:1.45;margin-bottom:14px}
 
-.ebox{background:rgba(255,255,255,.74);border:1.5px solid rgba(255,255,255,.92);border-radius:22px;padding:14px;margin-bottom:14px}
+.ebox{background:rgba(255,255,255,.86);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:14px}
 .etop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
 .ibadge{white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:12px}
 .tunt{font-size:10.5px;font-weight:700;color:#6d28d9;margin-top:4px;text-align:right}
@@ -104,9 +116,9 @@ body.mode-prem{
 .trk{width:100%;height:7px;background:rgba(124,58,237,.14);border-radius:8px;overflow:hidden;margin-bottom:12px}
 .fil{width:12%;min-width:18px;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:8px}
 .u3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.up{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:#524675}
+.up{background:rgba(255,255,255,.96);border:1px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:#524675}
 .up b{color:#18122b;font-size:15px;font-weight:800}
-.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.86);border:1.5px solid rgba(168,85,247,.38);font-size:12px;font-weight:700;color:#6d28d9;white-space:nowrap;cursor:pointer}
+.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:#fff;border:1.5px solid rgba(168,85,247,.38);font-size:12px;font-weight:700;color:#6d28d9;white-space:nowrap;cursor:pointer}
 
 .mbtn{
     width:100%;padding:15px 14px;border:1.5px solid rgba(255,255,255,.92);border-radius:26px;
@@ -125,11 +137,11 @@ body.mode-prem{
 }
 
 .idea-hero{
-    background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(243,232,255,.78));
-    backdrop-filter:blur(26px);border:1.5px solid rgba(168,85,247,.48);
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(26px);border:1.5px solid #fff;
     border-radius:26px;padding:16px;margin-bottom:20px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    cursor:pointer;
+    cursor:pointer;box-shadow:0 10px 24px rgba(109,40,217,.08);
 }
 .idea-pill{display:inline-block;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;letter-spacing:.04em;margin-bottom:5px}
 .idea-main{font-size:14px;font-weight:700;color:#18122b;line-height:1.32}
@@ -139,37 +151,40 @@ body.mode-prem{
 
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px}
 .sq{
-    min-height:216px;border-radius:28px;padding:15px 13px 8px;
-    background:rgba(255,255,255,.62);backdrop-filter:blur(26px);
-    border:1.5px solid rgba(255,255,255,.92);
+    min-height:218px;border-radius:28px;padding:15px 13px 8px;
+    border:1.5px solid rgba(255,255,255,.65);
     display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+    color:#fff;box-shadow:0 12px 24px rgba(24,18,43,.14);
 }
-.sq-blue{background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(224,231,255,.76))}
-.sq-warm{background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(254,243,199,.72))}
-.sq-mint{background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(220,252,231,.70))}
-.sq-pink{background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(252,231,243,.78))}
+.sq-c1{background:linear-gradient(145deg,#4f46e5,#7c3aed)}
+.sq-c2{background:linear-gradient(145deg,#f59e0b,#f43f5e)}
+.sq-c3{background:linear-gradient(145deg,#0284c7,#10b981)}
+.sq-c4{background:linear-gradient(145deg,#a21caf,#ec4899)}
 .sqt{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
-.sqd{font-size:11.8px;color:#4a3f6b;font-weight:500;line-height:1.34;margin-top:5px}
-.sq-img{align-self:flex-end;width:120px;height:120px;margin:0 -4px -2px 0}
-.sq-img img{transform:scale(1.14)}
-.sq-study-lift{margin-top:-8px;margin-bottom:6px;width:128px;height:128px}
+.sq .static-arr{color:#fff}
+.sqd{font-size:11.8px;color:rgba(255,255,255,.92);font-weight:500;line-height:1.34;margin-top:5px}
+.sq-img{align-self:flex-end;width:118px;height:118px;margin:2px -2px -2px 0}
+.sq-img img{transform:scale(1.06)}
 
-.mcard{min-height:198px;border-radius:28px;padding:14px 13px 10px;background:rgba(255,255,255,.68);backdrop-filter:blur(26px);border:1.5px solid rgba(192,132,252,.62);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-.bprem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
-.bpro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:5px}
-.bfree{display:inline-block;background:rgba(124,58,237,.1);color:#6d28d9;font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:7px}
+.mcard{min-height:146px;border-radius:26px;padding:16px 14px;background:rgba(255,255,255,.84);backdrop-filter:blur(26px);border:1.5px solid #fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 10px 22px rgba(109,40,217,.08)}
+.mcard-prem{background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(252,231,243,.9))}
+.mcard-pro{background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(224,231,255,.9))}
+.mcard .sqd{color:#4a3f6b}
+.bprem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
+.bpro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
+.bfree{display:inline-block;background:rgba(124,58,237,.12);color:#6d28d9;font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:7px}
 
-.sfield{width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.74);backdrop-filter:blur(22px);font-size:14.5px;font-weight:500;color:#18122b}
+.sfield{width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;border:1.5px solid #fff;background:rgba(255,255,255,.86);backdrop-filter:blur(22px);font-size:14.5px;font-weight:500;color:#18122b}
 .sfield::placeholder{color:#6e6291}
 .cg{margin-top:22px}
 .cgh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.cat-mascot-free{width:78px;height:78px;flex-shrink:0}
+.cat-mascot-free{width:94px;height:94px;flex-shrink:0}
 .cat-mascot-free img{width:100%;height:100%;object-fit:contain}
 .slist{display:flex;flex-direction:column;gap:8px}
-.srow{background:rgba(255,255,255,.68);backdrop-filter:blur(22px);border:1.5px solid rgba(255,255,255,.92);border-radius:20px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:600;color:#18122b;cursor:pointer}
-.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.62);border:1.5px solid rgba(255,255,255,.92);color:#6d28d9;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.srow{background:rgba(255,255,255,.84);backdrop-filter:blur(22px);border:1.5px solid #fff;border-radius:20px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:600;color:#18122b;cursor:pointer}
+.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.76);border:1.5px solid #fff;color:#6d28d9;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.58);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.92);border-radius:24px;padding:5px;margin-bottom:16px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.70);backdrop-filter:blur(20px);border:1.5px solid #fff;border-radius:24px;padding:5px;margin-bottom:16px}
 .swb{padding:11px 8px;border:none;border-radius:19px;background:transparent;color:#524675;cursor:pointer;text-align:center;transition:all .25s ease}
 .swb.active{
     background:linear-gradient(120deg,#2563eb,#60a5fa,#7c3aed,#3b82f6);
@@ -179,8 +194,8 @@ body.mode-prem{
     background:linear-gradient(120deg,#9333ea,#ec4899,#f59e0b,#c084fc);
     background-size:240% 240%;animation:btnShimmer 3s ease infinite;color:#fff;
 }
-.wcard{background:rgba(255,255,255,.68);backdrop-filter:blur(28px);border:1.5px solid rgba(255,255,255,.94);border-radius:30px;padding:20px 18px;margin-bottom:18px;animation:smoothView .24s ease}
-.wcard.vg{border:1.5px solid rgba(236,72,153,.42);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(252,231,243,.50),rgba(254,243,199,.42))}
+.wcard{background:rgba(255,255,255,.80);backdrop-filter:blur(28px);border:1.5px solid #fff;border-radius:30px;padding:20px 18px;margin-bottom:18px;animation:smoothView .24s ease}
+.wcard.vg{border:1.5px solid rgba(236,72,153,.45);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(252,231,243,.60),rgba(254,243,199,.48))}
 .rib-pro{display:inline-block;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin-bottom:10px}
 .rib-prem{display:inline-block;background:linear-gradient(135deg,#9333ea,#ec4899,#f59e0b);color:#fff;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:12px;margin-bottom:10px;max-width:100%}
 
@@ -192,37 +207,42 @@ body.mode-prem{
 .p-val{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .p-sub{font-size:11px;opacity:.82;margin-top:2px}
 
-.prem-price-box{background:rgba(255,255,255,.78);border:1.5px solid rgba(236,72,153,.35);border-radius:22px;padding:16px;margin:14px 0;text-align:center}
+.prem-price-box{background:rgba(255,255,255,.86);border:1.5px solid rgba(236,72,153,.35);border-radius:22px;padding:16px;margin:14px 0;text-align:center}
 .stars-pay-btn{width:100%;margin-top:9px;padding:13px;border:1.5px solid rgba(255,255,255,.35);border-radius:26px;background:#181524;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px}
-.star-2x{width:26px;height:26px;object-fit:contain;vertical-align:middle;margin-left:1px}
+.star-2x{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-left:1px}
 
 .clist{list-style:none;margin:14px 0}.clist li{font-size:13.2px;color:#18122b;font-weight:500;margin-bottom:8px;display:flex;gap:8px;line-height:1.35}
-.wacc{background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.94);border-radius:18px;padding:13px 15px;margin-bottom:12px;cursor:pointer;color:#18122b}
+.wacc{background:rgba(255,255,255,.88);border:1.5px solid #fff;border-radius:18px;padding:13px 15px;margin-bottom:10px;cursor:pointer;color:#18122b}
 .waccb{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,.12);font-size:12.5px;color:#3f355c;line-height:1.6}
 .wacc.open .waccb{display:block}
 .t10{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .t10c{background:#fff;border:1px solid rgba(192,132,252,.45);border-radius:13px;padding:8px 10px;font-size:11.5px;font-weight:600;color:#18122b;display:flex;justify-content:space-between;cursor:pointer}
 
 .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.pack-card{background:rgba(255,255,255,.94);border:1.5px solid rgba(168,85,247,.38);border-radius:18px;padding:11px 8px;text-align:center;cursor:pointer}
+.pack-card{background:#fff;border:1.5px solid rgba(168,85,247,.38);border-radius:18px;padding:11px 8px;text-align:center;cursor:pointer}
 .pack-card.hit{border-color:#9333ea;background:linear-gradient(180deg,#fff,#f3e8ff)}
 
-.tg-demo{background:rgba(235,228,252,.9);border:1.5px solid #fff;border-radius:22px;padding:12px}
-.tg-msg-u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:12.5px;line-height:1.38;max-width:88%;margin-left:auto;margin-bottom:8px;animation:smoothView .22s ease}
-.tg-msg-b{background:#fff;color:#18122b;padding:10px 12px;border-radius:16px 16px 16px 4px;font-size:12.5px;line-height:1.42;max-width:95%}
+.tg-demo{background:rgba(235,228,252,.94);border:1.5px solid #fff;border-radius:22px;padding:12px;margin-bottom:10px}
+.chat-row-u{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.chat-row-b{display:flex;align-items:flex-end;justify-content:flex-start;gap:8px}
+.av-u{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid #fff}
+.av-b{width:36px;height:36px;border-radius:50%;background:#fff;padding:2px;flex-shrink:0;border:1.5px solid #c084fc;overflow:hidden}
+.av-b img{width:100%;height:100%;object-fit:contain}
+.tg-msg-u{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;padding:9px 12px;border-radius:16px 16px 4px 16px;font-size:12.5px;line-height:1.38;max-width:80%}
+.tg-msg-b{background:#fff;color:#18122b;padding:10px 12px;border-radius:16px 16px 16px 4px;font-size:12.5px;line-height:1.42;max-width:84%}
 .typing-dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7c3aed;margin:0 2px;animation:blinkDot 1.2s infinite}
 .typing-dots span:nth-child(2){animation-delay:.2s}
 .typing-dots span:nth-child(3){animation-delay:.4s}
 
 #app-wrapper.hidden-bg{display:none!important}
-.fpage{display:none;height:100dvh;overflow:hidden;padding:14px 16px 22px;flex-direction:column;justify-content:space-between;color:#18122b;animation:smoothView .22s ease}
+.fpage{display:none;position:fixed;inset:0;z-index:500;height:100dvh;overflow:hidden;padding:14px 16px 20px;flex-direction:column;justify-content:space-between;color:#18122b;background:inherit;animation:smoothView .22s ease}
 .fpage.open{display:flex}
 .fp-scroll{flex:1;overflow-y:auto;padding-bottom:8px}
-.xbtn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid #fff;color:#18122b;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0}
-.pbox{background:rgba(255,255,255,.84);backdrop-filter:blur(24px);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:10px;line-height:1.48;font-size:13px;color:#18122b}
+.xbtn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);border:1.5px solid #fff;color:#18122b;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0}
+.pbox{background:rgba(255,255,255,.88);backdrop-filter:blur(24px);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:10px;line-height:1.48;font-size:13px;color:#18122b}
 .bbtn{width:100%;padding:16px;border:none;border-radius:26px;background:#181524;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer}
 
-.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(109,40,217,.12);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
+.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(28px);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(109,40,217,.14);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
 .ntab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#524675;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s ease,color .2s ease;-webkit-user-select:none;user-select:none}
 .ntab svg{width:18px;height:18px;stroke:currentColor}
 .ntab.active{background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed}
@@ -240,7 +260,7 @@ body.mode-prem{
 </div>
 <div class="hdr-right">
 <button class="circle-btn tap" id="lang-btn" onclick="toggleLang()">RU</button>
-<button class="circle-btn tap" id="pbtn" onclick="go('profile',0)" aria-label="Профиль"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+<button class="circle-btn tap" id="pbtn" onclick="go('profile',1)" aria-label="Профиль"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
 </div>
 </div>
 
@@ -250,7 +270,7 @@ body.mode-prem{
 <div class="hflex"><div class="gh1" id="gh">Привет!</div><div class="hero-m"><img src="IMG_20261231_113641.png"></div></div>
 <div class="hcopy" id="wmsg"></div>
 <div class="ebox">
-<div class="etop"><span style="font-size:14.5px;font-weight:700;padding-top:3px" data-i18n="en_title">Энергия и кристаллы</span><div><div class="ibadge" data-i18n="trial_badge">Знакомство • 7 дней</div><div class="tunt" id="td1">До 7 января</div></div></div>
+<div class="etop"><span style="font-size:14.5px;font-weight:700;padding-top:3px" data-i18n="en_title">Энергия и кристаллы</span><div><div class="ibadge" data-i18n="trial_badge">Знакомство • 7 дней</div><div class="tunt" id="td1">До 8 января</div></div></div>
 <div class="esub"><span data-i18n="used_lbl">Использовано за период</span><span id="cr-used-txt">0 из 299 кристаллов</span></div>
 <div class="trk"><div class="fil"></div></div>
 <div class="u3"><div class="up"><span data-i18n="u_img">Картинки</span><b>0</b></div><div class="up"><span data-i18n="u_dlg">Диалоги</span><b>0</b></div><div class="up"><span data-i18n="u_avl">Доступно</span><b style="color:#7c3aed">299</b></div></div>
@@ -266,10 +286,10 @@ body.mode-prem{
 
 <div class="sh" data-i18n="my_super">Мои супер возможности</div>
 <div class="g2">
-<div class="sq sq-blue tap" onclick="openFeat('study')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_study_t">Учёба</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_study_d">Задачи по фото, объяснение тем и экзамены</div></div><div class="sq-img sq-study-lift"><img src="AIRetouch_20261231_231502422.png" class="no-wm"></div></div>
-<div class="sq sq-warm tap" onclick="openFeat('food')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_food_t">Повар и кухня</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_food_d">Рецепты, меню на неделю и праздничный стол</div></div><div class="sq-img"><img src="AIRetouch_20261231_231714721.png" class="no-wm"></div></div>
-<div class="sq sq-mint tap" onclick="openFeat('apps')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_apps_t">Сайты и приложения</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_apps_d">Соберу сайт, напишу код или Telegram-бота</div></div><div class="sq-img"><img src="file_00000000632c920a9f9abd4dd13c5f63.png"></div></div>
-<div class="sq sq-pink tap" onclick="go('catalog',0)"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_more_t">Ещё больше возможностей</div><span class="static-arr">→</span></div><div class="sqd" data-i18n="f_more_d">Перейди в Каталог — там более 599+ задач и функций</div></div><div class="sq-img"><img src="file_00000000d7849210a070e32203b3285c.png"></div></div>
+<div class="sq sq-c1 tap" onclick="openFeat('study')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_study_t">Учёба</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_study_d">Задачи по фото, объяснение тем и экзамены</div></div><div class="sq-img"><img src="AIRetouch_20261231_231502422.png"></div></div>
+<div class="sq sq-c2 tap" onclick="openFeat('food')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_food_t">Повар и кухня</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_food_d">Рецепты, меню на неделю и праздничный стол</div></div><div class="sq-img"><img src="AIRetouch_20261231_231714721.png"></div></div>
+<div class="sq sq-c3 tap" onclick="openFeat('apps')"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_apps_t">Сайты и приложения</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="f_apps_d">Соберу сайт, напишу код или Telegram-бота</div></div><div class="sq-img"><img src="file_00000000632c920a9f9abd4dd13c5f63.png"></div></div>
+<div class="sq sq-c4 tap" onclick="go('catalog',0)"><div><div class="sqt"><div style="font-size:16px;font-weight:800" data-i18n="f_more_t">Ещё больше возможностей</div><span class="static-arr">→</span></div><div class="sqd" data-i18n="f_more_d">Перейди в Каталог — там более 599+ задач и функций</div></div><div class="sq-img"><img src="file_00000000363491f4a9b98ae117555bf9.png"></div></div>
 </div>
 </div>
 
@@ -277,10 +297,10 @@ body.mode-prem{
 <div id="s-catalog" class="scr">
 <div class="sh" data-i18n="main_modes">Главные режимы</div>
 <div class="g2" style="margin-bottom:20px">
-<div class="mcard sq-warm tap" onclick="openPromo('premium')"><div class="bprem">PREMIUM</div><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_biz_t">Мимзик для бизнеса</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_biz_d">Личный маркетолог: карточки WB/Ozon, воронки и рост продаж</div><div class="sq-img" style="width:98px;height:98px"><img src="AIRetouch_20261231_232332988.png" class="no-wm"></div></div>
-<div class="mcard sq-blue tap" onclick="openPromo('pro')"><div class="bpro">PRO</div><div style="display:flex;justify-content:space-between"><div style="font-size:16px;font-weight:800" data-i18n="m_exp_t">Мимзик Эксперт</div><span class="static-arr">↗</span></div><div class="sqd" data-i18n="m_exp_d">Глубокий разбор сложных задач, таблиц и документов</div><div class="sq-img" style="width:98px;height:98px"><img src="file_00000000d7849210a070e32203b3285c.png"></div></div>
+<div class="mcard mcard-prem tap" onclick="openPromo('premium')"><div><span class="bprem">PREMIUM</span><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px"><div style="font-size:16px;font-weight:800" data-i18n="m_biz_t">Мимзик для бизнеса</div><span class="static-arr">↗</span></div></div><div class="sqd" data-i18n="m_biz_d">Личный маркетолог: карточки WB/Ozon, воронки и рост продаж</div></div>
+<div class="mcard mcard-pro tap" onclick="openPromo('pro')"><div><span class="bpro">PRO</span><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px"><div style="font-size:16px;font-weight:800" data-i18n="m_exp_t">Мимзик Эксперт</div><span class="static-arr">↗</span></div></div><div class="sqd" data-i18n="m_exp_d">Глубокий разбор сложных задач, таблиц и документов</div></div>
 </div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:11px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.72);padding:4px 9px;border-radius:10px;white-space:nowrap" data-i18n="tasks_cnt">599+ задач</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:11px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.78);padding:4px 9px;border-radius:10px;white-space:nowrap" data-i18n="tasks_cnt">599+ задач</span></div>
 <input type="text" class="sfield" id="qinp" placeholder="Быстрый поиск по возможностям..." oninput="renderCat(this.value)">
 <div id="cbox"></div>
 </div>
@@ -302,7 +322,7 @@ body.mode-prem{
 <div class="p-tile" id="pro-t-w" onclick="selProPer('week')">
 <div class="p-name" data-i18n="per_w">Неделя</div>
 <div class="p-val">499 ₽</div>
-<div class="p-sub" id="pro-w-until">До 7 января</div>
+<div class="p-sub" id="pro-w-until">До 8 января</div>
 </div>
 <div class="p-tile sel" id="pro-t-m" onclick="selProPer('month')">
 <span class="p-badge-best" data-i18n="best_lbl">выгодно</span>
@@ -356,15 +376,25 @@ body.mode-prem{
 <!-- ЭКРАН 4: ПРОФИЛЬ -->
 <div id="s-profile" class="scr">
 <div class="panel">
-<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="hero-m" style="width:94px;height:94px;animation:none"><img src="IMG_20261231_113641.png"></div><div><div style="font-size:21px;font-weight:800;letter-spacing:-.02em" id="pun">Пользователь</div><div style="font-size:13px;color:#7c3aed;font-weight:600" id="pui"></div></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-<div style="background:rgba(255,255,255,.84);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_sub">Подписка</div><div style="font-size:12.5px;font-weight:700;color:#7c3aed;white-space:nowrap" data-i18n="trial_badge">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#9333ea;font-weight:600;margin-top:2px" id="td2">До 7 января</div></div>
-<div style="background:rgba(255,255,255,.84);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_bal">Баланс</div><div style="font-size:14.5px;font-weight:800;color:#9333ea" data-i18n="prof_cr">299 Кристаллов</div><div style="font-size:11.5px;color:#524675" data-i18n="prof_act">Активен</div></div>
+<div style="text-align:center;padding:8px 0 16px">
+<div style="font-size:23px;font-weight:800;letter-spacing:-.02em;color:#18122b" id="pun">Пользователь</div>
+<div style="font-size:13.5px;color:#7c3aed;font-weight:600;margin-top:3px" id="pui"></div>
 </div>
-<button class="mbtn tap" onclick="go('tariffs',1)" style="margin-bottom:16px" data-i18n="manage_sub">Управлять подпиской →</button>
-<div style="background:rgba(255,255,255,.74);border:1.5px solid #fff;border-radius:20px;padding:14px;font-size:12.5px;color:#3f355c;line-height:1.5" id="prof-info">
-<b style="color:#18122b">Как работает энергия и кристаллы:</b><br>
-На 7 дней знакомства тебе начислено <b>299 кристаллов</b>. Днём (08:00–22:59) заряд тратится до 25 кристаллов за сеанс, после чего Мимзик 1 час заряжается у розетки, а с 23:00 до 07:59 стоит на ночной зарядке. В подписке <b>PRO</b> — 350 кристаллов каждую неделю без пауз, а в <b>PREMIUM</b> — полный безлимит 24/7!
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+<div style="background:rgba(255,255,255,.88);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_sub">Подписка</div><div style="font-size:12.5px;font-weight:700;color:#7c3aed;white-space:nowrap" data-i18n="trial_badge">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#9333ea;font-weight:600;margin-top:2px" id="td2">До 8 января</div></div>
+<div style="background:rgba(255,255,255,.88);border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_bal">Баланс</div><div style="font-size:14.5px;font-weight:800;color:#9333ea" data-i18n="prof_cr">299 Кристаллов</div><div style="font-size:11.5px;color:#524675" data-i18n="prof_act">Активен</div></div>
+</div>
+<button class="mbtn tap" onclick="go('tariffs',1)" data-i18n="manage_sub">Управлять подпиской →</button>
+</div>
+
+<div class="panel" style="margin-top:14px" id="prof-info">
+<div style="font-size:16px;font-weight:800;color:#18122b;margin-bottom:10px">Как работает энергия и кристаллы</div>
+<div style="font-size:13px;color:#3f355c;line-height:1.55">
+• <b>Стартовый запас:</b> на 7 дней знакомства начисляется <b>299 кристаллов</b>.<br>
+• <b>Дневной режим (08:00–22:59):</b> за один сеанс расходуется до 25 кристаллов, после чего Мимзик 1 час заряжается у розетки.<br>
+• <b>Ночная станция (23:00–07:59):</b> бесплатный режим отдыхает на ночной зарядке до утра.<br>
+• <b>Подписка PRO:</b> 350 кристаллов каждую неделю без 1-часовых и ночных пауз + докупка пакетов.<br>
+• <b>Подписка PREMIUM:</b> абсолютный безлимит 24/7 без кристаллов и процентов зарядки.
 </div>
 </div>
 </div>
@@ -377,10 +407,10 @@ body.mode-prem{
 </div>
 </div>
 
-<!-- ПОЛНОЭКРАННАЯ СТРАНИЦА (кнопка закреплена снизу, не уезжает за экран) -->
+<!-- ПОЛНОЭКРАННАЯ СТРАНИЦА -->
 <div class="fpage" id="fp"><div class="fp-scroll" id="fpb"></div><div style="padding-top:10px" id="fpf"></div></div>
 <script>
-setTimeout(function(){document.getElementById('sp').classList.add('hidden')},800);
+setTimeout(function(){document.getElementById('sp').classList.add('hidden')},900);
 
 (function(){
     var p='https:'+'//';
@@ -395,22 +425,19 @@ setTimeout(function(){document.getElementById('sp').classList.add('hidden')},800
     document.head.appendChild(s);
 })();
 
-var tg=null,curLang='ru',userFirst='';
+var tg=null,curLang='ru',userFirst='',userInitial='Я';
 var ST={
     m:'IMG_20261231_113641.png',
     study:'AIRetouch_20261231_231502422.png',
     food:'AIRetouch_20261231_231714721.png',
-    biz:'AIRetouch_20261231_232332988.png',
     apps:'file_00000000632c920a9f9abd4dd13c5f63.png',
     docs:'file_00000000a27491f4ac004a3aed050148.png',
     home:'file_00000000169c91f4aba05e748b0d358d.png',
     sport:'file_000000005c7c9243ad8cfcc4bb476b44.png',
     lang:'file_0000000041089210a6197c821a0fb0f5.png',
     art:'file_000000002590920a9fed75a0777db03d.png',
-    rem:'file_00000000d7849210a070e32203b3285c.png',
-    pic:'file_0000000077489212ae8ff6e69f88cbbd.png'
+    rem:'file_00000000d7849210a070e32203b3285c.png'
 };
-function isWM(src){return src&&src.indexOf('AIRetouch_')!==-1}
 
 window.initMimzikTG=function(){
     tg=window.Telegram&&window.Telegram.WebApp;
@@ -419,47 +446,30 @@ window.initMimzikTG=function(){
     var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
     if(u){
         userFirst=u.first_name||'';
+        if(userFirst)userInitial=userFirst.charAt(0).toUpperCase();
         var fn=[u.first_name,u.last_name].filter(Boolean).join(' ');
-        if(userFirst)document.getElementById('gh').innerText=(curLang==='en'?'Hello, ':'Привет, ')+userFirst+'!';
+        if(userFirst)document.getElementById('gh').innerText=(curLang==='en'?'Hi, ':'Привет, ')+userFirst+'!';
         if(fn)document.getElementById('pun').innerText=fn;
         if(u.username)document.getElementById('pui').innerText='@'+u.username;
     }
 };
 if(window.Telegram&&window.Telegram.WebApp)window.initMimzikTG();
 
-var M_RU=[
-    'Рад тебя видеть! Кидай любую идею, задачу, фото или вопрос — разберёмся вместе за пару секунд.',
-    'Сфотографируй страницу учебника или задачу — я подробно объясню решение простыми словами.',
-    'Не знаешь, что приготовить? Подберу вкусное блюдо, меню на неделю и список покупок.',
-    'Нужен сайт, код или Telegram-бот? Опиши задачу, и я соберу рабочий вариант.',
-    'Переведу любой текст, письмо или вывеску с сохранением живого смысла.',
-    'Помогу написать красивое поздравление, пост для соцсетей или деловое письмо.',
-    'Хочешь навести порядок в делах? Составим чёткий план на день без лишней суеты.',
-    'Составлю программу тренировок дома или в зале и помогу посчитать калории.',
-    'Выбирай любую карточку ниже или напиши мне прямо в чат — я всегда на связи!'
-];
-var M_EN=[
-    'Glad to see you! Send any idea, task, photo or question — we will solve it together in seconds.',
-    'Take a photo of a textbook page or problem — I will explain every step in simple words.',
-    'Not sure what to cook? I will pick a tasty dish, weekly meal plan and grocery list.',
-    'Need a website, script or Telegram bot? Describe your idea and I will build a working version.',
-    'I will translate any text, email or sign while keeping the natural tone.',
-    'I will help write a warm greeting, social post or business letter.',
-    'Want to organize your day? Let us build a clear schedule without stress.',
-    'I will create a home or gym workout plan and calculate your calories.',
-    'Pick any card below or message me directly in chat — I am always online!'
-];
-var mi=0,we=document.getElementById('wmsg');
-we.innerText=M_RU[0];
-setInterval(function(){
-    we.classList.add('fb');
-    setTimeout(function(){
-        var arr=curLang==='en'?M_EN:M_RU;
-        mi=(mi+1)%arr.length;
-        we.innerText=arr[mi];
-        we.classList.remove('fb');
-    },380);
-},5000);
+var WELCOME_RU='Рад тебя видеть! Я помогу решить задачу по фото, подобрать рецепт, написать код или составить план на день. На старт у тебя есть 299 кристаллов — а если захочешь общаться 24/7 без ожидания, советую подключить подписку PRO или полный безлимит PREMIUM.';
+var WELCOME_EN='Glad to see you! I can solve photo tasks, pick recipes, write code or plan your day. You start with 299 crystals — and if you want 24/7 access with zero wait, check out our PRO plan or full unlimited PREMIUM.';
+
+var we=document.getElementById('wmsg'),wTimer=null;
+function typeWelcome(){
+    if(wTimer)clearInterval(wTimer);
+    var txt=curLang==='en'?WELCOME_EN:WELCOME_RU,idx=0;
+    we.innerText='';
+    wTimer=setInterval(function(){
+        idx+=2;
+        we.innerText=txt.slice(0,idx);
+        if(idx>=txt.length){clearInterval(wTimer);wTimer=null;}
+    },16);
+}
+setTimeout(typeWelcome,920);
 
 var BASE_IDEAS=[
     {t:'Подбери вкусный ужин и готовый список покупок за 10 секунд',te:'Pick a tasty dinner and ready grocery list in 10 seconds',i:ST.food,id:'food',d:'Напиши, какие продукты есть дома или что хочется съесть — Мимзик составит пошаговый рецепт и список покупок.',de:'Tell me what ingredients you have at home — Mimzik will create a step-by-step recipe and grocery list.'},
@@ -471,15 +481,14 @@ var BASE_IDEAS=[
     {t:'Переведи сложный текст или письмо с сохранением живого стиля',te:'Translate complex text or emails naturally',i:ST.lang,id:'lang',d:'Вставь текст на любом языке — Мимзик сделает точный, естественный перевод и объяснит нюансы.',de:'Paste text in any language — Mimzik will deliver a natural, accurate translation.'},
     {t:'Подготовь сильное резюме и ответы на каверзные вопросы HR',te:'Prepare a strong resume and answers to HR questions',i:ST.docs,id:'docs',d:'Расскажи о своём опыте — Мимзик оформит резюме так, чтобы тебя пригласили на собеседование.',de:'Tell me about your experience — Mimzik will polish your resume for interviews.'}
 ];
-var dayIdx=Math.floor(Date.now()/86400000)%BASE_IDEAS.length;
-var todayIdea=BASE_IDEAS[dayIdx];
+var todayIdea=BASE_IDEAS[Math.floor(Date.now()/86400000)%BASE_IDEAS.length];
 document.getElementById('idea-txt').innerText=todayIdea.t;
 
 function openDailyIdea(){
     var en=curLang==='en';
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="idea-pill" style="margin:0">'+(en?'DAILY IDEA BY MIMZIK':'ИДЕЯ ДНЯ ОТ МИМЗИКА')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:154px;height:154px;margin:6px auto 12px"><img src="'+todayIdea.i+'" class="'+(isWM(todayIdea.i)?'no-wm':'')+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="width:162px;height:162px;margin:8px auto 14px"><img src="'+todayIdea.i+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:21px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.25;margin-bottom:12px">'+(en?todayIdea.te:todayIdea.t)+'</div>'+
         '<div class="pbox" style="text-align:center;font-size:13.5px">'+(en?todayIdea.de:todayIdea.d)+'</div>',
         '<button class="bbtn tap" onclick="sendTool(\''+todayIdea.id+'\',\''+(en?todayIdea.te:todayIdea.t)+'\')">'+(en?'Try now':'Попробовать')+'</button>'
@@ -515,6 +524,8 @@ var TS=[];
 (function(){
     var D=[
         {c:'Учёба',ce:'Study',sub:'Решу задачу по фото, объясню тему простыми словами и подготовлю к экзаменам',sube:'Solve tasks from photos, explain topics simply & prep for exams',img:ST.study,moreTier:'pro',
+         how:'Просто отправь фото страницы учебника, скриншот теста или напиши вопрос текстом. Мимзик разберёт условие, покажет формулы и объяснит каждый шаг простыми словами.',
+         howe:'Simply send a photo of a textbook page, test screenshot or type your question. Mimzik breaks down formulas and explains every step clearly.',
          moreDesc:'Оформите подписку PRO, чтобы открывать безлимитный разбор задач по фото, подготовку к ОГЭ/ЕГЭ и написание конспектов по любым предметам.',
          moreDesce:'Upgrade to PRO for unlimited photo problem solving, exam prep and structured study notes.',
          v:['Решить по фото:','Объяснить тему:','Подготовка к ОГЭ/ЕГЭ:','Написать сочинение:','Краткий конспект:'],
@@ -522,20 +533,17 @@ var TS=[];
          t:['Алгебра','Геометрия','Физика','Химия','Русский язык','Английский язык','История','Биология','Обществознание','Информатика','Литература','Экономика'],
          te:['Algebra','Geometry','Physics','Chemistry','Russian','English','History','Biology','Social Studies','Computer Science','Literature','Economics']},
         {c:'Кухня и рецепты',ce:'Chef & Kitchen',sub:'Подберу вкусное блюдо из того, что есть дома, и составлю меню на неделю',sube:'Pick tasty recipes from your fridge & build weekly meal plans',img:ST.food,moreTier:'pro',
+         how:'Напиши, какие продукты лежат в холодильнике или сколько у тебя времени на готовку. Мимзик выдаст точные граммовки, время и пошаговый рецепт.',
+         howe:'List what ingredients you have at home or how much time you have. Mimzik gives exact measurements and a step-by-step recipe.',
          moreDesc:'Оформите подписку PRO, чтобы составлять персональное меню на неделю, считать калории и получать готовые списки покупок.',
          moreDesce:'Upgrade to PRO for weekly meal plans, calorie tracking and smart grocery lists.',
          v:['Рецепт за 15 минут:','Что приготовить из продуктов:','Меню на неделю:','Подсчёт калорий:','Праздничный стол:'],
          ve:['15-minute recipe:','Cook from ingredients:','Weekly meal plan:','Calorie count:','Holiday table:'],
          t:['Курица и индейка','Быстрый ужин','Полезный завтрак','Паста и пицца','Крем-супы','Салаты без майонеза','Выпечка и десерты','Блюда в духовке','ПП-рацион','Рыба и морепродукты','Смузи и напитки','Список покупок'],
          te:['Chicken & Turkey','Quick Dinner','Healthy Breakfast','Pasta & Pizza','Cream Soups','Light Salads','Baking & Desserts','Oven Dishes','Healthy Diet','Fish & Seafood','Smoothies & Drinks','Grocery List']},
-        {c:'Бизнес',ce:'Business',sub:'Карточки для маркетплейсов, рекламные связки, скрипты продаж и идеи запуска',sube:'Marketplace listings, ad copy, sales scripts & launch ideas',img:ST.biz,moreTier:'premium',
-         moreDesc:'Оформите подписку PREMIUM, чтобы получить полный доступ к инструментам для бизнеса, маркетплейсов WB и Ozon, аналитике и автоворонкам.',
-         moreDesce:'Upgrade to PREMIUM for full access to business tools, marketplace SEO, sales funnels and analytics.',
-         v:['Продающая карточка:','Идея запуска:','Скрипт продаж:','Рекламный пост:','Анализ конкурентов:'],
-         ve:['Product listing:','Launch idea:','Sales script:','Ad post:','Competitor analysis:'],
-         t:['Wildberries и Ozon','Услуги и бьюти','Telegram-канал','Онлайн-обучение','Кофейня и общепит','Автотовары','Одежда и аксессуары','Товары для дома','Недвижимость','Локальный бизнес','Автоворонка в боте','Упаковка профиля'],
-         te:['Wildberries & Ozon','Beauty & Services','Telegram Channel','Online Courses','Coffee Shop','Auto Goods','Fashion & Apparel','Home Goods','Real Estate','Local Business','Bot Funnel','Profile Branding']},
         {c:'Сайты, код, приложения',ce:'Sites, Code & Apps',sub:'Соберу красивый сайт, напишу Telegram-бота, исправлю ошибку или формулу Excel',sube:'Build websites, Telegram bots, fix bugs & write Excel formulas',img:ST.apps,moreTier:'pro',
+         how:'Опиши своими словами, какой сайт, бот, скрипт или формула Excel тебе нужны — или вставь кусок кода с ошибкой. Мимзик пришлёт готовый рабочий код с комментариями.',
+         howe:'Describe in plain words what website, bot, script or Excel formula you need — or paste broken code. Mimzik delivers clean working code.',
          moreDesc:'Оформите подписку PRO, чтобы создавать готовые сайты, Telegram-ботов, скрипты на Python и сложные таблицы с формулами.',
          moreDesce:'Upgrade to PRO to build websites, Telegram bots, Python scripts and Excel automations.',
          v:['Создать под ключ:','Исправить ошибку:','Формула для таблицы:','Скрипт и автоматизация:','Дизайн и структура:'],
@@ -543,6 +551,8 @@ var TS=[];
          t:['Одностраничный сайт','Telegram-бот для заявок','Интернет-магазин','Таблица в Excel / Google','Парсер данных Python','Мини-игра в браузере','Калькулятор услуг','Анимация для сайта','SQL-запрос к базе','Подключение оплаты','Визитка специалиста','Чат-бот с ИИ'],
          te:['Landing Page','Telegram Lead Bot','Online Store','Excel / Google Sheet','Python Scraper','Browser Mini-Game','Service Calculator','Web Animation','SQL Query','Payment Integration','Portfolio Card','AI Chatbot']},
         {c:'Спорт и фитнес',ce:'Sport & Fitness',sub:'Программа тренировок дома и в зале, техника упражнений и питание для формы',sube:'Home & gym workout plans, exercise form & fitness nutrition',img:ST.sport,moreTier:'pro',
+         how:'Укажи свой рост, вес, цель и где планируешь заниматься (дома или в зале). Мимзик составит безопасный график тренировок с подходами, повторениями и питанием.',
+         howe:'Share your height, weight, goal and workout place (home or gym). Mimzik builds a safe routine with sets, reps and nutrition.',
          moreDesc:'Оформите подписку PRO для персональных программ тренировок, контроля прогресса и расчёта спортивного питания.',
          moreDesce:'Upgrade to PRO for custom workout programs, progress tracking and fitness nutrition.',
          v:['Программа тренировок:','Разбор техники:','План питания:','Восстановление:','Челлендж на 30 дней:'],
@@ -550,13 +560,17 @@ var TS=[];
          t:['Дома без тренажёров','В тренажёрном зале','Похудение и рельеф','Набор мышечной массы','Здоровая спина и осанка','Растяжка и гибкость','Бег и кардио','Пресс и кор','Питание до и после','Расчёт нормы воды','Утренняя зарядка','План для новичков'],
          te:['Home No-Equipment','Gym Workout','Fat Loss & Tone','Muscle Gain','Healthy Back & Posture','Stretching & Mobility','Running & Cardio','Abs & Core','Pre/Post Workout Food','Water Intake Calc','Morning Warmup','Beginner Plan']},
         {c:'Языки и перевод',ce:'Languages & Translation',sub:'Живой перевод текстов, деловых писем и тренировка разговорного языка',sube:'Natural translation of texts, business emails & speaking practice',img:ST.lang,moreTier:'pro',
+         how:'Вставь любой текст, письмо или сфотографируй вывеску/документ. Мимзик переведёт с сохранением живого смысла, стиля и объяснит сложные обороты.',
+         howe:'Paste any text, email or photo of a sign/document. Mimzik translates naturally while preserving tone and explaining idioms.',
          moreDesc:'Оформите подписку PRO для мгновенного перевода документов, голосовых сообщений и подготовки к собеседованиям на иностранных языках.',
          moreDesce:'Upgrade to PRO for instant document translation, voice messages and interview prep.',
          v:['Перевести на язык:','Разговорные фразы:','Деловая переписка:','Грамматика просто:','Подготовка к поездке:'],
          ve:['Translate to:','Everyday phrases:','Business email:','Simple grammar:','Travel prep:'],
          t:['Английский','Китайский','Турецкий','Испанский','Немецкий','Французский','Корейский','Японский','Итальянский','Арабский','Собеседование','Путешествия'],
          te:['English','Chinese','Turkish','Spanish','German','French','Korean','Japanese','Italian','Arabic','Job Interview','Travel']},
-        {c:'Творчество и фото',ce:'Creativity & Photo',sub:'Идеи для генерации картинок, сценарии роликов, посты и поздравления',sube:'AI image prompts, video scripts, social posts & greetings',img:ST.pic,moreTier:'premium',
+        {c:'Творчество и фото',ce:'Creativity & Photo',sub:'Идеи для генерации картинок, сценарии роликов, посты и поздравления',sube:'AI image prompts, video scripts, social posts & greetings',img:ST.art,moreTier:'premium',
+         how:'Опиши настроение, повод или идею поста. Мимзик придумает яркий текст, сценарий ролика или точный промпт для генерации красивой картинки.',
+         howe:'Describe the mood, occasion or post idea. Mimzik writes vivid copy, video scripts or detailed prompts for stunning visuals.',
          moreDesc:'Оформите подписку PREMIUM для расширенной генерации картинок, создания видеороликов и профессионального контента.',
          moreDesce:'Upgrade to PREMIUM for extended AI image generation, video creation and pro content.',
          v:['Идея для фото:','Сценарий видео:','Пост для соцсетей:','Поздравление:','Креатив:'],
@@ -564,6 +578,8 @@ var TS=[];
          t:['3D-аватарка','Обложка для YouTube','Ролик Reels / Shorts','Пост-знакомство','День рождения','Свадьба и юбилей','Идея подарка','Дизайн интерьера','Название и слоган','Сторителлинг','Стихотворение','Фотосессия'],
          te:['3D Avatar','YouTube Thumbnail','Reels / Shorts','Intro Post','Birthday Wish','Wedding & Anniversary','Gift Idea','Interior Design','Brand Name & Slogan','Storytelling','Poem','Photoshoot']},
         {c:'Дом, уют и здоровье',ce:'Home & Wellbeing',sub:'Порядок в делах, бытовые лайфхаки, антистресс и полезные привычки',sube:'Home organization, life hacks, anti-stress & healthy habits',img:ST.home,moreTier:'pro',
+         how:'Расскажи о бытовой задаче или ситуации, где нужен совет. Мимзик предложит простой пошаговый план без лишней воды.',
+         howe:'Share any household task or situation where you need advice. Mimzik suggests a clear, practical step-by-step plan.',
          moreDesc:'Оформите подписку PRO, чтобы строить персональные планы на неделю, следить за режимом и получать развёрнутые рекомендации.',
          moreDesce:'Upgrade to PRO for weekly routines, sleep habits and personalized wellbeing guides.',
          v:['Полезный план:','Бытовой совет:','Баланс и отдых:','Организация:','Поддержка:'],
@@ -571,6 +587,8 @@ var TS=[];
          t:['Быстрая уборка','Сборы в отпуск','Семейный бюджет','Режим сна','Антистресс','Уход за растениями','Выбор фильма на вечер','Полезные привычки','Разбор ситуации','Порядок в шкафу','Покупки для дома','Экономия времени'],
          te:['Quick Cleaning','Vacation Packing','Family Budget','Sleep Schedule','Anti-Stress','Plant Care','Movie Night Pick','Healthy Habits','Situation Advice','Closet Organization','Home Shopping','Time Saving']},
         {c:'Напоминания и распорядок',ce:'Reminders & Routine',sub:'Идеальный график дня, тайм-менеджмент и чек-листы под любую задачу',sube:'Daily schedules, time management & checklists for any goal',img:ST.rem,moreTier:'pro',
+         how:'Перечисли свои дела и свободное время. Мимзик расставит приоритеты и соберёт удобный чек-лист на день или неделю.',
+         howe:'List your tasks and free hours. Mimzik sets priorities and builds a clean checklist for your day or week.',
          moreDesc:'Оформите подписку PRO для умного планирования недели, расстановки приоритетов и персональных чек-листов.',
          moreDesce:'Upgrade to PRO for smart weekly planning, priority setting and custom checklists.',
          v:['График дня:','Чек-лист:','Тайм-менеджмент:','Планирование:','Фокус и цели:'],
@@ -578,16 +596,27 @@ var TS=[];
          t:['Работа из дома','Подготовка к экзамену','Недельный спринт','Утренний ритуал','Вечерняя разгрузка','Список дел в дорогу','Цель на 3 месяца','Борьба с прокрастинацией'],
          te:['Work From Home','Exam Study Plan','Weekly Sprint','Morning Routine','Evening Wind-Down','Travel Checklist','3-Month Goal','Beat Procrastination']},
         {c:'Документы и карьера',ce:'Docs & Career',sub:'Сильное резюме, проверка договоров, заявления и подготовка к интервью',sube:'Strong resumes, contract review, applications & interview prep',img:ST.docs,moreTier:'premium',
+         how:'Пришли текст договора, вакансию или расскажи о своём опыте. Мимзик выделит важные пункты, составит резюме или подготовит к собеседованию.',
+         howe:'Send a contract text, job description or your experience. Mimzik highlights key clauses, drafts resumes or preps you for interviews.',
          moreDesc:'Оформите подписку PREMIUM для работы с договорами, коммерческими предложениями и профессиональными шаблонами документов.',
          moreDesce:'Upgrade to PREMIUM for contract analysis, commercial proposals and pro templates.',
          v:['Составить документ:','Карьерный рост:','Проверка текста:','Деловой шаблон:','Переговоры:'],
          ve:['Draft document:','Career growth:','Text review:','Business template:','Negotiation:'],
          t:['Резюме специалиста','Сопроводительное письмо','Договор оказания услуг','Заявление на возврат','План роста дохода','Самопрезентация','Коммерческое предложение','Анкета клиента','Оферта для сайта','Отчёт руководителю'],
-         te:['Pro Resume','Cover Letter','Service Agreement','Refund Request','Income Growth Plan','Self-Presentation','Commercial Proposal','Client Brief','Website Terms','Manager Report']}
+         te:['Pro Resume','Cover Letter','Service Agreement','Refund Request','Income Growth Plan','Self-Presentation','Commercial Proposal','Client Brief','Website Terms','Manager Report']},
+        {c:'Бизнес',ce:'Business',sub:'Карточки для маркетплейсов, рекламные связки, скрипты продаж и идеи запуска',sube:'Marketplace listings, ad copy, sales scripts & launch ideas',img:'',moreTier:'premium',
+         how:'Укажи нишу, товар или цель запуска. Мимзик напишет продающий оффер, описание для маркетплейса или скрипт общения с клиентами.',
+         howe:'Share your niche, product or launch goal. Mimzik writes high-converting offers, marketplace descriptions or sales scripts.',
+         moreDesc:'Оформите подписку PREMIUM, чтобы получить полный доступ к инструментам для бизнеса, маркетплейсов WB и Ozon, аналитике и автоворонкам.',
+         moreDesce:'Upgrade to PREMIUM for full access to business tools, marketplace SEO, sales funnels and analytics.',
+         v:['Продающая карточка:','Идея запуска:','Скрипт продаж:','Рекламный пост:','Анализ конкурентов:'],
+         ve:['Product listing:','Launch idea:','Sales script:','Ad post:','Competitor analysis:'],
+         t:['Wildberries и Ozon','Услуги и бьюти','Telegram-канал','Онлайн-обучение','Кофейня и общепит','Автотовары','Одежда и аксессуары','Товары для дома','Недвижимость','Локальный бизнес','Автоворонка в боте','Упаковка профиля'],
+         te:['Wildberries & Ozon','Beauty & Services','Telegram Channel','Online Courses','Coffee Shop','Auto Goods','Fashion & Apparel','Home Goods','Real Estate','Local Business','Bot Funnel','Profile Branding']}
     ];
     window.CAT_META={};var n=0;
     D.forEach(function(d){
-        window.CAT_META[d.c]={ce:d.ce,sub:d.sub,sube:d.sube,img:d.img,moreTier:d.moreTier,moreDesc:d.moreDesc,moreDesce:d.moreDesce};
+        window.CAT_META[d.c]={ce:d.ce,sub:d.sub,sube:d.sube,img:d.img,how:d.how,howe:d.howe,moreTier:d.moreTier,moreDesc:d.moreDesc,moreDesce:d.moreDesce};
         d.v.forEach(function(v,vi){
             d.t.forEach(function(t,ti){
                 n++;
@@ -601,7 +630,6 @@ var TS=[];
     renderCat('');
 })();
 
-// Генератор уникального живого диалога строго под выбранный предмет/задачу
 function buildDialog(item){
     var en=curLang==='en';
     var t=en?item.topice:item.topic;
@@ -609,10 +637,10 @@ function buildDialog(item){
     if(item.cat==='Учёба'){
         return en?{
             u:'Help me with '+t+': explain the key rule and solve an example step by step!',
-            b:'Sure! Let us break down '+t+' simply:\n1) First, write down what is given and identify the main formula for '+t+'.\n2) Substitute the numbers carefully step by step.\n3) Double-check the units and final answer.\nSend a photo of your exact problem — I will solve it right away!'
+            b:'Sure! Let us break down '+t+' simply:\n1) Write down what is given and pick the main formula for '+t+'.\n2) Substitute the numbers carefully step by step.\n3) Check units and write the final answer.\nSend a photo of your problem — I will solve it right away!'
         }:{
             u:'Помоги по предмету «'+t+'»: разбери задачу по шагам и объясни правило простыми словами!',
-            b:'Конечно! Разберём тему «'+t+'» максимально понятно:\n1) Сначала выписываем «Дано» и выбираем главную формулу по теме «'+t+'».\n2) Подставляем значения по действиям без спешки.\n3) Проверяем единицы измерения и записываем точный ответ.\nПришли фото своей задачи по теме «'+t+'» — решу и распишу каждый шаг!'
+            b:'Конечно! Разберём тему «'+t+'» максимально понятно:\n1) Выписываем «Дано» и выбираем главную формулу по теме «'+t+'».\n2) Подставляем значения по действиям без спешки.\n3) Проверяем единицы измерения и записываем точный ответ.\nПришли фото своей задачи по теме «'+t+'» — решу каждый шаг!'
         };
     }
     if(item.cat==='Кухня и рецепты'){
@@ -621,7 +649,7 @@ function buildDialog(item){
             b:'Here is a foolproof recipe for '+t+':\n1) Prep fresh ingredients and preheat your pan/oven.\n2) Season with salt, pepper and herbs, cook for 12–15 minutes.\n3) Serve warm with a light garnish.\nTell me what products you have — I will adapt '+t+' for you!'
         }:{
             u:'Подбери вкусный и быстрый рецепт: «'+t+'» с точными пропорциями!',
-            b:'Лови проверенный рецепт для категории «'+t+'»:\n1) Подготовь основные ингредиенты и разогрей сковороду или духовку.\n2) Добавь специи, немного оливкового масла и готовь 12–15 минут до румяной корочки.\n3) Подавай с лёгким соусом и свежей зеленью.\nНапиши, какие продукты есть дома — подстрою «'+t+'» под твой холодильник!'
+            b:'Лови проверенный рецепт для категории «'+t+'»:\n1) Подготовь свежие ингредиенты и разогрей сковороду или духовку.\n2) Добавь специи, оливковое масло и готовь 12–15 минут до румяной корочки.\n3) Подавай с лёгким соусом и зеленью.\nНапиши, какие продукты есть дома — подстрою «'+t+'» под твой холодильник!'
         };
     }
     if(item.cat==='Спорт и фитнес'){
@@ -662,7 +690,7 @@ function renderCat(q){
     var g={};f.forEach(function(x){if(!g[x.cat])g[x.cat]=[];g[x.cat].push(x)});
     b.innerHTML=Object.keys(g).map(function(c){
         var m=window.CAT_META[c];
-        var imgH=m.img?'<div class="cat-mascot-free"><img src="'+m.img+'" class="'+(isWM(m.img)?'no-wm':'')+'"></div>':'';
+        var imgH=m.img?'<div class="cat-mascot-free"><img src="'+m.img+'"></div>':'';
         var rows=g[c].map(function(x){
             var bg=x.tier==='free'?'<span class="bfree">'+(en?'Free':'Бесплатно')+'</span>':(x.tier==='pro'?'<span class="bpro">PRO</span>':'<span class="bprem">PREMIUM</span>');
             var disp=en?x.titlee:x.title;
@@ -696,12 +724,11 @@ function toggleLang(){
     curLang=curLang==='ru'?'en':'ru';
     var en=curLang==='en';
     document.getElementById('lang-btn').innerText=curLang.toUpperCase();
-    document.getElementById('sp-t').innerText=en?'Plans':'Подписка';
-    document.getElementById('gh').innerText=userFirst?((en?'Hello, ':'Привет, ')+userFirst+'!'):(en?'Hello!':'Привет!');
+    document.getElementById('gh').innerText=userFirst?((en?'Hi, ':'Привет, ')+userFirst+'!'):(en?'Hi!':'Привет!');
     if(!document.getElementById('pui').innerText)document.getElementById('pun').innerText=en?'User':'Пользователь';
     document.getElementById('cr-used-txt').innerText=en?'0 of 299 crystals':'0 из 299 кристаллов';
     document.getElementById('idea-txt').innerText=en?todayIdea.te:todayIdea.t;
-    we.innerText=(en?M_EN:M_RU)[mi];
+    typeWelcome();
 
     var d=I18N[curLang];
     document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.innerText=d[k];});
@@ -718,8 +745,8 @@ function toggleLang(){
     document.getElementById('prem-rub-btn').innerText=en?'Pay 2 199 ₽':'Оплатить 2 199 ₽';
     document.getElementById('prem-star-btn').innerHTML=(en?'Pay with Stars • 1 499':'Оплатить звёздами • 1 499')+'<img src="IMG_20261231_152859.png" class="star-2x">';
     document.getElementById('prof-info').innerHTML=en
-        ?'<b style="color:#18122b">How energy & crystals work:</b><br>You get <b>299 crystals</b> for your 7-day trial. Daytime (08:00–22:59) uses up to 25 crystals per session followed by a 1-hour recharge, and 23:00–07:59 is night charging. <b>PRO</b> gives 350 crystals/week with zero pauses, and <b>PREMIUM</b> is 100% unlimited 24/7!'
-        :'<b style="color:#18122b">Как работает энергия и кристаллы:</b><br>На 7 дней знакомства тебе начислено <b>299 кристаллов</b>. Днём (08:00–22:59) заряд тратится до 25 кристаллов за сеанс, после чего Мимзик 1 час заряжается у розетки, а с 23:00 до 07:59 стоит на ночной зарядке. В подписке <b>PRO</b> — 350 кристаллов каждую неделю без пауз, а в <b>PREMIUM</b> — полный безлимит 24/7!';
+        ?'<div style="font-size:16px;font-weight:800;color:#18122b;margin-bottom:10px">How energy & crystals work</div><div style="font-size:13px;color:#3f355c;line-height:1.55">• <b>Trial balance:</b> <b>299 crystals</b> for 7 days.<br>• <b>Daytime (08:00–22:59):</b> up to 25 crystals per session, then 1h recharge.<br>• <b>Night station (23:00–07:59):</b> free mode rests on night charging until morning.<br>• <b>PRO Plan:</b> 350 crystals every week with zero breaks + energy top-ups.<br>• <b>PREMIUM Plan:</b> absolute 24/7 unlimited without crystals or battery limits.</div>'
+        :'<div style="font-size:16px;font-weight:800;color:#18122b;margin-bottom:10px">Как работает энергия и кристаллы</div><div style="font-size:13px;color:#3f355c;line-height:1.55">• <b>Стартовый запас:</b> на 7 дней знакомства начисляется <b>299 кристаллов</b>.<br>• <b>Дневной режим (08:00–22:59):</b> за один сеанс расходуется до 25 кристаллов, после чего Мимзик 1 час заряжается у розетки.<br>• <b>Ночная станция (23:00–07:59):</b> бесплатный режим отдыхает на ночной зарядке до утра.<br>• <b>Подписка PRO:</b> 350 кристаллов каждую неделю без 1-часовых и ночных пауз + докупка пакетов.<br>• <b>Подписка PREMIUM:</b> абсолютный безлимит 24/7 без кристаллов и процентов зарядки.</div>';
 
     selProPer(proPeriod);
     syncDates();
@@ -730,14 +757,16 @@ function toggleLang(){
 var curSubTab=1;
 function go(n,sp){
     if(sp){
-        var s=document.getElementById('sp');
-        s.classList.add('sub-mode');
+        var s=document.getElementById('sp'),en=curLang==='en';
+        s.classList.add('light-mode');
         document.getElementById('sp-w').style.display='none';
-        document.getElementById('sp-t').style.display='block';
+        var st=document.getElementById('sp-t');
+        st.innerText=n==='profile'?(en?'Profile':'Профиль'):(en?'Plans':'Подписка');
+        st.style.display='block';
         s.classList.remove('hidden');
-        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('sub-mode')},380)},520);
+        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('light-mode')},380)},540);
     }
-    document.body.className=n==='tariffs'?(curSubTab===1?'mode-pro':'mode-prem'):'';
+    document.body.className=n==='tariffs'?(curSubTab===1?'mode-pro':'mode-prem'):(n==='catalog'?'mode-cat':'');
     document.querySelectorAll('.scr').forEach(function(x){x.classList.remove('active')});
     document.querySelectorAll('.ntab').forEach(function(x){x.classList.remove('active')});
     document.getElementById('s-'+n).classList.add('active');
@@ -756,9 +785,11 @@ function swTab(i){
     document.getElementById('p2').style.display=i===2?'block':'none';
 }
 
-var savedScroll=0,typeTimer=null;
+var savedScroll=0,t1=null,t2=null;
+function clearTimers(){if(t1){clearInterval(t1);t1=null;}if(t2){clearInterval(t2);t2=null;}}
 function showFP(b,f){
-    if(typeTimer){clearInterval(typeTimer);typeTimer=null;}
+    clearTimers();
+    if(tg&&tg.expand)tg.expand();
     savedScroll=window.scrollY;
     document.getElementById('app-wrapper').classList.add('hidden-bg');
     document.getElementById('fpb').innerHTML=b;
@@ -767,7 +798,7 @@ function showFP(b,f){
     document.getElementById('fpb').scrollTop=0;
 }
 function closeFP(){
-    if(typeTimer){clearInterval(typeTimer);typeTimer=null;}
+    clearTimers();
     document.getElementById('fp').classList.remove('open');
     document.getElementById('app-wrapper').classList.remove('hidden-bg');
     window.scrollTo(0,savedScroll);
@@ -777,7 +808,7 @@ function openCatMore(cat){
     var m=window.CAT_META[cat],isP=m.moreTier==='premium',en=curLang==='en';
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="'+(isP?'bprem':'bpro')+'">'+m.moreTier.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:168px;height:168px;margin:4px auto 12px"><img src="'+(m.img||ST.m)+'" class="'+(isWM(m.img)?'no-wm':'')+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="width:168px;height:168px;margin:4px auto 12px"><img src="'+(m.img||ST.m)+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px">'+(en?m.ce:cat)+'</div>'+
         '<div class="pbox" style="text-align:center;font-size:13.5px">'+(en?m.moreDesce:m.moreDesc)+'</div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab('+(isP?2:1)+')">'+(isP?(en?'Get PREMIUM Plan →':'Оформить подписку PREMIUM →'):(en?'Get PRO Plan →':'Оформить подписку PRO →'))+'</button>'
@@ -787,10 +818,10 @@ function openCatMore(cat){
 function openEnergy(){
     var en=curLang==='en';
     showFP(
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:21px;font-weight:800;letter-spacing:-.02em">'+(en?'Energy & Crystals':'Энергия и кристаллы')+'</div><button class="xbtn" onclick="closeFP()">✕</button></div>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:21px;font-weight:800;letter-spacing:-.02em">'+(en?'Energy & Crystals':'Энергия и кристаллы')+'</div><button class="xbtn" onclick="closeFP()">✕</button></div>'+
         '<div class="pbox"><b>'+(en?'Trial • 7 days (299 crystals)':'Период знакомства • 7 дней (299 кристаллов)')+'</b><br>'+(en?'You start with <b>299 crystals</b>. Daytime (08:00–22:59) uses up to 25 crystals per session + 1h recharge, and 23:00–07:59 is night charging.':'Мы начислили тебе <b>299 кристаллов</b>. Днём (08:00–22:59) заряд расходуется до 25 кристаллов за сеанс, после чего Мимзик 1 час заряжается у розетки, а с 23:00 до 07:59 стоит на ночной зарядке.')+'</div>'+
         '<div class="pbox"><b>'+(en?'Cost & breakdown for 299 crystals:':'Расход и расчёт на 299 кристаллов:')+'</b><br>'+(en?'• Chat message — <b>1 crystal</b> (up to 299)<br>• Translation, recipe or text — <b>2 crystals</b> (up to 149)<br>• Photo problem solving — <b>4 crystals</b> (up to 74)<br>• 1 AI image — <b>15 crystals</b> (up to 19)':'• Вопрос в чате — <b>1 кристалл</b> (до 299 сообщений)<br>• Перевод, рецепт или текст — <b>2 кристалла</b> (до 149 задач)<br>• Решение задачи по фото — <b>4 кристалла</b> (до 74 задач)<br>• Генерация 1 картинки — <b>15 кристаллов</b> (до 19 картинок)')+'</div>'+
-        '<div class="pbox"><b>'+(en?'Energy Top-Ups (PRO members only):':'Пополнение энергии (доступно с подпиской PRO):')+'</b><div class="pack-grid"><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">299 ₽</div></div><div class="pack-card hit" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">1 099 ₽</div></div></div></div>',
+        '<div class="wacc" onclick="this.classList.toggle(\'open\')"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700"><div>'+(en?'Energy Top-Ups':'Пополнение энергии')+'<div style="font-size:11px;font-weight:500;color:#6d28d9">'+(en?'(available with PRO subscription)':'(доступно с подпиской PRO)')+'</div></div><span>▾</span></div><div class="waccb" onclick="event.stopPropagation()"><div class="pack-grid"><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мини-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+150</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">299 ₽</div></div><div class="pack-card hit" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:800;color:#9333ea">Турбо-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+500</div><div style="font-size:11.5px;font-weight:700;color:#7c3aed">699 ₽</div></div><div class="pack-card" onclick="closeFP();go(\'tariffs\',1);swTab(1)"><div style="font-size:11px;font-weight:700;color:#6d28d9">Мега-заряд</div><div style="font-size:15px;font-weight:800;margin:3px 0">+1 500</div><div style="font-size:11.5px;font-weight:700;color:#2563eb">1 099 ₽</div></div></div></div></div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1)">'+(en?'Boost limits with a plan →':'Увеличить лимиты с подпиской →')+'</button>'
     );
 }
@@ -804,7 +835,7 @@ function openFeat(k){
     }[k];
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11.5px;font-weight:700;color:#7c3aed">'+(en?'SUPERPOWER':'СУПЕР ВОЗМОЖНОСТЬ')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:146px;height:146px;margin:2px auto 8px"><img src="'+D.i+'" class="'+(isWM(D.i)?'no-wm':'')+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="width:146px;height:146px;margin:2px auto 8px"><img src="'+D.i+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px">'+D.t+'</div>'+
         '<div class="pbox"><div style="font-size:11px;font-weight:800;color:#047857;margin-bottom:3px">'+(en?'TRIAL (299 CRYSTALS)':'ЗНАКОМСТВО (299 КРИСТАЛЛОВ)')+'</div><div style="white-space:pre-line">'+D.f+'</div></div>'+
         '<div class="pbox"><div style="font-size:11px;font-weight:800;color:#2563eb;margin-bottom:3px">'+(en?'WITH PRO PLAN':'С ПОДПИСКОЙ PRO')+'</div><div style="white-space:pre-line">'+D.p+'</div></div>'+
@@ -818,10 +849,9 @@ function openPromo(tr){
     var t=p?(en?'Mimzik for Business':'Мимзик для бизнеса'):(en?'Mimzik Expert':'Мимзик Эксперт');
     var d=p?(en?'Your personal marketing & sales team: creates WB/Ozon listings, ad copy, sales scripts and launch plans. Available with PREMIUM.':'Твой личный отдел маркетинга и продаж: создаст карточки товаров для WB и Ozon, рекламные тексты, скрипт общения с клиентами и план запуска. Доступно с подпиской PREMIUM.')
            :(en?'Deep mode for complex questions: analyzes long texts, finds precise answers and keeps full context. Available with PRO.':'Глубокий режим для сложных вопросов: разбирает большие тексты, находит точные решения и держит в памяти весь ход диалога. Доступно с подпиской PRO.');
-    var img=p?ST.biz:ST.rem;
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="'+(p?'bprem':'bpro')+'">'+tr.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:154px;height:154px;margin:6px auto 12px"><img src="'+img+'" class="'+(isWM(img)?'no-wm':'')+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="width:154px;height:154px;margin:6px auto 12px"><img src="'+ST.m+'" style="width:100%;height:100%;object-fit:contain"></div>'+
         '<div style="font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px">'+t+'</div>'+
         '<div class="pbox" style="text-align:center;font-size:13.8px">'+d+'</div>',
         '<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab('+(p?2:1)+')">'+(p?(en?'Get PREMIUM Plan →':'Оформить подписку PREMIUM →'):(en?'Get PRO Plan →':'Оформить подписку PRO →'))+'</button>'
@@ -843,25 +873,39 @@ function openTaskById(id){
 
     showFP(
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.92);padding:5px 11px;border-radius:11px">'+dispCat.toUpperCase()+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:136px;height:136px;margin:0 auto 6px"><img src="'+catImg+'" class="'+(isWM(catImg)?'no-wm':'')+'" style="width:100%;height:100%;object-fit:contain"></div>'+
-        '<div style="font-size:20px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px;line-height:1.22">'+dispTitle+'</div>'+
-        '<div class="tg-demo"><div style="font-size:10px;font-weight:700;color:#6d28d9;margin-bottom:7px">'+(en?'LIVE TELEGRAM PREVIEW':'ЖИВОЙ ПРИМЕР В TELEGRAM')+'</div><div class="tg-msg-u">'+dlg.u+'</div><div class="tg-msg-b" id="live-bot-box"><span class="typing-dots"><span></span><span></span><span></span></span></div></div>',
+        '<div style="width:128px;height:128px;margin:0 auto 6px"><img src="'+catImg+'" style="width:100%;height:100%;object-fit:contain"></div>'+
+        '<div style="font-size:19.5px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px;line-height:1.22">'+dispTitle+'</div>'+
+        '<div class="tg-demo"><div style="font-size:10.5px;font-weight:800;color:#6d28d9;margin-bottom:8px;letter-spacing:.03em">'+(en?'HOW IT WORKS':'КАК ЭТО РАБОТАЕТ')+'</div>'+
+        '<div class="chat-row-u"><div class="tg-msg-u" id="live-u-msg"></div><div class="av-u">'+userInitial+'</div></div>'+
+        '<div class="chat-row-b" id="live-b-row" style="display:none"><div class="av-b"><img src="'+catImg+'"></div><div class="tg-msg-b" id="live-bot-box"><span class="typing-dots"><span></span><span></span><span></span></span></div></div></div>'+
+        '<div class="wacc" onclick="this.classList.toggle(\'open\')"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>'+(en?'More details on how it works':'Подробнее о том, как это работает')+'</span><span>▾</span></div><div class="waccb">'+(en?m.howe:m.how)+'</div></div>',
         fb
     );
 
-    setTimeout(function(){
-        var box=document.getElementById('live-bot-box');
-        if(!box)return;
-        var fullText=dlg.b,idx=0;
-        box.innerHTML='<b>'+(en?'Mimzik:':'Мимзик:')+'</b><br><span id="typed-ans" style="white-space:pre-line"></span>';
-        var span=document.getElementById('typed-ans');
-        typeTimer=setInterval(function(){
-            if(!span){clearInterval(typeTimer);return;}
-            idx+=3;
-            span.textContent=fullText.slice(0,idx);
-            if(idx>=fullText.length){clearInterval(typeTimer);typeTimer=null;}
-        },18);
-    },480);
+    var uEl=document.getElementById('live-u-msg'),uIdx=0;
+    t1=setInterval(function(){
+        if(!uEl){clearTimers();return;}
+        uIdx+=2;
+        uEl.textContent=dlg.u.slice(0,uIdx);
+        if(uIdx>=dlg.u.length){
+            clearInterval(t1);t1=null;
+            var bRow=document.getElementById('live-b-row');
+            if(bRow)bRow.style.display='flex';
+            setTimeout(function(){
+                var box=document.getElementById('live-bot-box');
+                if(!box)return;
+                var bIdx=0;
+                box.innerHTML='<span id="typed-ans" style="white-space:pre-line"></span>';
+                var span=document.getElementById('typed-ans');
+                t2=setInterval(function(){
+                    if(!span){clearTimers();return;}
+                    bIdx+=3;
+                    span.textContent=dlg.b.slice(0,bIdx);
+                    if(bIdx>=dlg.b.length){clearTimers();}
+                },16);
+            },360);
+        }
+    },16);
 }
 
 function sendTool(id,n){if(tg){tg.sendData(JSON.stringify({action:'select_tool',tool:id,name:n}));tg.close()}}
