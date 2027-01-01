@@ -8,34 +8,34 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;-webkit-tap-highlight-color:transparent;outline:none!important}
 button:focus,button:active,div:focus,div:active,input:focus{outline:none!important;box-shadow:none}
-/* Более насыщенный вишнёвый фон на Главной */
+/* Средний светлый вишнёво-фиолетовый фон на Главной */
 body{
     padding:16px 14px 145px;min-height:100vh;overflow-x:hidden;color:#18122b;
-    background-color:#e5b8d9;
+    background-color:#ecc8e2;
     background-image:
-        radial-gradient(circle at 14% 10%,rgba(190,24,93,.46) 0%,transparent 54%),
-        radial-gradient(circle at 86% 18%,rgba(157,23,77,.42) 0%,transparent 52%),
-        radial-gradient(circle at 22% 80%,rgba(147,51,234,.36) 0%,transparent 56%),
-        radial-gradient(circle at 85% 88%,rgba(219,39,119,.38) 0%,transparent 52%);
+        radial-gradient(circle at 14% 10%,rgba(219,39,119,.34) 0%,transparent 54%),
+        radial-gradient(circle at 86% 18%,rgba(190,24,93,.30) 0%,transparent 52%),
+        radial-gradient(circle at 22% 80%,rgba(168,85,247,.30) 0%,transparent 56%),
+        radial-gradient(circle at 85% 88%,rgba(244,114,182,.32) 0%,transparent 52%);
     background-attachment:fixed;
     transition:background-color .35s cubic-bezier(.22,1,.36,1),background-image .35s ease;
 }
-/* Насыщенный вишнёвый фон в Каталоге */
+/* Средний светлый вишнёвый фон в Каталоге */
 body.mode-cat{
-    background-color:#e8b9da;
+    background-color:#eecae4;
     background-image:
-        radial-gradient(circle at 15% 12%,rgba(190,24,93,.44) 0%,transparent 54%),
-        radial-gradient(circle at 85% 20%,rgba(157,23,77,.38) 0%,transparent 52%),
-        radial-gradient(circle at 45% 85%,rgba(168,85,247,.36) 0%,transparent 56%);
+        radial-gradient(circle at 15% 12%,rgba(219,39,119,.32) 0%,transparent 54%),
+        radial-gradient(circle at 85% 20%,rgba(190,24,93,.28) 0%,transparent 52%),
+        radial-gradient(circle at 45% 85%,rgba(168,85,247,.30) 0%,transparent 56%);
 }
 /* Вишнёвый + синий фон для Подписки PRO */
 body.mode-pro{
-    background-color:#cbbdf2;
+    background-color:#d2c6f5;
     background-image:
-        radial-gradient(circle at 14% 12%,rgba(190,24,93,.46) 0%,transparent 52%),
-        radial-gradient(circle at 86% 16%,rgba(37,99,235,.50) 0%,transparent 54%),
-        radial-gradient(circle at 22% 82%,rgba(157,23,77,.40) 0%,transparent 54%),
-        radial-gradient(circle at 82% 86%,rgba(59,130,246,.46) 0%,transparent 52%);
+        radial-gradient(circle at 14% 12%,rgba(190,24,93,.42) 0%,transparent 52%),
+        radial-gradient(circle at 86% 16%,rgba(37,99,235,.46) 0%,transparent 54%),
+        radial-gradient(circle at 22% 82%,rgba(157,23,77,.36) 0%,transparent 54%),
+        radial-gradient(circle at 82% 86%,rgba(59,130,246,.42) 0%,transparent 52%);
 }
 body.mode-prem{
     background-color:#efd0e0;
@@ -73,20 +73,25 @@ body.theme-friend .ibadge,body.theme-friend .idea-pill,body.theme-friend .chip.a
 body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6)!important;color:#c2410c!important}
 
 .glass{
-    background:rgba(255,255,255,.80);
+    background:rgba(255,255,255,.82);
     border:1.5px solid rgba(255,255,255,.95);
     box-shadow:0 8px 22px rgba(88,28,135,.08);
 }
 
-/* Чёткая вишнёво-фиолетовая заставка при входе */
+/* Живая, светлая вишнёво-фиолетовая заставка с пушистиком чуть выше центра */
+@keyframes autoHideSplash{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 .splash{
     position:fixed;inset:0;z-index:9999;
-    background:linear-gradient(155deg,#be185d 0%,#831843 48%,#6d28d9 100%);
+    background:linear-gradient(155deg,#fbcfe8 0%,#f3e8ff 50%,#e9d5ff 100%);
+    background-image:
+        radial-gradient(circle at 22% 18%,rgba(236,72,153,.36) 0%,transparent 52%),
+        radial-gradient(circle at 78% 78%,rgba(168,85,247,.34) 0%,transparent 54%);
     display:flex;align-items:center;justify-content:center;
     opacity:1;visibility:visible;
-    transition:opacity .42s cubic-bezier(.22,1,.36,1),visibility .42s ease;
+    transition:opacity .4s cubic-bezier(.22,1,.36,1),visibility .4s ease;
 }
-.splash.instant{transition:none!important}
+.splash.boot{animation:autoHideSplash 1.45s cubic-bezier(.22,1,.36,1) forwards}
+.splash.instant{transition:none!important;animation:none!important}
 .splash.light-mode{
     background:#f9f6ff;
     background-image:
@@ -94,7 +99,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
         radial-gradient(circle at 80% 80%,rgba(192,132,252,.36),transparent 58%);
 }
 .splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.sp-img{width:256px;height:256px;filter:drop-shadow(0 18px 36px rgba(255,255,255,.28));animation:flt 2.2s ease-in-out infinite}
+.sp-img{width:256px;height:256px;margin-top:-56px;filter:drop-shadow(0 18px 34px rgba(190,24,93,.24));animation:flt 2.2s ease-in-out infinite}
 .sp-img img,.hero-m img,.sq-img img,.brand-m img{width:100%;height:100%;object-fit:contain;display:block}
 .sp-txt{
     font-size:35px;font-weight:900;letter-spacing:-.03em;display:none;
@@ -311,7 +316,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 </style>
 </head>
 <body>
-<div id="sp" class="splash"><div class="sp-img" id="sp-w"><img src="IMG_20261231_113641.png"></div><div class="sp-txt" id="sp-t">Подписка</div></div>
+<div id="sp" class="splash boot"><div class="sp-img" id="sp-w"><img src="IMG_20261231_113641.png"></div><div class="sp-txt" id="sp-t">Подписка</div></div>
 
 <div id="app-wrapper">
 <div class="hdr">
@@ -514,7 +519,10 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 <!-- ПОЛНОЭКРАННАЯ СТРАНИЦА -->
 <div class="fpage" id="fp"><div class="fp-scroll" id="fpb"></div><div style="padding-top:10px" id="fpf"></div></div>
 <script>
-setTimeout(function(){document.getElementById('sp').classList.add('hidden')},1350);
+setTimeout(function(){
+    var s=document.getElementById('sp');
+    if(s){s.classList.remove('boot');s.classList.add('hidden');}
+},1350);
 
 (function(){
     var p='https:'+'//';
@@ -645,7 +653,6 @@ function renderThemes(){
 }
 renderThemes();
 
-/* Подключаемые сервисы и интеграции в Каталоге */
 var SERVICES_DATA=[
     {id:'docs',tier:'free',ico:'📄',bg:'linear-gradient(135deg,#2563eb,#38bdf8)',t:'Документы и таблицы',te:'Docs & Sheets',sub:'Тексты, Google Документы, таблицы и файлы',sube:'Texts, Google Docs, spreadsheets & files',
      desc:'Мимзик поможет создать, проверить и структурировать любой текстовый документ, таблицу Excel или Google Документ прямо в диалоге.'},
@@ -739,8 +746,8 @@ var TS=[];
          v:['Перевести фразу:','Разговорный минимум:','Деловая переписка:','Грамматика просто:','Подготовка к поездке:'],
          ve:['Translate phrase:','Everyday basics:','Business email:','Simple grammar:','Travel prep:'],
          t:['Английский','Китайский','Турецкий','Испанский','Немецкий','Французский','Корейский','Японский','Итальянский','Арабский','Собеседование','Путешествия'],
-         te:['English','Chinese','Turkish','Spanish','German','French','Korean','Japanese','Italian','Arabic','Job Interview','Travel']}
-                {c:'Творчество и фото',ce:'Creativity & Photo',chip:'Творчество',chipe:'Creative',sub:'Идеи постов и поздравлений бесплатно + сценарии видео и 4K-арты в PREMIUM',sube:'Post ideas & greetings free + video scripts & 4K art prompts in PREMIUM',img:ST.art,moreTier:'premium',
+         te:['English','Chinese','Turkish','Spanish','German','French','Korean','Japanese','Italian','Arabic','Job Interview','Travel']},
+        {c:'Творчество и фото',ce:'Creativity & Photo',chip:'Творчество',chipe:'Creative',sub:'Идеи постов и поздравлений бесплатно + сценарии видео и 4K-арты в PREMIUM',sube:'Post ideas & greetings free + video scripts & 4K art prompts in PREMIUM',img:ST.art,moreTier:'premium',
          how:'Опиши настроение, повод или идею поста. Мимзик придумает яркий текст, сценарий ролика или точный промпт для генерации красивой картинки.',
          howe:'Describe the mood, occasion or post idea. Mimzik writes vivid copy, video scripts or detailed prompts for stunning visuals.',
          moreDesc:'Оформите подписку PREMIUM для расширенной генерации картинок, создания видеороликов и профессионального контента.',
@@ -1058,6 +1065,7 @@ function applyBgClass(n){
 function go(n,sp){
     if(sp){
         var s=document.getElementById('sp'),en=curLang==='en';
+        s.classList.remove('boot');
         s.classList.add('instant','light-mode');
         document.getElementById('sp-w').style.display='none';
         var st=document.getElementById('sp-t');
