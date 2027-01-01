@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;-webkit-tap-highlight-color:transparent;outline:none!important}
 button:focus,button:active,div:focus,div:active,input:focus{outline:none!important;box-shadow:none}
-/* Средний светлый вишнёво-фиолетовый фон на Главной */
+html{scroll-behavior:smooth}
 body{
     padding:16px 14px 145px;min-height:100vh;overflow-x:hidden;color:#18122b;
     background-color:#ecc8e2;
@@ -18,9 +18,8 @@ body{
         radial-gradient(circle at 22% 80%,rgba(168,85,247,.30) 0%,transparent 56%),
         radial-gradient(circle at 85% 88%,rgba(244,114,182,.32) 0%,transparent 52%);
     background-attachment:fixed;
-    transition:background-color .35s cubic-bezier(.22,1,.36,1),background-image .35s ease;
+    transition:background-color .3s ease;
 }
-/* Средний светлый вишнёвый фон в Каталоге */
 body.mode-cat{
     background-color:#eecae4;
     background-image:
@@ -28,7 +27,6 @@ body.mode-cat{
         radial-gradient(circle at 85% 20%,rgba(190,24,93,.28) 0%,transparent 52%),
         radial-gradient(circle at 45% 85%,rgba(168,85,247,.30) 0%,transparent 56%);
 }
-/* Вишнёвый + синий фон для Подписки PRO */
 body.mode-pro{
     background-color:#d2c6f5;
     background-image:
@@ -73,33 +71,25 @@ body.theme-friend .ibadge,body.theme-friend .idea-pill,body.theme-friend .chip.a
 body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6)!important;color:#c2410c!important}
 
 .glass{
-    background:rgba(255,255,255,.82);
-    border:1.5px solid rgba(255,255,255,.95);
+    background:rgba(255,255,255,.84);
+    border:1.5px solid rgba(255,255,255,.96);
     box-shadow:0 8px 22px rgba(88,28,135,.08);
 }
 
-/* Живая, светлая вишнёво-фиолетовая заставка с пушистиком чуть выше центра */
-@keyframes autoHideSplash{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+/* Чёткая, непрозрачная, живая вишнёво-сиреневая заставка при открытии */
+@keyframes autoHideSplash{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 .splash{
     position:fixed;inset:0;z-index:9999;
-    background:linear-gradient(155deg,#fbcfe8 0%,#f3e8ff 50%,#e9d5ff 100%);
-    background-image:
-        radial-gradient(circle at 22% 18%,rgba(236,72,153,.36) 0%,transparent 52%),
-        radial-gradient(circle at 78% 78%,rgba(168,85,247,.34) 0%,transparent 54%);
+    background:linear-gradient(155deg,#f8bbd0 0%,#f3e8ff 52%,#ddd6fe 100%);
     display:flex;align-items:center;justify-content:center;
     opacity:1;visibility:visible;
-    transition:opacity .4s cubic-bezier(.22,1,.36,1),visibility .4s ease;
+    transition:opacity .35s ease,visibility .35s ease;
 }
-.splash.boot{animation:autoHideSplash 1.45s cubic-bezier(.22,1,.36,1) forwards}
+.splash.boot{animation:autoHideSplash 1.3s ease forwards}
 .splash.instant{transition:none!important;animation:none!important}
-.splash.light-mode{
-    background:#f9f6ff;
-    background-image:
-        radial-gradient(circle at 20% 20%,rgba(167,139,250,.38),transparent 58%),
-        radial-gradient(circle at 80% 80%,rgba(192,132,252,.36),transparent 58%);
-}
+.splash.light-mode{background:linear-gradient(155deg,#f5f3ff 0%,#ede9fe 100%)}
 .splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.sp-img{width:256px;height:256px;margin-top:-56px;filter:drop-shadow(0 18px 34px rgba(190,24,93,.24));animation:flt 2.2s ease-in-out infinite}
+.sp-img{width:252px;height:252px;margin-top:-58px;filter:drop-shadow(0 16px 28px rgba(124,58,237,.24))}
 .sp-img img,.hero-m img,.sq-img img,.brand-m img{width:100%;height:100%;object-fit:contain;display:block}
 .sp-txt{
     font-size:35px;font-weight:900;letter-spacing:-.03em;display:none;
@@ -108,19 +98,19 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 }
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes btnShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes iosSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes blinkDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
-.tap{transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s ease}
+.tap{transition:transform .14s ease,opacity .14s ease}
 .tap:active{transform:scale(.97);opacity:.92}
 
 .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .brand-wrap{display:flex;align-items:center;gap:10px;padding-left:2px}
+/* Более светлый вишнёвый фон в аватарке пушистика + чёткий чёрный логотип */
 .brand-m{
     width:44px;height:44px;aspect-ratio:1/1;border-radius:50%;flex-shrink:0;
-    background:linear-gradient(135deg,#be185d,#831843);
+    background:linear-gradient(135deg,#f472b6,#db2777);
     border:1.5px solid #fff;
-    box-shadow:0 4px 12px rgba(157,23,77,.24);
+    box-shadow:0 4px 12px rgba(219,39,119,.24);
     overflow:hidden;
     display:flex;align-items:center;justify-content:center;
 }
@@ -129,11 +119,10 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .hdr-right{display:flex;align-items:center;gap:9px}
 .circle-btn{
     width:40px;height:40px;aspect-ratio:1/1;border-radius:50%;flex-shrink:0;padding:0;
-    background:rgba(255,255,255,.88);
+    background:rgba(255,255,255,.90);
     border:1.5px solid #fff;box-shadow:0 4px 12px rgba(109,40,217,.12);
     display:flex;align-items:center;justify-content:center;
     font-size:12.5px;font-weight:800;color:#7c3aed;cursor:pointer;
-    transition:background .2s ease,color .2s ease;
 }
 .circle-btn.active{background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff}
 
@@ -144,23 +133,25 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .hcopy{min-height:54px;font-size:13px;color:#3f355c;font-weight:500;line-height:1.42;margin-bottom:14px;transition:opacity .35s ease}
 .hcopy.fb{opacity:0}
 
-.ebox{background:rgba(255,255,255,.90);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:14px}
+/* Фиолетовые акценты в блоке «Энергия и кристаллы» */
+.ebox{background:rgba(255,255,255,.92);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:14px}
 .etop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
-.ibadge{white-space:nowrap;background:linear-gradient(135deg,#be185d,#7c3aed);color:#fff;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:12px}
-.tunt{font-size:10.5px;font-weight:700;color:#9d174d;margin-top:4px;text-align:right}
+.ibadge{white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:12px}
+.tunt{font-size:10.5px;font-weight:700;color:#7c3aed;margin-top:4px;text-align:right}
 .esub{display:flex;justify-content:space-between;font-size:12.5px;color:#524675;font-weight:500;margin-bottom:8px}
-.trk{width:100%;height:7px;background:rgba(190,24,93,.15);border-radius:8px;overflow:hidden;margin-bottom:12px}
-.fil{width:12%;min-width:18px;height:100%;background:linear-gradient(90deg,#be185d,#9333ea);border-radius:8px}
+.trk{width:100%;height:7px;background:rgba(124,58,237,.15);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.fil{width:12%;min-width:18px;height:100%;background:linear-gradient(90deg,#7c3aed,#a855f7);border-radius:8px}
 .u3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .up{background:#fff;border:1.5px solid #fff;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:#524675}
 .up b{color:#18122b;font-size:15px;font-weight:800}
-.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:#fff;border:1.5px solid #fff;box-shadow:0 4px 12px rgba(109,40,217,.08);font-size:12px;font-weight:700;color:#6d28d9;white-space:nowrap;cursor:pointer}
+.up b.avl-num{color:#7c3aed!important}
+.emore{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;padding:9px 12px;border-radius:16px;background:#fff;border:1.5px solid #fff;box-shadow:0 4px 12px rgba(109,40,217,.08);font-size:12px;font-weight:700;color:#7c3aed;white-space:nowrap;cursor:pointer}
 
 .mbtn{
     width:100%;padding:15px 14px;border:1.5px solid rgba(255,255,255,.90);border-radius:26px;
-    background:linear-gradient(120deg,#9d174d,#be185d,#9333ea,#7c3aed);
+    background:linear-gradient(120deg,#7c3aed,#a855f7,#ec4899,#9333ea);
     background-size:240% 240%;animation:btnShimmer 3.2s ease infinite;
-    box-shadow:0 10px 22px rgba(157,23,77,.22);
+    box-shadow:0 10px 22px rgba(124,58,237,.22);
     color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
 }
@@ -178,9 +169,9 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     cursor:pointer;
 }
-.idea-pill{display:inline-block;background:linear-gradient(135deg,#be185d,#7c3aed);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;letter-spacing:.04em;margin-bottom:5px}
+.idea-pill{display:inline-block;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;letter-spacing:.04em;margin-bottom:5px}
 .idea-main{font-size:14px;font-weight:700;color:#18122b;line-height:1.32}
-.static-arr{font-size:18px;font-weight:800;color:#9d174d;flex-shrink:0}
+.static-arr{font-size:18px;font-weight:800;color:#7c3aed;flex-shrink:0}
 
 .sh{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px;color:#18122b}
 
@@ -205,34 +196,42 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .mcard-prem{background:linear-gradient(155deg,#ffffff,#fce7f3)}
 .mcard-pro{background:linear-gradient(155deg,#ffffff,#dbeafe)}
 .mcard .sqd{color:#4a3f6b}
-.bprem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
-.bpro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
-.bfree{display:inline-block;background:rgba(157,23,77,.12);color:#9d174d;font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:7px}
+.bprem{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.bpro{display:inline-block;align-self:flex-start;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+/* Аккуратный фиолетовый полукруглый пилл-бейдж «Бесплатно» */
+.bfree{display:inline-block;background:rgba(124,58,237,.12);color:#7c3aed;border:1px solid rgba(124,58,237,.24);font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px}
 
-.srv-box{background:rgba(255,255,255,.88);border:1.5px solid #fff;border-radius:26px;padding:6px 14px;margin-bottom:20px;box-shadow:0 8px 20px rgba(88,28,135,.07)}
-.srv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(157,23,77,.10);cursor:pointer}
+/* Блок «Сервисы» с объёмными неоновыми иконками */
+.srv-box{background:rgba(255,255,255,.90);border:1.5px solid #fff;border-radius:26px;padding:6px 14px;margin-top:8px;margin-bottom:20px;box-shadow:0 8px 20px rgba(88,28,135,.07)}
+.srv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(124,58,237,.10);cursor:pointer}
 .srv-row:last-child{border-bottom:none}
-.srv-ico{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;color:#fff;font-weight:800}
+.srv-ico{width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;border:1px solid rgba(255,255,255,.65)}
+.neon-blue{background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 4px 14px rgba(37,99,235,.42)}
+.neon-green{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 14px rgba(16,185,129,.42)}
+.neon-orange{background:linear-gradient(135deg,#ea580c,#f43f5e);box-shadow:0 4px 14px rgba(244,63,94,.42)}
+.neon-pink{background:linear-gradient(135deg,#9333ea,#ec4899);box-shadow:0 4px 14px rgba(236,72,153,.42)}
+.neon-indigo{background:linear-gradient(135deg,#4f46e5,#8b5cf6);box-shadow:0 4px 14px rgba(99,102,241,.42)}
+.neon-violet{background:linear-gradient(135deg,#1e1b4b,#7c3aed);box-shadow:0 4px 14px rgba(124,58,237,.45)}
 
 .sfield{width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;border:1.5px solid #fff;background:rgba(255,255,255,.92);font-size:14.5px;font-weight:500;color:#18122b}
 .sfield::placeholder{color:#6e6291}
 
 .chip-bar{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-ms-overflow-style:none}
 .chip-bar::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;padding:8px 14px;border-radius:18px;border:1.5px solid #fff;background:rgba(255,255,255,.88);color:#4a3f6b;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s ease}
-.chip.active{background:linear-gradient(135deg,#be185d,#7c3aed);color:#fff;border-color:#fff}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:18px;border:1.5px solid #fff;background:rgba(255,255,255,.88);color:#4a3f6b;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.active{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-color:#fff}
 
 .cg{margin-top:18px}
-.cgh{display:flex;align-items:center;gap:12px;margin-bottom:10px;background:rgba(255,255,255,.86);border:1.5px solid #fff;border-radius:24px;padding:10px 14px}
+.cgh{display:flex;align-items:center;gap:12px;margin-bottom:10px;background:rgba(255,255,255,.88);border:1.5px solid #fff;border-radius:24px;padding:10px 14px}
 .cat-mascot-free{width:86px;height:86px;flex-shrink:0}
 .cat-mascot-free.lg{width:100px;height:100px}
 .cat-mascot-free img{width:100%;height:100%;object-fit:contain;display:block}
 .slist{display:flex;flex-direction:column;gap:8px}
 .srow{background:rgba(255,255,255,.92);border:1.5px solid #fff;border-radius:20px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.8px;font-weight:600;color:#18122b;cursor:pointer}
-.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.88);border:1.5px solid #fff;color:#9d174d;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.more-cat-btn{margin-top:8px;width:100%;padding:12px;border-radius:18px;background:rgba(255,255,255,.88);border:1.5px solid #fff;color:#7c3aed;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.84);border:1.5px solid #fff;border-radius:24px;padding:5px;margin-bottom:16px}
-.swb{padding:11px 8px;border:none;border-radius:19px;background:transparent;color:#524675;cursor:pointer;text-align:center;transition:all .25s ease}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.86);border:1.5px solid #fff;border-radius:24px;padding:5px;margin-bottom:16px}
+.swb{padding:11px 8px;border:none;border-radius:19px;background:transparent;color:#524675;cursor:pointer;text-align:center}
 .swb.active{
     background:linear-gradient(120deg,#be185d,#7c3aed,#2563eb,#3b82f6);
     background-size:240% 240%;animation:btnShimmer 3s ease infinite;color:#fff;
@@ -241,13 +240,13 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
     background:linear-gradient(120deg,#9333ea,#ec4899,#f59e0b,#c084fc);
     background-size:240% 240%;animation:btnShimmer 3s ease infinite;color:#fff;
 }
-.wcard{background:rgba(255,255,255,.90);border:1.5px solid #fff;border-radius:28px;padding:20px 18px;margin-bottom:18px;box-shadow:0 10px 24px rgba(88,28,135,.09);animation:iosSlide .24s cubic-bezier(.22,1,.36,1)}
+.wcard{background:rgba(255,255,255,.92);border:1.5px solid #fff;border-radius:28px;padding:20px 18px;margin-bottom:18px;box-shadow:0 10px 24px rgba(88,28,135,.09)}
 .wcard.vg{border:1.5px solid #fff;background:linear-gradient(160deg,#ffffff,#fce7f3 65%,#fef3c7 100%)}
 .rib-pro{display:inline-block;background:linear-gradient(135deg,#be185d,#2563eb);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin-bottom:10px}
 .rib-prem{display:inline-block;background:linear-gradient(135deg,#9333ea,#ec4899,#f59e0b);color:#fff;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:12px;margin-bottom:10px;max-width:100%}
 
 .period-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#181524;border-radius:24px;padding:10px;margin:14px 0}
-.p-tile{background:rgba(255,255,255,.08);border:1.5px solid transparent;border-radius:18px;padding:13px 12px;text-align:left;color:rgba(255,255,255,.65);cursor:pointer;position:relative;transition:all .2s ease;display:flex;flex-direction:column;justify-content:flex-end}
+.p-tile{background:rgba(255,255,255,.08);border:1.5px solid transparent;border-radius:18px;padding:13px 12px;text-align:left;color:rgba(255,255,255,.65);cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
 .p-tile.sel{background:rgba(255,255,255,.16);border-color:#60a5fa;color:#fff}
 .p-tile.sel-prem{background:rgba(255,255,255,.16);border-color:#f472b6;color:#fff}
 .p-badge-best{
@@ -264,7 +263,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .star-2x{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-left:1px}
 
 .clist{list-style:none;margin:14px 0;display:flex;flex-direction:column;gap:9px}
-.clist li{font-size:13px;color:#18122b;font-weight:500;display:flex;align-items:flex-start;gap:9px;line-height:1.35;background:rgba(255,255,255,.78);padding:9px 11px;border-radius:14px;border:1px solid #fff}
+.clist li{font-size:13px;color:#18122b;font-weight:500;display:flex;align-items:flex-start;gap:9px;line-height:1.35;background:rgba(255,255,255,.82);padding:9px 11px;border-radius:14px;border:1px solid #fff}
 .wacc{background:#fff;border:1.5px solid #fff;border-radius:18px;padding:13px 15px;margin-bottom:10px;cursor:pointer;color:#18122b;box-shadow:0 4px 12px rgba(88,28,135,.05)}
 .waccb{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,.12);font-size:12.5px;color:#3f355c}
 .wacc.open .waccb{display:block}
@@ -278,7 +277,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .pack-card{background:#fff;border:1.5px solid rgba(168,85,247,.38);border-radius:18px;padding:11px 8px;text-align:center;cursor:pointer}
 .pack-card.hit{border-color:#9333ea;background:linear-gradient(180deg,#fff,#f3e8ff)}
 
-.mode-card{background:rgba(255,255,255,.90);border:1.5px solid #fff;border-radius:24px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 8px 20px rgba(88,28,135,.07)}
+.mode-card{background:rgba(255,255,255,.92);border:1.5px solid #fff;border-radius:24px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 8px 20px rgba(88,28,135,.07)}
 .mode-card.active-mode{border:2px solid #059669;background:#fff}
 .disable-mode-btn{
     width:100%;padding:14px 16px;margin-bottom:14px;border-radius:22px;
@@ -301,18 +300,18 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 .typing-dots span:nth-child(3){animation-delay:.4s}
 
 #app-wrapper.hidden-bg{display:none!important}
-.fpage{display:none;position:fixed;inset:0;z-index:500;height:100dvh;overflow:hidden;padding:14px 16px 20px;flex-direction:column;justify-content:space-between;color:#18122b;background:inherit;animation:iosSlide .24s cubic-bezier(.22,1,.36,1)}
+.fpage{display:none;position:fixed;inset:0;z-index:500;height:100dvh;overflow:hidden;padding:14px 16px 20px;flex-direction:column;justify-content:space-between;color:#18122b;background:inherit}
 .fpage.open{display:flex}
 .fp-scroll{flex:1;overflow-y:auto;padding-bottom:8px}
 .xbtn{width:36px;height:36px;aspect-ratio:1/1;border-radius:50%;background:#fff;border:1.5px solid #fff;color:#18122b;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .pbox{background:rgba(255,255,255,.94);border:1.5px solid #fff;border-radius:22px;padding:14px;margin-bottom:10px;line-height:1.48;font-size:13px;color:#18122b}
 .bbtn{width:100%;padding:16px;border:1.5px solid rgba(255,255,255,.35);border-radius:26px;background:#181524;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer}
 
-.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(88,28,135,.12);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
-.ntab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#524675;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s ease,color .2s ease;-webkit-user-select:none;user-select:none}
+.nav{position:fixed;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,.96);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(88,28,135,.12);border-radius:26px;padding:6px;display:flex;gap:6px;z-index:100}
+.ntab{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:20px;font-size:12px;font-weight:700;color:#524675;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-user-select:none;user-select:none}
 .ntab svg{width:18px;height:18px;stroke:currentColor}
-.ntab.active{background:linear-gradient(135deg,#fce7f3,#ede9fe);color:#9d174d}
-.scr{display:none}.scr.active{display:block;animation:iosSlide .24s cubic-bezier(.22,1,.36,1)}
+.ntab.active{background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed}
+.scr{display:none}.scr.active{display:block}
 </style>
 </head>
 <body>
@@ -339,7 +338,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 <div class="etop"><span style="font-size:14.5px;font-weight:700;padding-top:3px" data-i18n="en_title">Энергия и кристаллы</span><div><div class="ibadge" data-i18n="trial_badge">Знакомство • 7 дней</div><div class="tunt" id="td1">До 8 января</div></div></div>
 <div class="esub"><span data-i18n="used_lbl">Использовано за период</span><span id="cr-used-txt">0 из 299 кристаллов</span></div>
 <div class="trk"><div class="fil"></div></div>
-<div class="u3"><div class="up"><span data-i18n="u_img">Картинки</span><b>0</b></div><div class="up"><span data-i18n="u_dlg">Диалоги</span><b>0</b></div><div class="up"><span data-i18n="u_avl">Доступно</span><b style="color:#9d174d">299</b></div></div>
+<div class="u3"><div class="up"><span data-i18n="u_img">Картинки</span><b>0</b></div><div class="up"><span data-i18n="u_dlg">Диалоги</span><b>0</b></div><div class="up"><span data-i18n="u_avl">Доступно</span><b class="avl-num">299</b></div></div>
 <button class="emore tap" onclick="openEnergy()" data-i18n="en_more">Подробнее об энергии и кристаллах →</button>
 </div>
 <button class="mbtn tap" onclick="go('tariffs',1)" data-i18n="manage_sub">Управлять подпиской →</button>
@@ -359,7 +358,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 </div>
 </div>
 
-<!-- ЭКРАН 2: КАТАЛОГ -->
+<!-- ЭКРАН 2: КАТАЛОГ (сначала Мои супер возможности, затем Сервисы) -->
 <div id="s-catalog" class="scr">
 <div class="sh" data-i18n="main_modes">Главные режимы</div>
 <div class="g2" style="margin-bottom:20px">
@@ -367,13 +366,15 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 <div class="mcard mcard-pro tap" onclick="openPromo('pro')"><div><span class="bpro">PRO</span><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px"><div style="font-size:16px;font-weight:800" data-i18n="m_exp_t">Мимзик Эксперт</div><span class="static-arr">↗</span></div></div><div class="sqd" data-i18n="m_exp_d">Глубокий разбор сложных задач, таблиц и документов</div></div>
 </div>
 
-<div class="sh" data-i18n="srv_title">Сервисы и интеграции</div>
-<div class="srv-box" id="srv-box"></div>
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:11px;font-weight:700;color:#9d174d;background:rgba(255,255,255,.88);padding:4px 9px;border-radius:10px;white-space:nowrap" data-i18n="tasks_cnt">599+ задач</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sh" style="margin:0" data-i18n="my_super">Мои супер возможности</div><span style="font-size:11px;font-weight:700;color:#7c3aed;background:rgba(255,255,255,.88);padding:4px 9px;border-radius:10px;white-space:nowrap" data-i18n="tasks_cnt">599+ задач</span></div>
 <input type="text" class="sfield" id="qinp" placeholder="Быстрый поиск по возможностям..." oninput="renderCat()">
 <div class="chip-bar" id="chip-bar"></div>
 <div id="cbox"></div>
+
+<div id="srv-section" style="margin-top:22px">
+<div class="sh" data-i18n="srv_title">Сервисы</div>
+<div class="srv-box" id="srv-box"></div>
+</div>
 </div>
 
 <!-- ЭКРАН 3: ПОДПИСКА -->
@@ -449,7 +450,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 <ul class="clist" id="prem-clist">
 <li><span style="color:#db2777;font-weight:800">✓</span><span><b>Абсолютный безлимит 24/7 (∞)</b> — бесконечные диалоги и фото без кристаллов</span></li>
 <li><span style="color:#db2777;font-weight:800">✓</span><span><b>Безлимит 4K-картинок и видео</b> — создание артов, фото и роликов без лимитов</span></li>
-<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Мимзик для бизнеса и интеграции</b> — WB/Ozon, почта, соцсети и 100+ сервисов</span></li>
+<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Мимзик для бизнеса и сервисы</b> — WB/Ozon, почта, соцсети и 100+ сервисов</span></li>
 <li><span style="color:#db2777;font-weight:800">✓</span><span><b>Память диалога ×2 и турбо-скорость</b> — мгновенные ответы без очереди + голос</span></li>
 <li><span style="color:#db2777;font-weight:800">✓</span><span><b>Значок PREMIUM и 10 эксклюзивных тем</b> оформления в Mini App</span></li>
 </ul>
@@ -481,11 +482,11 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 <div class="panel glass">
 <div style="text-align:center;padding:8px 0 16px">
 <div style="font-size:23px;font-weight:800;letter-spacing:-.02em;color:#18122b" id="pun">Пользователь</div>
-<div style="font-size:13.5px;color:#9d174d;font-weight:600;margin-top:3px" id="pui"></div>
+<div style="font-size:13.5px;color:#7c3aed;font-weight:600;margin-top:3px" id="pui"></div>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-<div style="background:#fff;border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_sub">Подписка</div><div style="font-size:12.5px;font-weight:700;color:#9d174d;white-space:nowrap" data-i18n="trial_badge">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#9333ea;font-weight:600;margin-top:2px" id="td2">До 8 января</div></div>
-<div style="background:#fff;border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_bal">Баланс</div><div style="font-size:14.5px;font-weight:800;color:#9333ea" data-i18n="prof_cr">299 Кристаллов</div><div style="font-size:11.5px;color:#524675" data-i18n="prof_act">Активен</div></div>
+<div style="background:#fff;border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_sub">Подписка</div><div style="font-size:12.5px;font-weight:700;color:#7c3aed;white-space:nowrap" data-i18n="trial_badge">Знакомство • 7 дней</div><div style="font-size:11.5px;color:#7c3aed;font-weight:600;margin-top:2px" id="td2">До 8 января</div></div>
+<div style="background:#fff;border:1.5px solid #fff;border-radius:18px;padding:12px"><div style="font-size:11px;color:#524675;margin-bottom:3px" data-i18n="prof_bal">Баланс</div><div style="font-size:14.5px;font-weight:800;color:#7c3aed" data-i18n="prof_cr">299 Кристаллов</div><div style="font-size:11.5px;color:#524675" data-i18n="prof_act">Активен</div></div>
 </div>
 <button class="mbtn tap" onclick="go('tariffs',1)" data-i18n="manage_sub">Управлять подпиской →</button>
 </div>
@@ -522,7 +523,7 @@ body.theme-friend .ntab.active{background:linear-gradient(135deg,#ffedd5,#ffe4e6
 setTimeout(function(){
     var s=document.getElementById('sp');
     if(s){s.classList.remove('boot');s.classList.add('hidden');}
-},1350);
+},1250);
 
 (function(){
     var p='https:'+'//';
@@ -653,19 +654,32 @@ function renderThemes(){
 }
 renderThemes();
 
+/* Сервисы с объёмными неоновыми иконками */
 var SERVICES_DATA=[
-    {id:'docs',tier:'free',ico:'📄',bg:'linear-gradient(135deg,#2563eb,#38bdf8)',t:'Документы и таблицы',te:'Docs & Sheets',sub:'Тексты, Google Документы, таблицы и файлы',sube:'Texts, Google Docs, spreadsheets & files',
+    {id:'docs',tier:'free',cls:'neon-blue',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+     t:'Документы и таблицы',te:'Docs & Sheets',sub:'Тексты, Google Документы, таблицы и файлы',sube:'Texts, Google Docs, spreadsheets & files',
      desc:'Мимзик поможет создать, проверить и структурировать любой текстовый документ, таблицу Excel или Google Документ прямо в диалоге.'},
-    {id:'cal',tier:'free',ico:'📅',bg:'linear-gradient(135deg,#059669,#34d399)',t:'Календарь и заметки',te:'Calendar & Notes',sub:'События, заметки, списки дел и встречи',sube:'Events, notes, to-do lists & meetings',
+    {id:'cal',tier:'free',cls:'neon-green',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+     t:'Календарь и заметки',te:'Calendar & Notes',sub:'События, заметки, списки дел и встречи',sube:'Events, notes, to-do lists & meetings',
      desc:'Записывай важные встречи, создавай структурированные заметки и списки задач в один клик — Мимзик всё разложит по датам и времени.'},
-    {id:'mail',tier:'premium',ico:'✉️',bg:'linear-gradient(135deg,#dc2626,#f97316)',t:'Почта',te:'Email',sub:'Читаю, сортирую и составляю деловые письма',sube:'Read, sort & draft business emails',
+    {id:'mail',tier:'premium',cls:'neon-orange',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22 6 12 13 2 6"/></svg>',
+     t:'Почта',te:'Email',sub:'Читаю, сортирую и составляю деловые письма',sube:'Read, sort & draft business emails',
      desc:'• Быстрый разбор входящих писем и выделение главного смысла\n• Написание вежливых деловых ответов на русском и английском\n• Работает без ограничений в подписке PREMIUM'},
-    {id:'soc',tier:'premium',ico:'📱',bg:'linear-gradient(135deg,#9333ea,#ec4899)',t:'Соцсети',te:'Social Media',sub:'Посты, сценарии, охваты и ответы на комментарии',sube:'Posts, scripts, reach & comment replies',
+    {id:'soc',tier:'premium',cls:'neon-pink',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+     t:'Соцсети',te:'Social Media',sub:'Посты, сценарии, охваты и ответы на комментарии',sube:'Posts, scripts, reach & comment replies',
      desc:'• Подготовка контент-плана, постов и ответов подписчикам\n• Анализ вовлечённости и идей для роста охватов\n• Доступно в подписке PREMIUM'},
-    {id:'des',tier:'premium',ico:'🎨',bg:'linear-gradient(135deg,#4f46e5,#8b5cf6)',t:'Дизайн и макеты',te:'Design & Boards',sub:'Макеты, доски, карточки и визуальные концепции',sube:'Mockups, boards, cards & visual concepts',
+    {id:'des',tier:'premium',cls:'neon-indigo',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+     t:'Дизайн и макеты',te:'Design & Boards',sub:'Макеты, доски, карточки и визуальные концепции',sube:'Mockups, boards, cards & visual concepts',
      desc:'• Генерация визуальных концепций, 4K-иллюстраций и карточек товаров\n• Подбор цветовых палитр и структуры экранов\n• Доступно в подписке PREMIUM'},
-    {id:'all100',tier:'premium',ico:'⚡',bg:'linear-gradient(135deg,#181524,#6d28d9)',t:'Все сервисы (100+)',te:'All Services (100+)',sub:'Trello, Notion, GitHub, CRM и рабочие инструменты',sube:'Trello, Notion, GitHub, CRM & work tools',
-     desc:'• Интеграция рабочих задач, заметок, репозиториев и таблиц в едином центре управления\n• Полный безлимит запросов 24/7 (∞)\n• Доступно в подписке PREMIUM'}
+    {id:'all100',tier:'premium',cls:'neon-violet',
+     svg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+     t:'Все сервисы (100+)',te:'All Services (100+)',sub:'Trello, Notion, GitHub, CRM и рабочие инструменты',sube:'Trello, Notion, GitHub, CRM & work tools',
+     desc:'• Подключение рабочих задач, заметок, репозиториев и таблиц в едином центре управления\n• Полный безлимит запросов 24/7 (∞)\n• Доступно в подписке PREMIUM'}
 ];
 
 function renderServices(){
@@ -675,10 +689,10 @@ function renderServices(){
         var bg=s.tier==='free'?'<span class="bfree">'+(en?'Free':'Бесплатно')+'</span>':'<span class="bprem">PREMIUM</span>';
         return '<div class="srv-row tap" onclick="openService(\''+s.id+'\')">'+
             '<div style="display:flex;align-items:center;gap:12px">'+
-            '<div class="srv-ico" style="background:'+s.bg+'">'+s.ico+'</div>'+
+            '<div class="srv-ico '+s.cls+'">'+s.svg+'</div>'+
             '<div><div style="font-size:14.5px;font-weight:800;color:#18122b">'+(en?s.te:s.t)+'</div>'+
             '<div style="font-size:11.5px;color:#524675;line-height:1.3">'+(en?s.sube:s.sub)+'</div></div></div>'+
-            '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'+bg+'<span style="color:#9d174d;font-size:17px">›</span></div></div>';
+            '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'+bg+'<span style="color:#7c3aed;font-size:17px">›</span></div></div>';
     }).join('');
 }
 renderServices();
@@ -691,8 +705,8 @@ function openService(id){
         ?'<button class="bbtn tap" onclick="sendTool(\'srv_'+s.id+'\',\''+(en?s.te:s.t)+'\')">'+(en?'Connect now':'Подключить')+'</button>'
         :'<button class="mbtn tap" onclick="closeFP();go(\'tariffs\',1);swTab(2)">'+(en?'Unlock with PREMIUM →':'Подключить с PREMIUM →')+'</button>';
     showFP(
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="'+(isFree?'bfree':'bprem')+'">'+(isFree?(en?'FREE SERVICE':'БЕСПЛАТНЫЙ СЕРВИС'):'PREMIUM')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
-        '<div style="width:74px;height:74px;border-radius:22px;background:'+s.bg+';color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:8px auto 12px">'+s.ico+'</div>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="'+(isFree?'bfree':'bprem')+'">'+(isFree?(en?'FREE':'БЕСПЛАТНО'):'PREMIUM')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
+        '<div class="srv-ico '+s.cls+'" style="width:74px;height:74px;border-radius:22px;margin:8px auto 12px;transform:scale(1.1)">'+s.svg+'</div>'+
         '<div style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:12px">'+(en?s.te:s.t)+'</div>'+
         '<div class="pbox" style="font-size:13.5px;white-space:pre-line;line-height:1.55">'+s.desc+'</div>',
         fb
@@ -819,9 +833,14 @@ function renderChips(){
     window.CAT_LIST.forEach(function(d){
         html+='<button class="chip '+(curChip===d.c?'active':'')+'" onclick="setChip(\''+d.c+'\')">'+(en?d.chipe:d.chip)+'</button>';
     });
+    html+='<button class="chip" onclick="scrollToServices()">'+(en?'⚡ Services':'⚡ Сервисы')+'</button>';
     document.getElementById('chip-bar').innerHTML=html;
 }
 function setChip(c){curChip=c;renderChips();renderCat();}
+function scrollToServices(){
+    var el=document.getElementById('srv-section');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
 
 function buildDialog(item){
     var en=curLang==='en';
@@ -889,7 +908,7 @@ function renderCat(){
         var rows=g[c].map(function(x){
             var bg=x.tier==='free'?'<span class="bfree">'+(en?'Free':'Бесплатно')+'</span>':(x.tier==='pro'?'<span class="bpro">PRO</span>':'<span class="bprem">PREMIUM</span>');
             var disp=en?x.titlee:x.title;
-            return '<div class="srow tap" onclick="openTaskById(\''+x.id+'\')"><span>'+disp+'</span><div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'+bg+'<span style="color:#9d174d;font-size:17px">›</span></div></div>';
+            return '<div class="srow tap" onclick="openTaskById(\''+x.id+'\')"><span>'+disp+'</span><div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'+bg+'<span style="color:#7c3aed;font-size:17px">›</span></div></div>';
         }).join('');
         var moreBtn='<button class="more-cat-btn tap" onclick="openCatMore(\''+c+'\')">'+(en?'More possibilities →':'Больше возможностей →')+'</button>';
         return '<div class="cg"><div class="cgh">'+imgH+'<div><div style="font-size:18px;font-weight:800;letter-spacing:-.02em">'+(en?m.ce:c)+'</div><div style="font-size:11.5px;color:#524675;font-weight:500;line-height:1.3">'+(en?m.sube:m.sub)+'</div></div></div><div class="slist">'+rows+'</div>'+moreBtn+'</div>';
@@ -933,10 +952,10 @@ function renderModes(){
     b.innerHTML=MODES_DATA.map(function(m){
         var isAct=curAppTheme===m.theme&&m.theme;
         var badge=m.tier==='free'
-            ?'<span class="bfree">'+(isAct?(en?'Active now':'Включён сейчас'):(en?'Free mode':'Бесплатный режим'))+'</span>'
+            ?'<span class="bfree">'+(isAct?(en?'Active':'Включён'):(en?'Free':'Бесплатно'))+'</span>'
             :(m.tier==='pro'?'<span class="bpro">PRO</span>':'<span class="bprem">PREMIUM</span>');
         return '<div class="mode-card tap'+(isAct?' active-mode':'')+'" onclick="openModeCard(\''+m.id+'\')">'+
-            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+badge+'<span style="color:#9d174d;font-weight:800">→</span></div>'+
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+badge+'<span style="color:#7c3aed;font-weight:800">→</span></div>'+
             '<div style="font-size:17px;font-weight:800;margin-bottom:4px">'+(en?m.te:m.t)+'</div>'+
             '<div style="font-size:12.5px;color:#4a3f6b;line-height:1.38">'+(en?m.sube:m.sub)+'</div></div>';
     }).join('');
@@ -955,7 +974,7 @@ function openModeCard(id){
             ?'<button class="bbtn tap" onclick="setAppTheme(\'\')">'+(en?'Turn off mode & restore default ✕':'Отключить режим и вернуть стандартный ✕')+'</button>'
             :'<button class="mbtn tap" onclick="setAppTheme(\''+m.theme+'\',\''+m.id+'\')">'+(en?'Activate this mode ✓':'Подтвердить и включить ✓')+'</button>';
         showFP(
-            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="bfree">'+(en?'FREE MODE':'БЕСПЛАТНЫЙ РЕЖИМ')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="bfree">'+(en?'FREE':'БЕСПЛАТНО')+'</span><button class="xbtn" onclick="closeFP()">✕</button></div>'+
             '<div style="font-size:25px;font-weight:800;letter-spacing:-.02em;text-align:center;margin:10px 0 12px">'+(en?m.te:m.t)+'</div>'+
             '<div class="pbox" style="text-align:center;font-size:13.8px">'+(en?m.desce:m.desc)+'</div>'+
             '<div class="pbox" style="text-align:center;font-size:12.5px;color:#524675">'+(en?'Confirm switching? The entire interface theme and assistant tone will adapt to this mode.':'Подтвердить включение? Оформление всего приложения и стиль общения Мимзика сразу перестроятся под этот режим.')+'</div>',
@@ -1016,8 +1035,8 @@ function buyPremRub(){buy('premium_rub_'+(premPeriod==='m1'?'30d':'90d'),premPer
 function buyPremStar(){buy('premium_stars_'+(premPeriod==='m1'?'30d':'90d'),premPeriod==='m1'?1499:3699)}
 
 var I18N={
-    ru:{en_title:'Энергия и кристаллы',trial_badge:'Знакомство • 7 дней',used_lbl:'Использовано за период',u_img:'Картинки',u_dlg:'Диалоги',u_avl:'Доступно',en_more:'Подробнее об энергии и кристаллах →',manage_sub:'Управлять подпиской →',idea_pill:'ИДЕЯ ДНЯ ОТ МИМЗИКА',my_super:'Мои супер возможности',f_study_t:'Учёба',f_study_d:'Задачи по фото, объяснение тем и экзамены',f_food_t:'Повар и кухня',f_food_d:'Рецепты, меню на неделю и праздничный стол',f_apps_t:'Сайты и приложения',f_apps_d:'Соберу сайт, напишу код или Telegram-бота',f_more_t:'Ещё больше возможностей',f_more_d:'Перейди в Каталог — там более 599+ задач и функций',main_modes:'Главные режимы',m_biz_t:'Мимзик для бизнеса',m_biz_d:'Личный маркетолог: карточки WB/Ozon, воронки и рост продаж',m_exp_t:'Мимзик Эксперт',m_exp_d:'Глубокий разбор сложных задач, таблиц и документов',srv_title:'Сервисы и интеграции',tasks_cnt:'599+ задач',choose_sub:'Выбери свою подписку',tab_pro:'Подписка PRO',tab_prem:'Подписка PREMIUM',pro_sub:'Полный доступ',prem_sub:'Максимальные возможности',rib_pro:'Выгода 57% • Хит выбора',rib_prem:'VIP-привилегии • Полный безлимит',per_w:'Неделя',per_m:'Месяц',per_1m:'1 месяц',per_3m:'3 месяца',best_lbl:'выгодно',per_m_sub:'≈ 230 ₽ в неделю',per_3m_sub:'≈ 1 833 ₽ в месяц',acc_packs:'Пакеты докупки кристаллов для PRO',acc_packs_d:'Если закончились недельные кристаллы, подписчики PRO могут докупить пакет в 1 клик:',acc_pro_all:'Все функции подписки PRO',acc_prem_all:'Все функции подписки PREMIUM',acc_prem_bon:'Бонусы PREMIUM в Mini App',acc_prem_bon_d:'Эксклюзивные темы оформления (доступно с PREMIUM):',prof_sub:'Подписка',prof_bal:'Баланс',prof_cr:'299 Кристаллов',prof_act:'Активен',ptab_me:'Мой профиль',ptab_modes:'Режимы Мимзика',reset_theme:'Отключить режим и вернуть стандартный вид ✕',nav_home:'Главная',nav_cat:'Каталог',nav_sub:'Подписка',search_ph:'Быстрый поиск по возможностям...'},
-    en:{en_title:'Energy & Crystals',trial_badge:'Trial • 7 days',used_lbl:'Used this period',u_img:'Images',u_dlg:'Chats',u_avl:'Available',en_more:'More about energy & crystals →',manage_sub:'Manage subscription →',idea_pill:'DAILY IDEA BY MIMZIK',my_super:'My Superpowers',f_study_t:'Study',f_study_d:'Photo tasks, clear explanations & exam prep',f_food_t:'Chef & Kitchen',f_food_d:'Recipes, weekly meal plans & grocery lists',f_apps_t:'Sites & Apps',f_apps_d:'Build websites, Python scripts or Telegram bots',f_more_t:'More possibilities',f_more_d:'Open Catalog — 599+ smart tasks and tools',main_modes:'Core Modes',m_biz_t:'Mimzik for Business',m_biz_d:'Marketplace listings, funnels & sales growth',m_exp_t:'Mimzik Expert',m_exp_d:'Deep analysis for complex tasks and documents',srv_title:'Services & Integrations',tasks_cnt:'599+ tasks',choose_sub:'Choose your plan',tab_pro:'PRO Plan',tab_prem:'PREMIUM Plan',pro_sub:'Full access',prem_sub:'Maximum power',rib_pro:'Save 57% • Best Seller',rib_prem:'VIP Perks • Full Unlimited',per_w:'Week',per_m:'Month',per_1m:'1 Month',per_3m:'3 Months',best_lbl:'best value',per_m_sub:'≈ 230 ₽ per week',per_3m_sub:'≈ 1 833 ₽ per month',acc_packs:'Crystal Top-Up Packs for PRO',acc_packs_d:'If weekly crystals run low, PRO members can top up in 1 click:',acc_pro_all:'All PRO Plan Features',acc_prem_all:'All PREMIUM Plan Features',acc_prem_bon:'PREMIUM Bonuses in Mini App',acc_prem_bon_d:'Exclusive Mini App themes (available with PREMIUM):',prof_sub:'Subscription',prof_bal:'Balance',prof_cr:'299 Crystals',prof_act:'Active',ptab_me:'My Profile',ptab_modes:'Mimzik Modes',reset_theme:'Turn off mode & restore default style ✕',nav_home:'Home',nav_cat:'Catalog',nav_sub:'Plans',search_ph:'Quick search across 599+ tasks...'}
+    ru:{en_title:'Энергия и кристаллы',trial_badge:'Знакомство • 7 дней',used_lbl:'Использовано за период',u_img:'Картинки',u_dlg:'Диалоги',u_avl:'Доступно',en_more:'Подробнее об энергии и кристаллах →',manage_sub:'Управлять подпиской →',idea_pill:'ИДЕЯ ДНЯ ОТ МИМЗИКА',my_super:'Мои супер возможности',f_study_t:'Учёба',f_study_d:'Задачи по фото, объяснение тем и экзамены',f_food_t:'Повар и кухня',f_food_d:'Рецепты, меню на неделю и праздничный стол',f_apps_t:'Сайты и приложения',f_apps_d:'Соберу сайт, напишу код или Telegram-бота',f_more_t:'Ещё больше возможностей',f_more_d:'Перейди в Каталог — там более 599+ задач и функций',main_modes:'Главные режимы',m_biz_t:'Мимзик для бизнеса',m_biz_d:'Личный маркетолог: карточки WB/Ozon, воронки и рост продаж',m_exp_t:'Мимзик Эксперт',m_exp_d:'Глубокий разбор сложных задач, таблиц и документов',srv_title:'Сервисы',tasks_cnt:'599+ задач',choose_sub:'Выбери свою подписку',tab_pro:'Подписка PRO',tab_prem:'Подписка PREMIUM',pro_sub:'Полный доступ',prem_sub:'Максимальные возможности',rib_pro:'Выгода 57% • Хит выбора',rib_prem:'VIP-привилегии • Полный безлимит',per_w:'Неделя',per_m:'Месяц',per_1m:'1 месяц',per_3m:'3 месяца',best_lbl:'выгодно',per_m_sub:'≈ 230 ₽ в неделю',per_3m_sub:'≈ 1 833 ₽ в месяц',acc_packs:'Пакеты докупки кристаллов для PRO',acc_packs_d:'Если закончились недельные кристаллы, подписчики PRO могут докупить пакет в 1 клик:',acc_pro_all:'Все функции подписки PRO',acc_prem_all:'Все функции подписки PREMIUM',acc_prem_bon:'Бонусы PREMIUM в Mini App',acc_prem_bon_d:'Эксклюзивные темы оформления (доступно с PREMIUM):',prof_sub:'Подписка',prof_bal:'Баланс',prof_cr:'299 Кристаллов',prof_act:'Активен',ptab_me:'Мой профиль',ptab_modes:'Режимы Мимзика',reset_theme:'Отключить режим и вернуть стандартный вид ✕',nav_home:'Главная',nav_cat:'Каталог',nav_sub:'Подписка',search_ph:'Быстрый поиск по возможностям...'},
+    en:{en_title:'Energy & Crystals',trial_badge:'Trial • 7 days',used_lbl:'Used this period',u_img:'Images',u_dlg:'Chats',u_avl:'Available',en_more:'More about energy & crystals →',manage_sub:'Manage subscription →',idea_pill:'DAILY IDEA BY MIMZIK',my_super:'My Superpowers',f_study_t:'Study',f_study_d:'Photo tasks, clear explanations & exam prep',f_food_t:'Chef & Kitchen',f_food_d:'Recipes, weekly meal plans & grocery lists',f_apps_t:'Sites & Apps',f_apps_d:'Build websites, Python scripts or Telegram bots',f_more_t:'More possibilities',f_more_d:'Open Catalog — 599+ smart tasks and tools',main_modes:'Core Modes',m_biz_t:'Mimzik for Business',m_biz_d:'Marketplace listings, funnels & sales growth',m_exp_t:'Mimzik Expert',m_exp_d:'Deep analysis for complex tasks and documents',srv_title:'Services',tasks_cnt:'599+ tasks',choose_sub:'Choose your plan',tab_pro:'PRO Plan',tab_prem:'PREMIUM Plan',pro_sub:'Full access',prem_sub:'Maximum power',rib_pro:'Save 57% • Best Seller',rib_prem:'VIP Perks • Full Unlimited',per_w:'Week',per_m:'Month',per_1m:'1 Month',per_3m:'3 Months',best_lbl:'best value',per_m_sub:'≈ 230 ₽ per week',per_3m_sub:'≈ 1 833 ₽ per month',acc_packs:'Crystal Top-Up Packs for PRO',acc_packs_d:'If weekly crystals run low, PRO members can top up in 1 click:',acc_pro_all:'All PRO Plan Features',acc_prem_all:'All PREMIUM Plan Features',acc_prem_bon:'PREMIUM Bonuses in Mini App',acc_prem_bon_d:'Exclusive Mini App themes (available with PREMIUM):',prof_sub:'Subscription',prof_bal:'Balance',prof_cr:'299 Crystals',prof_act:'Active',ptab_me:'My Profile',ptab_modes:'Mimzik Modes',reset_theme:'Turn off mode & restore default style ✕',nav_home:'Home',nav_cat:'Catalog',nav_sub:'Plans',search_ph:'Quick search across 599+ tasks...'}
 };
 
 function toggleLang(){
@@ -1039,8 +1058,8 @@ function toggleLang(){
         :'<li><span style="color:#2563eb;font-weight:800">✓</span><span><b>350 кристаллов в неделю</b> — до <b>1 400 сообщений</b> или <b>350 задач по фото</b> в месяц</span></li><li><span style="color:#2563eb;font-weight:800">✓</span><span><b>До 93 ИИ-картинок в месяц</b> — генерация и обработка иллюстраций в HD</span></li><li><span style="color:#2563eb;font-weight:800">✓</span><span><b>Работа 24/7 без ожидания</b> — без 1-часовой и ночной пауз на зарядку</span></li><li><span style="color:#2563eb;font-weight:800">✓</span><span><b>Режим «Мимзик Эксперт»</b> — сайты, Telegram-боты, код и сложные таблицы</span></li><li><span style="color:#2563eb;font-weight:800">✓</span><span><b>Докупка пакетов кристаллов</b> в 1 клик (Мини / Турбо / Мега-заряд)</span></li>';
 
     document.getElementById('prem-clist').innerHTML=en
-        ?'<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Absolute 24/7 Unlimited (∞)</b> — endless chats & photo tasks without crystals</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Unlimited 4K images & videos</b> — create art, photos & clips with zero caps</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Mimzik for Business & Integrations</b> — WB/Ozon, email, social & 100+ services</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Context memory ×2 & turbo queue</b> — instant replies without waiting + voice</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>PREMIUM badge & 10 exclusive themes</b> in Mini App</span></li>'
-        :'<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Абсолютный безлимит 24/7 (∞)</b> — бесконечные диалоги и фото без кристаллов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Безлимит 4K-картинок и видео</b> — создание артов, фото и роликов без лимитов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Мимзик для бизнеса и интеграции</b> — WB/Ozon, почта, соцсети и 100+ сервисов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Память диалога ×2 и турбо-скорость</b> — мгновенные ответы без очереди + голос</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Значок PREMIUM и 10 эксклюзивных тем</b> оформления в Mini App</span></li>';
+        ?'<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Absolute 24/7 Unlimited (∞)</b> — endless chats & photo tasks without crystals</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Unlimited 4K images & videos</b> — create art, photos & clips with zero caps</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Mimzik for Business & Services</b> — WB/Ozon, email, social & 100+ services</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Context memory ×2 & turbo queue</b> — instant replies without waiting + voice</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>PREMIUM badge & 10 exclusive themes</b> in Mini App</span></li>'
+        :'<li><span style="color:#db2777;font-weight:800">✓</span><span><b>Абсолютный безлимит 24/7 (∞)</b> — бесконечные диалоги и фото без кристаллов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Безлимит 4K-картинок и видео</b> — создание артов, фото и роликов без лимитов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Мимзик для бизнеса и сервисы</b> — WB/Ozon, почта, соцсети и 100+ сервисов</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Память диалога ×2 и турбо-скорость</b> — мгновенные ответы без очереди + голос</span></li><li><span style="color:#db2777;font-weight:800">✓</span><span><b>Значок PREMIUM и 10 эксклюзивных тем</b> оформления в Mini App</span></li>';
 
     document.getElementById('prof-info').innerHTML=en
         ?'<div style="font-size:16px;font-weight:800;color:#18122b;margin-bottom:10px">How energy & crystals work</div><div style="font-size:13px;color:#3f355c;line-height:1.55">• <b>Trial balance:</b> <b>299 crystals</b> for 7 days.<br>• <b>Daytime (08:00–22:59):</b> up to 25 crystals per session, then 1h recharge.<br>• <b>Night station (23:00–07:59):</b> free mode rests on night charging until morning.<br>• <b>PRO Plan:</b> 350 crystals every week with zero breaks + energy top-ups.<br>• <b>PREMIUM Plan:</b> absolute 24/7 unlimited without crystals or battery limits.</div>'
@@ -1074,7 +1093,7 @@ function go(n,sp){
         s.classList.remove('hidden');
         void s.offsetWidth;
         s.classList.remove('instant');
-        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('light-mode')},420)},520);
+        setTimeout(function(){s.classList.add('hidden');setTimeout(function(){s.classList.remove('light-mode')},380)},480);
     }
     applyBgClass(n);
     document.querySelectorAll('.scr').forEach(function(x){x.classList.remove('active')});
