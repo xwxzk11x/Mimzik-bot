@@ -8,6 +8,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 import aiohttp
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ChatAction, ParseMode
@@ -125,7 +126,7 @@ def update_user(user_id: int, **fields):
 def is_night_msk() -> bool:
     h = datetime.now(MSK).hour
     return h >= 23 or h < 8
-    async def ask_mimzik(prompt: str, mode: str = "default", image_b64: str | None = None) -> str:
+async def ask_mimzik(prompt: str, mode: str = "default", image_b64: str | None = None) -> str:
     if not GITHUB_TOKEN:
         return "Сейчас я настраиваю связь со станцией. Попробуй написать через пару минут."
 
@@ -515,10 +516,20 @@ async def handle_chat(message: Message, bot: Bot):
     for i in range(0, len(answer), 4000):
         await message.answer(answer[i : i + 4000])
 
+async def start_dummy_web():
+    app = web.Application()
+    app.router.add_get("/", lambda r: web.Response(text="Mimzik AI Agent is running!"))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", "10000"))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
 async def main():
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN is missing!")
     init_db()
+    await start_dummy_web()
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(router)
