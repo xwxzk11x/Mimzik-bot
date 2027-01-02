@@ -74,7 +74,9 @@ def init_db():
             mode TEXT DEFAULT 'default',
             imgs_used INTEGER DEFAULT 0,
             chats_used INTEGER DEFAULT 0,
-            created_at REAL
+            created_at REAL,
+            rem_3d INTEGER DEFAULT 0,
+            rem_24h INTEGER DEFAULT 0
         )"""
     )
     conn.commit()
@@ -123,18 +125,7 @@ def update_user(user_id: int, **fields):
 def is_night_msk() -> bool:
     h = datetime.now(MSK).hour
     return h >= 23 or h < 8
-  def ensure_reminder_cols():
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    for col in ("rem_3d INTEGER DEFAULT 0", "rem_24h INTEGER DEFAULT 0"):
-        try:
-            c.execute(f"ALTER TABLE users ADD COLUMN {col}")
-        except sqlite3.OperationalError:
-            pass
-    conn.commit()
-    conn.close()
-
-async def ask_mimzik(prompt: str, mode: str = "default", image_b64: str | None = None) -> str:
+    async def ask_mimzik(prompt: str, mode: str = "default", image_b64: str | None = None) -> str:
     if not GITHUB_TOKEN:
         return "Сейчас я настраиваю связь со станцией. Попробуй написать через пару минут."
 
@@ -487,6 +478,7 @@ async def handle_chat(message: Message, bot: Bot):
             return
 
     await bot.send_chat_action(chat_id=message.chat.id, action=ChatAction.TYPING)
+    think_msg = await message.answer("<b>✦ Думаю…</b>")
 
     img_b64 = None
     if message.photo:
@@ -515,6 +507,11 @@ async def handle_chat(message: Message, bot: Bot):
     else:
         update_user(uid, chats_used=u["chats_used"] + 1)
 
+    try:
+        await think_msg.delete()
+    except Exception:
+        pass
+
     for i in range(0, len(answer), 4000):
         await message.answer(answer[i : i + 4000])
 
@@ -522,7 +519,6 @@ async def main():
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN is missing!")
     init_db()
-    ensure_reminder_cols()
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(router)
